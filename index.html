@@ -100,18 +100,18 @@ input.in { width: 100%; min-height: 48px; border: 3px solid var(--ink); border-r
 <div class="wrap" id="app"></div>
 <nav class="nav" id="nav" aria-label="Sections"></nav>
 <script>
-var APPVER = '2026.12.03-1';
+var APPVER = '2026.12.03-2';
 /* ================= DONNÉES ================= */
 var TRAITS = {
-  N: { name: 'Sensibilité émotionnelle', low: 'Calme', high: 'Réactif', hi: "Tu ressens les choses avec intensité : les tensions, les imprévus et les inquiétudes te touchent vite, et tu les vis pleinement.", mid: "Tes émotions réagissent aux événements sans te submerger la plupart du temps.", lo: "Tu gardes ton calme dans la plupart des situations : peu de choses te déstabilisent durablement." },
-  E: { name: 'Extraversion', low: 'Réservé', high: 'Sociable', hi: "Tu tires ton énergie des autres et de l'action : tu vas vers les gens et tu aimes que ça bouge.", mid: "Tu alternes volontiers moments sociaux et moments plus calmes, selon le contexte.", lo: "Tu préfères les relations choisies et les rythmes posés : tu recharges tes batteries au calme." },
-  O: { name: 'Ouverture', low: 'Concret', high: 'Curieux', hi: "Tu es curieux(se) : les idées, la nouveauté, l'imaginaire et les émotions t'attirent.", mid: "Tu combines goût du concret et ouverture à la nouveauté quand elle a du sens pour toi.", lo: "Tu es ancré(e) dans le concret et tu fais confiance à ce qui a fait ses preuves." },
-  A: { name: 'Bienveillance', low: 'Direct', high: 'Conciliant', hi: "Tu es tourné(e) vers les autres : tu fais confiance, tu aides et tu évites de blesser.", mid: "Tu sais être conciliant(e) sans t'oublier, et ferme quand il le faut.", lo: "Tu es direct(e) et tu défends tes positions, quitte à créer des frictions." },
-  C: { name: 'Rigueur', low: 'Souple', high: 'Organisé', hi: "Tu es fiable et organisé(e) : tu tiens tes engagements et tu vas au bout de ce que tu commences.", mid: "Tu sais t'organiser quand c'est nécessaire, en gardant une part de souplesse.", lo: "Tu fonctionnes à l'envie et à l'improvisation plutôt qu'au plan." },
-  H: { name: 'Honnêteté-Humilité', low: 'Ambitieux', high: 'Modeste', hi: "Tu tiens à l'authenticité et à l'équité ; le prestige et l'argent te motivent peu.", mid: "Tu concilies sens de l'équité et ambition personnelle.", lo: "Tu assumes ton ambition, ton goût de la réussite et de la reconnaissance." }
+  N: { name: 'Sensibilité émotionnelle', low: 'Calme', high: 'Réactif(ve)', hi: "Tu ressens les choses avec intensité : les tensions, les imprévus et les inquiétudes te touchent vite, et tu les vis pleinement.", mid: "Tes émotions réagissent aux événements sans te submerger la plupart du temps.", lo: "Tu gardes ton calme dans la plupart des situations : peu de choses te déstabilisent durablement." },
+  E: { name: 'Extraversion', low: 'Réservé(e)', high: 'Sociable', hi: "Tu tires ton énergie des autres et de l'action : tu vas vers les gens et tu aimes que ça bouge.", mid: "Tu alternes volontiers moments sociaux et moments plus calmes, selon le contexte.", lo: "Tu préfères les relations choisies et les rythmes posés : tu recharges tes batteries au calme." },
+  O: { name: 'Ouverture', low: 'Concret(ète)', high: 'Curieux(se)', hi: "Tu es curieux(se) : les idées, la nouveauté, l'imaginaire et les émotions t'attirent.", mid: "Tu combines goût du concret et ouverture à la nouveauté quand elle a du sens pour toi.", lo: "Tu es ancré(e) dans le concret et tu fais confiance à ce qui a fait ses preuves." },
+  A: { name: 'Bienveillance', low: 'Direct(e)', high: 'Conciliant(e)', hi: "Tu es tourné(e) vers les autres : tu fais confiance, tu aides et tu évites de blesser.", mid: "Tu sais être conciliant(e) sans t'oublier, et ferme quand il le faut.", lo: "Tu es direct(e) et tu défends tes positions, quitte à créer des frictions." },
+  C: { name: 'Rigueur', low: 'Souple', high: 'Organisé(e)', hi: "Tu es fiable et organisé(e) : tu tiens tes engagements et tu vas au bout de ce que tu commences.", mid: "Tu sais t'organiser quand c'est nécessaire, en gardant une part de souplesse.", lo: "Tu fonctionnes à l'envie et à l'improvisation plutôt qu'au plan." },
+  H: { name: 'Honnêteté-Humilité', low: 'Ambitieux(se)', high: 'Modeste', hi: "Tu tiens à l'authenticité et à l'équité ; le prestige et l'argent te motivent peu.", mid: "Tu concilies sens de l'équité et ambition personnelle.", lo: "Tu assumes ton ambition, ton goût de la réussite et de la reconnaissance." }
 };
 var FACETS = {
-  N1: ['Inquiétude', "Tu t'inquiètes souvent et vite", 'Tu es rarement inquiet(e)'],
+  N1: ['Inquiétude', "Tu t'inquiètes souvent et vite", 'Tu es rarement inquiet(ète)'],
   N2: ['Irritabilité', "Tu t'emportes facilement", "Tu es lent(e) à t'énerver"],
   N3: ['Découragement', 'Ton moral est sensible aux revers', 'Ton moral est stable'],
   N4: ['Gêne sociale', 'Le regard des autres te met mal à l’aise', 'Tu es à l’aise en public'],
@@ -129,10 +129,10 @@ var FACETS = {
   O4: ['Goût de la nouveauté', "Tu aimes l'inédit", 'Tu préfères le connu'],
   O5: ['Curiosité intellectuelle', 'Tu aimes réfléchir aux idées', 'Tu préfères le pratique'],
   A1: ['Confiance', 'Tu fais confiance d’emblée', 'Tu es méfiant(e), tu vérifies'],
-  A2: ['Moralité', "Tu ne triches pas et n'exploites personne", 'Tu peux contourner les règles à ton avantage'],
+  A2: ['Franchise', "Tu ne triches pas et n'exploites personne", 'Tu peux contourner les règles à ton avantage'],
   A3: ['Altruisme', 'Tu te rends disponible pour aider', 'Tu protèges ton temps'],
   A4: ['Conciliation', 'Tu évites de blesser', "Tu aimes l'affrontement"],
-  A5: ['Modestie', 'Tu es discret(e) sur tes réussites', 'Tu assumes pleinement ta valeur'],
+  A5: ['Modestie', 'Tu es discret(ète) sur tes réussites', 'Tu assumes pleinement ta valeur'],
   A6: ['Compassion', 'La détresse des autres te touche', 'La détresse des autres te touche moins'],
   C1: ["Sentiment d'efficacité", 'Tu te sens capable', 'Tu doutes de tes capacités'],
   C2: ['Ordre', 'Tout a sa place', "Tu es à l'aise dans le désordre"],
@@ -229,10 +229,10 @@ function word(x) { return x <= 1.8 ? 'Très bas' : x <= 2.4 ? 'Plutôt bas' : x 
 function lvl(x) { return x >= 3.6 ? 'hi' : x <= 2.4 ? 'lo' : 'mid'; }
 function quality() {
   var notes = [];
-  if (ST.ans['Q-1'] !== undefined && ST.ans['Q-1'] !== VIG.expect) notes.push('la question de vérification n’a pas reçu la réponse attendue');
-  [['C3-1', 'C3-4'], ['N5-1', 'N5-2'], ['N2-2', 'N2-4']].forEach(function (p) { if (ST.ans[p[0]] >= 5 && ST.ans[p[1]] >= 5) notes.push('deux réponses se contredisent'); });
+  if (ST.ans['Q-1'] > 0 && ST.ans['Q-1'] !== VIG.expect) notes.push('la question de vérification n’a pas reçu la réponse attendue');
+  [['C3-1', 'C3-4'], ['N5-1', 'N5-2'], ['N2-2', 'N2-4']].forEach(function (p) { if (ST.ans[p[0]] >= 5 && ST.ans[p[1]] >= 5 && notes.indexOf('certaines réponses se contredisent') < 0) notes.push('certaines réponses se contredisent'); });
   var ts = Object.keys(ST.times).map(function (k) { return ST.times[k]; });
-  if (ts.length > 20) { var m = ts.reduce(function (a, b) { return a + b; }, 0) / ts.length; if (m < 2000) notes.push('les réponses ont été données très vite'); }
+  if (ts.length > 20) { var m = ts.reduce(function (a, b) { return a + b; }, 0) / ts.length; if (m < 1500) notes.push('les réponses ont été données très vite'); }
   return notes;
 }
 
@@ -280,11 +280,12 @@ function bandPos(x) { return (x - 1) / 4 * 100; }
 function report() {
   var h = '<div class="hero"><small>TON RAPPORT</small><h1 class="d">TON <span>PORTRAIT</span></h1><p>Ce que tes réponses disent de toi. Une description, pas un diagnostic.</p></div><div class="sec">';
   var ts = Object.keys(TRAITS).map(function (t) { return { t: t, x: traitScore(t) }; }).filter(function (o) { return o.x !== null; });
-  if (!ts.length) return h + '<div class="box"><p class="txt">Ton portrait apparaîtra ici dès que tu auras terminé la première session de personnalité.</p><button class="btn" style="margin-top:12px" data-tab="home">COMMENCER</button></div></div>';
+  if (!ts.length) return h + '<div class="box"><p class="txt">Ton portrait se débloque quand les 3 sessions de personnalité sont terminées (' + [0,1,2].filter(sessDone).length + ' / 3 pour l\u2019instant). Chaque trait a besoin de toutes ses questions pour être fiable.</p><button class="btn" style="margin-top:12px" data-tab="home">CONTINUER</button></div></div>';
   ts.sort(function (a, b) { return Math.abs(b.x - 3) - Math.abs(a.x - 3); });
   var nm = ST.name ? esc(ST.name) + ', ' : '';
   var top = ts[0], k = lvl(top.x);
-  h += '<div class="key"><small>TA CLÉ</small><p>' + nm + esc(g(TRAITS[top.t][k])) + '</p><div style="font-size:13px;margin-top:8px;opacity:.85">Le trait le plus marqué de ton profil : ' + TRAITS[top.t].name + ' (' + word(top.x).toLowerCase() + ').</div></div>';
+  var kt = g(TRAITS[top.t][k]); if (nm) kt = kt.charAt(0).toLowerCase() + kt.slice(1);
+  h += '<div class="key"><small>TA CLÉ</small><p>' + nm + esc(kt) + '</p><div style="font-size:13px;margin-top:8px;opacity:.85">Le trait le plus marqué de ton profil : ' + TRAITS[top.t].name + ' (' + word(top.x).toLowerCase() + ').</div></div>';
   var full = ts.length === 6;
   h += '<div class="box" style="margin-top:14px"><b class="d" style="font-size:22px">EN RÉSUMÉ, TU ES…</b><p class="txt" style="margin-top:8px">' + ts.map(function (o) { return esc(g(TRAITS[o.t][lvl(o.x)])); }).join(' ') + '</p>';
   if (!full) h += '<p class="muted" style="font-size:14px;margin:10px 0 0">Portrait partiel : termine les 3 sessions pour l’ensemble des traits.</p>';
@@ -330,8 +331,8 @@ function route() {
   a.innerHTML = ST.run ? session() : ST.tab === 'path' ? parcours() : ST.tab === 'rep' ? report() : ST.tab === 'set' ? settings() : home();
 }
 /* ================= ACTIONS ================= */
-var shownAt = Date.now();
-function advance() { var r = ST.run; if (r.i < SESS[r.s].length - 1) { r.i++; } else { ST.run = null; ST.tab = sessDone(r.s) ? 'rep' : 'home'; toast(sessDone(r.s) ? '✓ Session ' + (r.s + 1) + ' terminée' : 'Il reste des questions passées'); } save(); route(); window.scrollTo(0, 0); shownAt = Date.now(); }
+var shownAt = Date.now(), busy = false;
+function advance() { busy = false; var r = ST.run; if (r.i < SESS[r.s].length - 1) { r.i++; } else { ST.run = null; var all = nextSess() < 0; ST.tab = all ? 'rep' : 'home'; toast(all ? '✓ Ton portrait est prêt' : '✓ Session ' + (r.s + 1) + ' terminée'); } save(); route(); window.scrollTo(0, 0); shownAt = Date.now(); }
 function claudeText() {
   var out = { app: 'Myself', version: APPVER, prenom: ST.name || null, accord: ST.g, traits: {}, facettes: {}, qualite: quality() };
   Object.keys(TRAITS).forEach(function (t) { var x = traitScore(t); out.traits[TRAITS[t].name] = x === null ? null : Math.round(x * 100) / 100; });
@@ -344,15 +345,15 @@ document.addEventListener('click', function (ev) {
   if (d.tab) { ST.tab = d.tab; save(); route(); window.scrollTo(0, 0); return; }
   if (d.go !== undefined) { var s = +d.go, list = SESS[s], i = 0; while (i < list.length - 1 && ST.ans[list[i]] !== undefined) i++; ST.run = { s: s, i: sessDone(s) ? 0 : i }; save(); route(); window.scrollTo(0, 0); shownAt = Date.now(); return; }
   if (d.stop) { ST.run = null; ST.tab = 'home'; save(); route(); toast('Pause : tout est sauvegardé'); return; }
-  if (d.ans) { var code = SESS[ST.run.s][ST.run.i]; ST.ans[code] = +d.ans; ST.times[code] = Date.now() - shownAt; b.classList.add('sel'); setTimeout(advance, 180); return; }
-  if (d.skip) { var c2 = SESS[ST.run.s][ST.run.i]; ST.ans[c2] = 0; advance(); return; }
-  if (d.prev) { if (ST.run.i > 0) { ST.run.i--; save(); route(); shownAt = Date.now(); } return; }
+  if (d.ans) { if (busy) return; busy = true; var code = SESS[ST.run.s][ST.run.i]; ST.ans[code] = +d.ans; ST.times[code] = Date.now() - shownAt; b.classList.add('sel'); setTimeout(advance, 180); return; }
+  if (d.skip) { if (busy) return; var c2 = SESS[ST.run.s][ST.run.i]; ST.ans[c2] = 0; advance(); return; }
+  if (d.prev) { if (busy) return; if (ST.run.i > 0) { ST.run.i--; save(); route(); shownAt = Date.now(); } return; }
   if (d.theme) { ST.theme = d.theme; save(); route(); return; }
   if (d.big !== undefined) { ST.big = d.big === '1'; save(); route(); return; }
   if (d.g) { ST.g = d.g; save(); route(); return; }
   if (d.claude) { copy(claudeText(), '✓ Copié : colle-le dans Claude'); return; }
   if (d['export']) { copy(JSON.stringify(ST), '✓ Sauvegarde copiée : garde-la dans une note'); return; }
-  if (d['import']) { var t = window.prompt('Colle ta sauvegarde Myself :'); if (!t) return; try { var o = JSON.parse(t); if (!o || !o.ans) throw 0; ST = o; ST.run = null; save(); route(); toast('✓ Sauvegarde restaurée'); } catch (e) { toast('Sauvegarde non reconnue'); } return; }
+  if (d['import']) { var t = window.prompt('Colle ta sauvegarde Myself :'); if (!t) return; try { var o = JSON.parse(t); if (!o || !o.ans) throw 0; var base = { v: 1, ans: {}, times: {}, tab: 'home', run: null, theme: 'atelier', big: false, name: '', g: 'm' }; for (var k2 in o) base[k2] = o[k2]; ST = base; ST.run = null; save(); route(); toast('✓ Sauvegarde restaurée'); } catch (e) { toast('Sauvegarde non reconnue'); } return; }
   if (d.wipe) { if (window.confirm('Effacer toutes tes réponses et réglages ? Action définitive.')) { localStorage.removeItem(LKEY); ST = { v: 1, ans: {}, times: {}, tab: 'home', run: null, theme: 'atelier', big: false, name: '', g: 'm' }; route(); toast('Tout est effacé'); } return; }
 });
 document.addEventListener('input', function (ev) { if (ev.target.id === 'nm') { ST.name = ev.target.value.trim(); save(); } });
