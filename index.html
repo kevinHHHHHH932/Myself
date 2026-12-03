@@ -61,6 +61,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ab b { flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--acc); color: #111; display: flex; align-items: center; justify-content: center; font-family: Anton, Impact, sans-serif; }
 .sess .opt.wrap { height: auto; min-height: 44px; padding: 8px 14px; font-size: 15px; line-height: 1.25; }
 .sess .opt.fc { min-height: 84px; font-size: 18px; margin-top: 4px; }
+.sess .q.sc { flex: 0 0 auto; padding: 10px 16px 6px; }
+.sess .opts.sc { flex: 1 1 auto; justify-content: center; gap: 6px; }
+.pole { border: 0; border-left: 6px solid var(--acc2); padding: 4px 10px; background: none; color: var(--ink); font-family: Anton, Impact, sans-serif; font-size: clamp(17px, 5vw, 22px); line-height: 1.15; text-align: left; }
+.sess .opt.sc { height: clamp(36px, 5.2dvh, 48px); text-align: center; font-size: 15px; }
 /* session : tient pile dans l'écran visible (barre Safari comprise) */
 body.insess { padding: 0; }
 .sess { display: flex; flex-direction: column; height: 100vh; height: 100dvh; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); overflow: hidden; }
@@ -117,7 +121,7 @@ body.insess .toast { bottom: auto; top: calc(env(safe-area-inset-top) + 74px); }
 <div class="wrap" id="app"></div>
 <nav class="nav" id="nav" aria-label="Sections"></nav>
 <script>
-var APPVER = '2026.12.03-17';
+var APPVER = '2026.12.03-18';
 /* ================= DONNÉES ================= */
 var TRAITS = {
   N: { name: 'Sensibilité émotionnelle', low: 'Calme', high: 'Réactif(ve)', hi: "Tu ressens les choses avec intensité : les tensions, les imprévus et les inquiétudes te touchent vite, et tu les vis pleinement.", mid: "Tes émotions réagissent aux événements sans te submerger la plupart du temps.", lo: "Tu gardes ton calme dans la plupart des situations : peu de choses te déstabilisent durablement." },
@@ -558,8 +562,17 @@ function session() {
   var r = ST.run, list = SESS[r.s], code = list[r.i], q = qdef(code), a = ST.ans[code];
   var h = '<div class="sess"><div class="qtop"><div class="row"><button class="x" data-stop="1">✕ PAUSE</button><span>' + SMETA[r.s].t.toUpperCase() + ' · ' + (r.i + 1) + ' / ' + list.length + '</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(r.i / list.length * 100) + '%"></i></div></div>';
   var kk = ST.g === 'f' ? q.k : q.k.replace('Telle que', 'Tel que');
-  h += '<div class="q"><div class="k">' + esc(kk) + '</div>' + (q.ab ? '<div class="ab"><div><b>A</b>' + esc(g(q.ab[0])) + '</div><div><b>B</b>' + esc(g(q.ab[1])) + '</div></div>' : '<h2 class="d' + (q.small ? ' sm' : '') + '">' + esc(g(q.text)) + '</h2>') + '</div><div class="opts" role="radiogroup">';
+  if (q.ab) {
+    /* échelle visuelle : proposition 1 en haut, proposition 2 en bas, les réponses entre les deux */
+    var lab = function (o) { return o[1].replace(/^(Tout à fait|Clairement) [AB]$/, '$1').replace(/^Plutôt [AB]$/, 'Plutôt'); };
+    var up = q.opts.filter(function (o) { return o[0] > 0 && /A$/.test(o[1]); }), mid = q.opts.filter(function (o) { return o[0] > 0 && !/[AB]$/.test(o[1]); }), dn = q.opts.filter(function (o) { return o[0] > 0 && /B$/.test(o[1]); }), na = q.opts.filter(function (o) { return o[0] < 0; });
+    var btn = function (o, arrow) { return '<button class="opt sc' + (a === o[0] ? ' sel' : '') + '" role="radio" aria-checked="' + (a === o[0]) + '" data-ans="' + o[0] + '">' + (arrow ? arrow + ' ' : '') + esc(lab(o)) + '</button>'; };
+    h += '<div class="q sc"><div class="k">' + esc(kk) + '</div></div><div class="opts sc" role="radiogroup">';
+    h += '<div class="pole">' + esc(g(q.ab[0])) + '</div>' + up.map(function (o) { return btn(o, '▲'); }).join('') + mid.map(function (o) { return btn(o, ''); }).join('') + dn.map(function (o) { return btn(o, '▼'); }).join('') + '<div class="pole">' + esc(g(q.ab[1])) + '</div>' + na.map(function (o) { return btn(o, ''); }).join('');
+  } else {
+  h += '<div class="q"><div class="k">' + esc(kk) + '</div><h2 class="d' + (q.small ? ' sm' : '') + '">' + esc(g(q.text)) + '</h2></div><div class="opts" role="radiogroup">';
   q.opts.forEach(function (o, k) { h += '<button class="opt' + (q.wrap ? ' wrap' : '') + (q.fc ? ' fc' : '') + (a === o[0] ? ' sel' : '') + '" role="radio" aria-checked="' + (a === o[0]) + '" data-ans="' + o[0] + '">' + (o[0] > 0 && !q.wrap ? o[0] + ' · ' : '') + esc(g(o[1])) + '</button>'; });
+  }
   h += '</div><div class="qfoot"><button data-prev="1">‹ Précédente</button><button data-skip="1">Passer cette question</button></div></div>';
   return h;
 }
