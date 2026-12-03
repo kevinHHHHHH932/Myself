@@ -54,7 +54,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .nav button { background: none; border: 0; border-radius: 16px; color: #E5E7EB; min-height: 60px; font-family: Anton, Impact, sans-serif; font-size: 11px; letter-spacing: .03em; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
 .nav button.on { background: var(--acc); color: #111; }
 .nav svg { width: 22px; height: 22px; }
-/* session */
+/* session : tient pile dans l'écran visible (barre Safari comprise) */
+body.insess { padding: 0; }
+.sess { display: flex; flex-direction: column; height: 100vh; height: 100dvh; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); overflow: hidden; }
+.sess .q { flex: 1 1 auto; min-height: 0; padding: 12px 16px; }
+.sess .q h2 { font-size: clamp(21px, 6.6vw, 30px); }
+.sess .opts { gap: 8px; flex: none; }
+.sess .opt { min-height: 0; height: clamp(44px, 6.6dvh, 54px); font-size: 16px; }
+.sess .qfoot { flex: none; padding: 6px 16px 8px; }
+.sess .qtop { position: static; padding: 8px 16px; }
+
 .qtop { position: sticky; top: 0; z-index: 5; background: var(--paper); padding: 12px 16px 10px; border-bottom: 3px solid var(--ink); }
 .qtop .row { justify-content: space-between; font-size: 13px; font-weight: 700; }
 .x { background: var(--ink); color: var(--paper); border: 0; border-radius: 99px; padding: 8px 14px; font-weight: 800; font-size: 14px; min-height: 44px; }
@@ -100,7 +109,7 @@ input.in { width: 100%; min-height: 48px; border: 3px solid var(--ink); border-r
 <div class="wrap" id="app"></div>
 <nav class="nav" id="nav" aria-label="Sections"></nav>
 <script>
-var APPVER = '2026.12.03-3';
+var APPVER = '2026.12.03-4';
 /* ================= DONNÉES ================= */
 var TRAITS = {
   N: { name: 'Sensibilité émotionnelle', low: 'Calme', high: 'Réactif(ve)', hi: "Tu ressens les choses avec intensité : les tensions, les imprévus et les inquiétudes te touchent vite, et tu les vis pleinement.", mid: "Tes émotions réagissent aux événements sans te submerger la plupart du temps.", lo: "Tu gardes ton calme dans la plupart des situations : peu de choses te déstabilisent durablement." },
@@ -217,7 +226,7 @@ function g(s) {
   return s.replace(/x\(se\)/g, 'se').replace(/r\(se\)/g, 'se').replace(/f\(ve\)/g, 've').replace(/et\(ète\)/g, 'ète').replace(/\(e\)/g, 'e').replace(/\(se\)/g, 'se').replace(/\(ne\)/g, 'ne');
 }
 function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2200); }
-function applyTheme() { document.body.className = (ST.theme !== 'atelier' ? 't-' + ST.theme : '') + (ST.big ? ' big' : ''); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = getComputedStyle(document.body).getPropertyValue('--hero').trim() || '#111111'; }
+function applyTheme() { document.body.className = (ST.theme !== 'atelier' ? 't-' + ST.theme : '') + (ST.big ? ' big' : '') + (ST.run ? ' insess' : ''); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = getComputedStyle(document.body).getPropertyValue('--hero').trim() || '#111111'; }
 
 /* ================= CALCULS ================= */
 function sessDone(i) { return SESS[i].every(function (c) { return ST.ans[c] !== undefined; }); }
@@ -270,10 +279,10 @@ function parcours() {
 }
 function session() {
   var r = ST.run, list = SESS[r.s], code = list[r.i], it = code === 'Q-1' ? VIG : ITEM[code], a = ST.ans[code];
-  var h = '<div class="qtop"><div class="row"><button class="x" data-stop="1">✕ PAUSE</button><span>SESSION ' + (r.s + 1) + ' · ' + (r.i + 1) + ' / ' + list.length + '</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(r.i / list.length * 100) + '%"></i></div></div>';
+  var h = '<div class="sess"><div class="qtop"><div class="row"><button class="x" data-stop="1">✕ PAUSE</button><span>SESSION ' + (r.s + 1) + ' · ' + (r.i + 1) + ' / ' + list.length + '</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(r.i / list.length * 100) + '%"></i></div></div>';
   h += '<div class="q"><div class="k">À quel point cette phrase te ressemble ?</div><h2 class="d">' + esc(g(it.text)) + '</h2></div><div class="opts" role="radiogroup">';
   LABELS.forEach(function (l, k) { h += '<button class="opt' + (a === k + 1 ? ' sel' : '') + '" role="radio" aria-checked="' + (a === k + 1) + '" data-ans="' + (k + 1) + '">' + (k + 1) + ' · ' + l + '</button>'; });
-  h += '</div><div class="qfoot"><button data-prev="1">‹ Précédente</button><button data-skip="1">Passer cette question</button></div>';
+  h += '</div><div class="qfoot"><button data-prev="1">‹ Précédente</button><button data-skip="1">Passer cette question</button></div></div>';
   return h;
 }
 function bandPos(x) { return (x - 1) / 4 * 100; }
