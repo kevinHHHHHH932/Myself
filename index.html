@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Myself">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Myself</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face { font-family: 'Anton'; src: url('anton.woff') format('woff'); font-display: swap; }
+:root { --ink:#111111; --paper:#FFFDF8; --card:#FFFFFF; --sand:#F3F1EA; --acc:#FDE68A; --acc2:#FF7A1A; --muted:#4B5563; --hero:#111111; --heroInk:#FFFFFF; --navBg:#111111; --fs:16px; }
+body.t-nuit { --ink:#E9EDF3; --paper:#0B0E13; --card:#141A23; --sand:#1B2230; --acc:#D4F53C; --acc2:#7DD3FC; --muted:#A7B1C2; --hero:#1A2336; --heroInk:#FFFFFF; --navBg:#000000; }
+body.t-ocean { --ink:#0F2A3D; --paper:#F2F7FA; --card:#FFFFFF; --sand:#E3EEF4; --acc:#9FD8E8; --acc2:#1F7A99; --muted:#40576A; --hero:#0F2A3D; --heroInk:#FFFFFF; --navBg:#0F2A3D; }
+body.t-rose { --ink:#2A1420; --paper:#FFF7F5; --card:#FFFFFF; --sand:#F8E8E4; --acc:#FFC4B8; --acc2:#D9486B; --muted:#5B4450; --hero:#2A1420; --heroInk:#FFFFFF; --navBg:#2A1420; }
+body.big { --fs:18px; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: -apple-system, "SF Pro Text", Inter, Roboto, system-ui, sans-serif; font-size: var(--fs); -webkit-tap-highlight-color: transparent; }
+body { padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 110px) env(safe-area-inset-left); }
+.wrap { max-width: 560px; margin: 0 auto; }
+.d { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: .01em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.hero { background: var(--hero); color: var(--heroInk); padding: 26px 18px 22px; }
+.hero small { display: block; color: var(--acc); font-weight: 800; letter-spacing: .14em; font-size: 12px; }
+.hero h1 { margin: 6px 0 0; font-size: 42px; line-height: .98; }
+.hero h1 span { color: var(--acc2); }
+.hero p { margin: 10px 0 0; font-size: 15px; opacity: .9; line-height: 1.4; }
+.sec { padding: 18px 16px 0; }
+.t { font-size: 24px; margin: 0 0 10px; }
+.box { background: var(--card); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); border-radius: 16px; padding: 14px 16px; }
+.box + .box { margin-top: 14px; }
+.btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; border: 3px solid var(--ink); border-radius: 14px; background: var(--acc); color: #111; font-family: Anton, Impact, sans-serif; font-size: 20px; letter-spacing: .02em; box-shadow: 3px 3px 0 var(--ink); }
+.btn.ghost { background: var(--card); color: var(--ink); }
+.btn.small { min-height: 46px; font-size: 16px; }
+.btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
+.muted { color: var(--muted); }
+.bar { height: 12px; border: 2px solid var(--ink); border-radius: 8px; background: var(--sand); overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--acc2); }
+.row { display: flex; align-items: center; gap: 12px; }
+.lnk { display: flex; align-items: center; gap: 12px; background: var(--card); border: 3px solid var(--ink); border-radius: 14px; padding: 12px 14px; width: 100%; min-height: 60px; text-align: left; }
+.lnk + .lnk { margin-top: 10px; }
+.num { flex: none; width: 38px; height: 38px; border-radius: 10px; border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center; font-family: Anton, Impact, sans-serif; font-size: 18px; }
+.num.ok { background: var(--acc); color: #111; }
+.num.now { background: var(--acc2); color: #fff; }
+.lnk .w { font-family: Anton, Impact, sans-serif; font-size: 19px; line-height: 1.05; }
+.lnk small { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+.tag { margin-left: auto; font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 99px; border: 2px solid var(--ink); white-space: nowrap; }
+.nav { position: fixed; left: 10px; right: 10px; bottom: calc(env(safe-area-inset-bottom) + 10px); z-index: 15; max-width: 540px; margin: 0 auto; background: var(--navBg); border-radius: 22px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 4px; padding: 5px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.nav button { background: none; border: 0; border-radius: 16px; color: #E5E7EB; min-height: 60px; font-family: Anton, Impact, sans-serif; font-size: 11px; letter-spacing: .03em; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.nav button.on { background: var(--acc); color: #111; }
+.nav svg { width: 22px; height: 22px; }
+/* session */
+.qtop { position: sticky; top: 0; z-index: 5; background: var(--paper); padding: 12px 16px 10px; border-bottom: 3px solid var(--ink); }
+.qtop .row { justify-content: space-between; font-size: 13px; font-weight: 700; }
+.x { background: var(--ink); color: var(--paper); border: 0; border-radius: 99px; padding: 8px 14px; font-weight: 800; font-size: 14px; min-height: 44px; }
+.q { padding: 26px 16px 10px; min-height: 34vh; display: flex; flex-direction: column; justify-content: center; }
+.q .k { font-size: 13px; font-weight: 700; color: var(--muted); }
+.q h2 { margin: 10px 0 0; font-size: 30px; line-height: 1.12; font-weight: 400; }
+.opts { padding: 0 16px; display: flex; flex-direction: column; gap: 10px; }
+.opt { width: 100%; min-height: 56px; border: 3px solid var(--ink); border-radius: 14px; background: var(--card); text-align: left; padding: 0 16px; font-weight: 700; font-size: 17px; }
+.opt.sel { background: var(--acc); color: #111; box-shadow: 3px 3px 0 var(--ink); }
+.qfoot { display: flex; justify-content: space-between; padding: 16px; }
+.qfoot button { background: none; border: 0; font-weight: 700; color: var(--muted); min-height: 44px; font-size: 15px; }
+/* report */
+.key { background: var(--hero); color: var(--heroInk); border-radius: 16px; padding: 18px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.key small { color: var(--acc); font-weight: 800; letter-spacing: .14em; font-size: 12px; }
+.key p { margin: 8px 0 0; font-size: 21px; line-height: 1.3; font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: .01em; }
+.txt { font-size: 16px; line-height: 1.55; margin: 0; }
+.tr { margin-top: 14px; }
+.tr .h { display: flex; justify-content: space-between; font-weight: 800; font-size: 15px; }
+.scale { position: relative; height: 16px; border: 2px solid var(--ink); border-radius: 10px; background: var(--sand); margin-top: 6px; }
+.scale .band { position: absolute; top: 2px; bottom: 2px; background: var(--acc); border-radius: 6px; }
+.scale .dot { position: absolute; top: -2px; width: 16px; height: 16px; border-radius: 8px; background: var(--acc2); border: 2px solid var(--ink); }
+.ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 3px; }
+details { margin-top: 8px; }
+summary { font-weight: 700; font-size: 14px; color: var(--muted); cursor: pointer; min-height: 32px; }
+.fct { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 6px 0; border-top: 1px dashed var(--muted); }
+.care { background: var(--sand); border: 3px solid var(--ink); border-radius: 16px; padding: 14px 16px; font-size: 15px; line-height: 1.45; }
+/* settings */
+.seg { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.seg button { min-height: 48px; border: 3px solid var(--ink); border-radius: 12px; background: var(--card); font-weight: 800; }
+.seg button.on { background: var(--acc); color: #111; }
+.sw { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.sw button { border: 3px solid var(--ink); border-radius: 14px; padding: 10px; background: var(--card); text-align: left; min-height: 64px; }
+.sw button.on { box-shadow: 4px 4px 0 var(--ink); outline: 3px solid var(--acc2); outline-offset: 2px; }
+.sw .pal { display: flex; gap: 4px; margin-bottom: 6px; }
+.sw .pal i { width: 18px; height: 18px; border-radius: 9px; border: 2px solid #111; }
+label.f { display: block; font-weight: 800; font-size: 14px; margin-bottom: 6px; }
+input.in { width: 100%; min-height: 48px; border: 3px solid var(--ink); border-radius: 12px; padding: 0 12px; font-size: 17px; background: var(--card); color: var(--ink); }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 96px); background: #111; color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; z-index: 30; max-width: 90%; text-align: center; }
+.foot { text-align: center; font-size: 12px; color: var(--muted); padding: 20px 16px 0; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav class="nav" id="nav" aria-label="Sections"></nav>
+<script>
+var APPVER = '2026.12.03-1';
+/* ================= DONNÉES ================= */
+var TRAITS = {
+  N: { name: 'Sensibilité émotionnelle', low: 'Calme', high: 'Réactif', hi: "Tu ressens les choses avec intensité : les tensions, les imprévus et les inquiétudes te touchent vite, et tu les vis pleinement.", mid: "Tes émotions réagissent aux événements sans te submerger la plupart du temps.", lo: "Tu gardes ton calme dans la plupart des situations : peu de choses te déstabilisent durablement." },
+  E: { name: 'Extraversion', low: 'Réservé', high: 'Sociable', hi: "Tu tires ton énergie des autres et de l'action : tu vas vers les gens et tu aimes que ça bouge.", mid: "Tu alternes volontiers moments sociaux et moments plus calmes, selon le contexte.", lo: "Tu préfères les relations choisies et les rythmes posés : tu recharges tes batteries au calme." },
+  O: { name: 'Ouverture', low: 'Concret', high: 'Curieux', hi: "Tu es curieux(se) : les idées, la nouveauté, l'imaginaire et les émotions t'attirent.", mid: "Tu combines goût du concret et ouverture à la nouveauté quand elle a du sens pour toi.", lo: "Tu es ancré(e) dans le concret et tu fais confiance à ce qui a fait ses preuves." },
+  A: { name: 'Bienveillance', low: 'Direct', high: 'Conciliant', hi: "Tu es tourné(e) vers les autres : tu fais confiance, tu aides et tu évites de blesser.", mid: "Tu sais être conciliant(e) sans t'oublier, et ferme quand il le faut.", lo: "Tu es direct(e) et tu défends tes positions, quitte à créer des frictions." },
+  C: { name: 'Rigueur', low: 'Souple', high: 'Organisé', hi: "Tu es fiable et organisé(e) : tu tiens tes engagements et tu vas au bout de ce que tu commences.", mid: "Tu sais t'organiser quand c'est nécessaire, en gardant une part de souplesse.", lo: "Tu fonctionnes à l'envie et à l'improvisation plutôt qu'au plan." },
+  H: { name: 'Honnêteté-Humilité', low: 'Ambitieux', high: 'Modeste', hi: "Tu tiens à l'authenticité et à l'équité ; le prestige et l'argent te motivent peu.", mid: "Tu concilies sens de l'équité et ambition personnelle.", lo: "Tu assumes ton ambition, ton goût de la réussite et de la reconnaissance." }
+};
+var FACETS = {
+  N1: ['Inquiétude', "Tu t'inquiètes souvent et vite", 'Tu es rarement inquiet(e)'],
+  N2: ['Irritabilité', "Tu t'emportes facilement", "Tu es lent(e) à t'énerver"],
+  N3: ['Découragement', 'Ton moral est sensible aux revers', 'Ton moral est stable'],
+  N4: ['Gêne sociale', 'Le regard des autres te met mal à l’aise', 'Tu es à l’aise en public'],
+  N5: ['Difficulté à résister aux envies', "Tu cèdes facilement à l'envie du moment", 'Tu résistes facilement aux tentations'],
+  N6: ['Vulnérabilité au stress', 'La pression te déborde vite', 'Tu gardes tes moyens sous pression'],
+  E1: ['Chaleur', 'Tu crées du lien très vite', 'Tu prends ton temps pour créer des liens'],
+  E2: ['Goût du groupe', 'Tu aimes être entouré(e)', 'Tu préfères le petit comité'],
+  E3: ['Affirmation', 'Tu prends les commandes', 'Tu laisses volontiers les autres mener'],
+  E4: ["Rythme d'activité", 'Tu es toujours en mouvement', 'Tu vis à un rythme posé'],
+  E5: ['Recherche de sensations', "Tu cherches l'intensité", 'Tu préfères le calme'],
+  E6: ['Gaieté', 'Tu es enthousiaste et rieur(se)', 'Tu es sobre dans tes joies'],
+  O1: ['Imagination', 'Tu as un monde intérieur riche', 'Tu es ancré(e) dans le concret'],
+  O2: ['Sensibilité artistique', "L'art et la beauté te touchent", "L'esthétique t'attire peu"],
+  O3: ['Conscience de tes émotions', 'Tu ressens et nommes finement tes émotions', 'Tu es peu centré(e) sur tes émotions'],
+  O4: ['Goût de la nouveauté', "Tu aimes l'inédit", 'Tu préfères le connu'],
+  O5: ['Curiosité intellectuelle', 'Tu aimes réfléchir aux idées', 'Tu préfères le pratique'],
+  A1: ['Confiance', 'Tu fais confiance d’emblée', 'Tu es méfiant(e), tu vérifies'],
+  A2: ['Moralité', "Tu ne triches pas et n'exploites personne", 'Tu peux contourner les règles à ton avantage'],
+  A3: ['Altruisme', 'Tu te rends disponible pour aider', 'Tu protèges ton temps'],
+  A4: ['Conciliation', 'Tu évites de blesser', "Tu aimes l'affrontement"],
+  A5: ['Modestie', 'Tu es discret(e) sur tes réussites', 'Tu assumes pleinement ta valeur'],
+  A6: ['Compassion', 'La détresse des autres te touche', 'La détresse des autres te touche moins'],
+  C1: ["Sentiment d'efficacité", 'Tu te sens capable', 'Tu doutes de tes capacités'],
+  C2: ['Ordre', 'Tout a sa place', "Tu es à l'aise dans le désordre"],
+  C3: ['Sens du devoir', 'Tu es fiable et scrupuleux(se)', 'Tu es souple avec les règles'],
+  C4: ['Recherche de réussite', 'Tu vises haut', 'Tu te contentes de ce qui suffit'],
+  C5: ['Autodiscipline', 'Tu termines ce que tu commences', 'Tu procrastines facilement'],
+  C6: ['Prudence', 'Tu réfléchis avant d’agir', 'Tu te précipites parfois'],
+  H1: ['Sincérité', 'Tu es authentique, sans flatterie calculée', 'Tu sais flatter pour obtenir'],
+  H2: ['Équité', 'Tu joues réglo même sans témoin', 'Tu tentes ta chance si c’est sans risque'],
+  H3: ['Désintérêt matériel', 'Le prestige te laisse indifférent(e)', "L'argent et le statut te motivent"],
+  H4: ['Simplicité', "Tu te vois comme quelqu'un d'ordinaire", 'Tu te sais plus capable que la moyenne']
+};
+var ITEMS = [
+['N1-1',1,"Je me fais du souci pour beaucoup de choses."],['N1-2',1,"Je crains le pire."],['N1-3',1,"J'ai peur de beaucoup de choses."],['N1-4',1,"Je stresse facilement."],
+['N2-1',1,"Je me mets facilement en colère."],['N2-2',1,"Je m'agace facilement."],['N2-3',1,"Je m'emporte."],['N2-4',-1,"Il en faut beaucoup pour m'agacer."],
+['N3-1',1,"Je me sens souvent triste."],['N3-2',1,"Je ne m'aime pas."],['N3-3',1,"J'ai souvent le moral à zéro."],['N3-4',-1,"Je me sens bien dans ma peau."],
+['N4-1',1,"J'ai du mal à aller vers les autres."],['N4-2',1,"J'ai peur d'attirer l'attention sur moi."],['N4-3',1,"Je ne suis à l'aise qu'avec mes amis."],['N4-4',-1,"Les situations sociales délicates ne me dérangent pas."],
+['N5-1',1,"Je me laisse aller à des excès (nourriture, alcool, achats…)."],['N5-2',-1,"Je fais rarement des excès."],['N5-3',-1,"Je résiste facilement aux tentations."],['N5-4',-1,"Je sais contrôler mes envies."],
+['N6-1',1,"Je panique facilement."],['N6-2',1,"Je me sens débordé(e) par les événements."],['N6-3',1,"J'ai l'impression de ne pas pouvoir faire face aux choses."],['N6-4',-1,"Je reste calme sous la pression."],
+['E1-1',1,"Je me fais facilement des amis."],['E1-2',1,"Je me sens à l'aise avec les gens."],['E1-3',-1,"J'évite les contacts avec les autres."],['E1-4',-1,"Je garde les autres à distance."],
+['E2-1',1,"J'adore les grandes soirées avec beaucoup de monde."],['E2-2',1,"En soirée, je parle avec beaucoup de personnes différentes."],['E2-3',-1,"Je préfère être seul(e)."],['E2-4',-1,"J'évite la foule."],
+['E3-1',1,"Je prends les choses en main."],['E3-2',1,"J'essaie de diriger les autres."],['E3-3',1,"Je prends le contrôle des situations."],['E3-4',-1,"J'attends que les autres montrent la voie."],
+['E4-1',1,"Je suis toujours occupé(e)."],['E4-2',1,"Je suis toujours en mouvement."],['E4-3',1,"Je fais beaucoup de choses pendant mon temps libre."],['E4-4',-1,"J'aime prendre les choses tranquillement."],
+['E5-1',1,"J'adore les sensations fortes."],['E5-2',1,"Je recherche l'aventure."],['E5-3',1,"J'aime faire des choses imprudentes."],['E5-4',1,"Je me lâche complètement et je fais des choses un peu folles."],
+['E6-1',1,"Je rayonne de joie."],['E6-2',1,"Je m'amuse beaucoup."],['E6-3',1,"J'aime la vie."],['E6-4',1,"Je vois le bon côté des choses."],
+['O1-1',1,"J'ai une imagination très vive."],['O1-2',1,"J'aime me laisser emporter par mon imagination."],['O1-3',1,"J'adore rêvasser."],['O1-4',1,"J'aime me perdre dans mes pensées."],
+['O2-1',1,"Je crois à l'importance de l'art."],['O2-2',1,"Je vois de la beauté dans des choses que d'autres ne remarquent pas."],['O2-3',-1,"Je n'aime pas la poésie."],['O2-4',-1,"Les musées d'art m'ennuient."],
+['O3-1',1,"Je ressens mes émotions intensément."],['O3-2',1,"Je ressens les émotions des autres."],['O3-3',-1,"Je remarque rarement mes réactions émotionnelles."],['O3-4',-1,"Je ne comprends pas les gens qui se laissent gagner par l'émotion."],
+['O4-1',1,"Je préfère la variété à la routine."],['O4-2',-1,"Je préfère m'en tenir à ce que je connais."],['O4-3',-1,"Je n'aime pas le changement."],['O4-4',-1,"Je suis attaché(e) aux façons de faire traditionnelles."],
+['O5-1',1,"J'adore lire des textes exigeants."],['O5-2',-1,"J'évite les discussions philosophiques."],['O5-3',-1,"J'ai du mal à comprendre les idées abstraites."],['O5-4',-1,"Les discussions théoriques ne m'intéressent pas."],
+['A1-1',1,"Je fais confiance aux autres."],['A1-2',1,"Je pense que les autres ont de bonnes intentions."],['A1-3',1,"Je crois ce que les gens me disent."],['A1-4',-1,"Je me méfie des gens."],
+['A2-1',-1,"Je me sers des autres pour arriver à mes fins."],['A2-2',-1,"Je triche pour prendre l'avantage."],['A2-3',-1,"Je profite des autres."],['A2-4',-1,"Je mets des bâtons dans les roues des autres."],
+['A3-1',1,"J'adore aider les autres."],['A3-2',1,"Je me soucie des autres."],['A3-3',-1,"Les sentiments des autres me sont indifférents."],['A3-4',-1,"Je ne prends pas de temps pour les autres."],
+['A4-1',-1,"J'adore les disputes."],['A4-2',-1,"Je crie sur les gens."],['A4-3',-1,"J'insulte les gens."],['A4-4',-1,"Je me venge des autres."],
+['A5-1',-1,"Je pense valoir mieux que les autres."],['A5-2',-1,"Je pense beaucoup de bien de moi."],['A5-3',-1,"J'ai une haute opinion de moi-même."],['A5-4',-1,"Je vante mes qualités."],
+['A6-1',1,"J'ai de la compassion pour les personnes sans abri."],['A6-2',1,"J'ai de la compassion pour ceux qui sont moins bien lotis que moi."],['A6-3',-1,"Les problèmes des autres ne m'intéressent pas."],['A6-4',-1,"J'essaie de ne pas penser aux personnes dans le besoin."],
+['C1-1',1,"Je mène mes tâches à bien."],['C1-2',1,"J'excelle dans ce que je fais."],['C1-3',1,"Je gère mes tâches sans accroc."],['C1-4',1,"Je sais comment arriver au résultat."],
+['C2-1',1,"J'aime ranger."],['C2-2',-1,"J'oublie souvent de remettre les choses à leur place."],['C2-3',-1,"Je laisse du désordre derrière moi."],['C2-4',-1,"Je laisse traîner mes affaires."],
+['C3-1',1,"Je tiens mes promesses."],['C3-2',1,"Je dis la vérité."],['C3-3',-1,"J'enfreins les règles."],['C3-4',-1,"Je ne tiens pas mes promesses."],
+['C4-1',1,"Je travaille dur."],['C4-2',1,"J'en fais plus que ce qu'on attend de moi."],['C4-3',-1,"J'en fais juste assez pour m'en sortir."],['C4-4',-1,"Je mets peu de temps et d'efforts dans mon travail."],
+['C5-1',1,"Je suis toujours préparé(e)."],['C5-2',1,"Je fais ce que j'avais prévu de faire."],['C5-3',-1,"Je perds mon temps."],['C5-4',-1,"J'ai du mal à m'y mettre."],
+['C6-1',-1,"Je me lance dans les choses sans réfléchir."],['C6-2',-1,"Je prends des décisions hâtives."],['C6-3',-1,"Je me précipite."],['C6-4',-1,"J'agis sans réfléchir."],
+['H1-1',1,"Je ne fais pas semblant d'être plus que ce que je suis."],['H1-2',-1,"J'utilise la flatterie pour obtenir ce que je veux."],['H1-3',-1,"Je dis aux gens ce qu'ils veulent entendre pour qu'ils fassent ce que je veux."],['H1-4',-1,"Je fais semblant de me soucier des autres."],
+['H2-1',1,"Je rends la monnaie quand on m'en rend trop à la caisse."],['H2-2',1,"Je ne tricherais jamais avec l'administration (impôts, aides, déclarations)."],['H2-3',-1,"J'admire une arnaque vraiment astucieuse."],['H2-4',-1,"Profiter de quelqu'un sur un coup de tête ne me poserait aucun problème de conscience."],
+['H3-1',1,"Je n'aimerais pas être une célébrité."],['H3-2',-1,"J'adore le luxe."],['H3-3',-1,"Je recherche le prestige social."],['H3-4',-1,"Je m'intéresse surtout à l'argent."],
+['H4-1',1,"Je me vois comme une personne dans la moyenne."],['H4-2',1,"Je suis quelqu'un de tout à fait ordinaire."],['H4-3',-1,"J'aime attirer l'attention."],['H4-4',-1,"Je suis plus capable que la plupart des gens."]
+];
+var ITEM = {}; ITEMS.forEach(function (it) { ITEM[it[0]] = { code: it[0], f: it[0].split('-')[0], key: it[1], text: it[2] }; });
+var VIG = { code: 'Q-1', text: "Pour vérifier ton attention, choisis « Me ressemble peu ».", expect: 2 };
+var LABELS = ['Ne me ressemble pas du tout', 'Me ressemble peu', 'Entre les deux', 'Me ressemble assez', 'Me ressemble tout à fait'];
+var MODULES = [
+  { id: 'P', name: 'Ta personnalité', sub: '132 questions · 3 sessions de 6 à 8 min', ready: true },
+  { id: 'R', name: 'Comment tu te vois', sub: 'Ce que tu es, ce que tu voudrais être', ready: false },
+  { id: 'V', name: 'Ce qui compte pour toi', sub: 'Valeurs, besoins, dilemmes', ready: false },
+  { id: 'I', name: "Ce qui t'attire", sub: 'Activités, métiers, travail idéal', ready: false },
+  { id: 'M', name: 'Tes émotions et tes relations', sub: 'Ressentir, exprimer, aimer, décider', ready: false },
+  { id: 'X', name: 'Le regard de tes proches', sub: '30 questions pour 3 proches, anonyme', ready: false },
+  { id: 'F', name: 'Module complémentaire', sub: 'Forces, estime de soi, sens de la vie', ready: false }
+];
+/* ordre de passation : on alterne les facettes, jamais deux questions de suite de la même facette */
+function seeded(seed) { var s = seed; return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+var ORDER = (function () {
+  var fs = Object.keys(FACETS), out = [], rnd = seeded(7);
+  for (var r = 1; r <= 4; r++) {
+    var p = fs.slice().sort(function () { return rnd() - 0.5; });
+    if (out.length && ITEM[out[out.length - 1]].f === p[0]) { p.push(p.shift()); }
+    p.forEach(function (f) { out.push(f + '-' + r); });
+  }
+  return out;
+})();
+var SESS = [ORDER.slice(0, 44), ORDER.slice(44, 88), ORDER.slice(88)];
+SESS[1].splice(22, 0, 'Q-1');
+
+/* ================= ÉTAT ================= */
+var LKEY = 'myself-v1';
+var ST = { v: 1, ans: {}, times: {}, tab: 'home', run: null, theme: 'atelier', big: false, name: '', g: 'm' };
+try { var raw = localStorage.getItem(LKEY); if (raw) { var o = JSON.parse(raw); for (var k in o) ST[k] = o[k]; } } catch (e) {}
+function save() { try { localStorage.setItem(LKEY, JSON.stringify(ST)); } catch (e) {} }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function g(s) {
+  if (ST.g !== 'f') return s.replace(/\((e|se|ne|ve|ète)\)/g, '');
+  return s.replace(/x\(se\)/g, 'se').replace(/r\(se\)/g, 'se').replace(/f\(ve\)/g, 've').replace(/et\(ète\)/g, 'ète').replace(/\(e\)/g, 'e').replace(/\(se\)/g, 'se').replace(/\(ne\)/g, 'ne');
+}
+function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2200); }
+function applyTheme() { document.body.className = (ST.theme !== 'atelier' ? 't-' + ST.theme : '') + (ST.big ? ' big' : ''); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = getComputedStyle(document.body).getPropertyValue('--hero').trim() || '#111111'; }
+
+/* ================= CALCULS ================= */
+function sessDone(i) { return SESS[i].every(function (c) { return ST.ans[c] !== undefined; }); }
+function sessCount(i) { return SESS[i].filter(function (c) { return ST.ans[c] !== undefined; }).length; }
+function val(c) { var a = ST.ans[c]; if (a === undefined || a === null || a === 0) return null; return ITEM[c].key > 0 ? a : 6 - a; }
+function facetScore(f) { var v = []; for (var r = 1; r <= 4; r++) { var x = val(f + '-' + r); if (x !== null) v.push(x); } return v.length >= 3 ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : null; }
+function traitScore(t) { var all = ITEMS.filter(function (it) { return it[0][0] === t; }), v = []; all.forEach(function (it) { var x = val(it[0]); if (x !== null) v.push(x); }); return v.length >= Math.ceil(all.length * 0.75) ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : null; }
+function word(x) { return x <= 1.8 ? 'Très bas' : x <= 2.4 ? 'Plutôt bas' : x < 3.6 ? 'Milieu de l’échelle' : x < 4.2 ? 'Plutôt haut' : 'Très haut'; }
+function lvl(x) { return x >= 3.6 ? 'hi' : x <= 2.4 ? 'lo' : 'mid'; }
+function quality() {
+  var notes = [];
+  if (ST.ans['Q-1'] !== undefined && ST.ans['Q-1'] !== VIG.expect) notes.push('la question de vérification n’a pas reçu la réponse attendue');
+  [['C3-1', 'C3-4'], ['N5-1', 'N5-2'], ['N2-2', 'N2-4']].forEach(function (p) { if (ST.ans[p[0]] >= 5 && ST.ans[p[1]] >= 5) notes.push('deux réponses se contredisent'); });
+  var ts = Object.keys(ST.times).map(function (k) { return ST.times[k]; });
+  if (ts.length > 20) { var m = ts.reduce(function (a, b) { return a + b; }, 0) / ts.length; if (m < 2000) notes.push('les réponses ont été données très vite'); }
+  return notes;
+}
+
+/* ================= ÉCRANS ================= */
+var ICON = {
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  path: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h6a4 4 0 0 1 0 8H10a4 4 0 0 0 0 8h6"/></svg>',
+  rep: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
+  set: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
+};
+function nav() {
+  var tabs = [['home', 'ACCUEIL'], ['path', 'PARCOURS'], ['rep', 'RAPPORT'], ['set', 'RÉGLAGES']];
+  var n = document.getElementById('nav');
+  n.style.display = ST.run ? 'none' : 'grid';
+  n.innerHTML = tabs.map(function (t) { return '<button type="button" data-tab="' + t[0] + '" class="' + (ST.tab === t[0] ? 'on' : '') + '"' + (ST.tab === t[0] ? ' aria-current="page"' : '') + '>' + ICON[t[0]] + t[1] + '</button>'; }).join('');
+}
+function nextSess() { for (var i = 0; i < 3; i++) if (!sessDone(i)) return i; return -1; }
+function home() {
+  var done = [0, 1, 2].filter(sessDone).length, nx = nextSess(), hello = ST.name ? 'Salut ' + esc(ST.name) : 'Salut';
+  var h = '<div class="hero"><small>MYSELF</small><h1 class="d">' + hello + '<span>.</span></h1><p>Découvre qui tu es vraiment. Pas qui tu voudrais être.</p></div>';
+  h += '<div class="sec"><div class="box"><div class="row" style="justify-content:space-between"><b class="d" style="font-size:20px">TON PARCOURS</b><span class="muted" style="font-weight:700">' + done + ' / 3 sessions</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(done / 3 * 100) + '%"></i></div>';
+  if (nx >= 0) { var c = sessCount(nx); h += '<p class="muted" style="margin:12px 0 4px;font-size:14px;font-weight:700">Prochaine session</p><div class="d" style="font-size:26px">PERSONNALITÉ · ' + (nx + 1) + ' / 3</div><p class="muted" style="margin:4px 0 12px;font-size:14px">' + SESS[nx].length + ' questions · environ 7 min' + (c ? ' · déjà ' + c + ' réponses' : '') + '</p><button class="btn" data-go="' + nx + '">' + (c ? 'CONTINUER' : 'COMMENCER') + '</button>'; }
+  else h += '<p style="margin:12px 0" class="txt">Module personnalité terminé. Ton portrait est prêt.</p><button class="btn" data-tab="rep">VOIR MON PORTRAIT</button>';
+  h += '</div>';
+  h += '<div class="box"><b class="d" style="font-size:20px">COMMENT ÇA MARCHE</b><p class="txt muted" style="margin-top:6px;font-size:15px">Une question à la fois. Réponds spontanément, comme tu es en général. Tu peux t’arrêter quand tu veux : tout est sauvegardé sur ton téléphone, rien ne part ailleurs.</p></div></div>';
+  return h;
+}
+function parcours() {
+  var h = '<div class="hero"><small>PARCOURS</small><h1 class="d">TES MODULES</h1><p>Le module personnalité est disponible. Les autres arrivent étape par étape.</p></div><div class="sec">';
+  h += '<b class="d t" style="display:block">PERSONNALITÉ</b>';
+  for (var i = 0; i < 3; i++) { var d = sessDone(i), c = sessCount(i), now = !d && c > 0; h += '<button class="lnk" data-go="' + i + '"><span class="num ' + (d ? 'ok' : now ? 'now' : '') + '">' + (d ? '✓' : i + 1) + '</span><span><span class="w d">Session ' + (i + 1) + '</span><small>' + SESS[i].length + ' questions' + (c && !d ? ' · ' + c + ' répondues' : '') + '</small></span><span class="tag">' + (d ? 'FAIT' : now ? 'EN COURS' : '7 MIN') + '</span></button>'; }
+  h += '<b class="d t" style="display:block;margin-top:22px">À VENIR</b>';
+  MODULES.slice(1).forEach(function (m) { h += '<div class="lnk" style="opacity:.75"><span class="num">·</span><span><span class="w d">' + esc(m.name) + '</span><small>' + esc(m.sub) + '</small></span><span class="tag">BIENTÔT</span></div>'; });
+  return h + '</div>';
+}
+function session() {
+  var r = ST.run, list = SESS[r.s], code = list[r.i], it = code === 'Q-1' ? VIG : ITEM[code], a = ST.ans[code];
+  var h = '<div class="qtop"><div class="row"><button class="x" data-stop="1">✕ PAUSE</button><span>SESSION ' + (r.s + 1) + ' · ' + (r.i + 1) + ' / ' + list.length + '</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(r.i / list.length * 100) + '%"></i></div></div>';
+  h += '<div class="q"><div class="k">À quel point cette phrase te ressemble ?</div><h2 class="d">' + esc(g(it.text)) + '</h2></div><div class="opts" role="radiogroup">';
+  LABELS.forEach(function (l, k) { h += '<button class="opt' + (a === k + 1 ? ' sel' : '') + '" role="radio" aria-checked="' + (a === k + 1) + '" data-ans="' + (k + 1) + '">' + (k + 1) + ' · ' + l + '</button>'; });
+  h += '</div><div class="qfoot"><button data-prev="1">‹ Précédente</button><button data-skip="1">Passer cette question</button></div>';
+  return h;
+}
+function bandPos(x) { return (x - 1) / 4 * 100; }
+function report() {
+  var h = '<div class="hero"><small>TON RAPPORT</small><h1 class="d">TON <span>PORTRAIT</span></h1><p>Ce que tes réponses disent de toi. Une description, pas un diagnostic.</p></div><div class="sec">';
+  var ts = Object.keys(TRAITS).map(function (t) { return { t: t, x: traitScore(t) }; }).filter(function (o) { return o.x !== null; });
+  if (!ts.length) return h + '<div class="box"><p class="txt">Ton portrait apparaîtra ici dès que tu auras terminé la première session de personnalité.</p><button class="btn" style="margin-top:12px" data-tab="home">COMMENCER</button></div></div>';
+  ts.sort(function (a, b) { return Math.abs(b.x - 3) - Math.abs(a.x - 3); });
+  var nm = ST.name ? esc(ST.name) + ', ' : '';
+  var top = ts[0], k = lvl(top.x);
+  h += '<div class="key"><small>TA CLÉ</small><p>' + nm + esc(g(TRAITS[top.t][k])) + '</p><div style="font-size:13px;margin-top:8px;opacity:.85">Le trait le plus marqué de ton profil : ' + TRAITS[top.t].name + ' (' + word(top.x).toLowerCase() + ').</div></div>';
+  var full = ts.length === 6;
+  h += '<div class="box" style="margin-top:14px"><b class="d" style="font-size:22px">EN RÉSUMÉ, TU ES…</b><p class="txt" style="margin-top:8px">' + ts.map(function (o) { return esc(g(TRAITS[o.t][lvl(o.x)])); }).join(' ') + '</p>';
+  if (!full) h += '<p class="muted" style="font-size:14px;margin:10px 0 0">Portrait partiel : termine les 3 sessions pour l’ensemble des traits.</p>';
+  h += '</div>';
+  var fs = Object.keys(FACETS).map(function (f) { return { f: f, x: facetScore(f) }; }).filter(function (o) { return o.x !== null && Math.abs(o.x - 3) >= 1; });
+  fs.sort(function (a, b) { return Math.abs(b.x - 3) - Math.abs(a.x - 3); });
+  if (fs.length) { h += '<div class="box"><b class="d" style="font-size:22px">CE QUI RESSORT LE PLUS</b>'; fs.slice(0, 4).forEach(function (o) { var F = FACETS[o.f]; h += '<div class="fct"><span><b>' + esc(F[0]) + '</b><br>' + esc(g(o.x > 3 ? F[1] : F[2])) + '</span><span class="muted" style="white-space:nowrap">' + word(o.x) + '</span></div>'; }); h += '</div>'; }
+  h += '<div class="box"><b class="d" style="font-size:22px">TES 6 GRANDS TRAITS</b><p class="muted" style="font-size:13px;margin:4px 0 0">Le point : ta position sur l’échelle. La bande : la marge d’incertitude.</p>';
+  Object.keys(TRAITS).forEach(function (t) {
+    var x = traitScore(t), T = TRAITS[t];
+    h += '<div class="tr"><div class="h"><span>' + T.name + '</span><span class="muted">' + (x === null ? 'Pas encore mesuré' : word(x)) + '</span></div>';
+    if (x !== null) {
+      var p = bandPos(x);
+      h += '<div class="scale"><span class="band" style="left:' + Math.max(0, p - 7) + '%;width:14%"></span><span class="dot" style="left:calc(' + p + '% - 8px)"></span></div><div class="ends"><span>' + g(T.low) + '</span><span>' + g(T.high) + '</span></div>';
+      h += '<details><summary>Voir les facettes</summary>';
+      Object.keys(FACETS).filter(function (f) { return f[0] === t; }).forEach(function (f) { var y = facetScore(f); h += '<div class="fct"><span>' + esc(FACETS[f][0]) + '</span><span class="muted">' + (y === null ? '—' : word(y)) + '</span></div>'; });
+      h += '</details>';
+    }
+    h += '</div>';
+  });
+  h += '</div>';
+  var q = quality();
+  h += '<div class="box"><b class="d" style="font-size:22px">FIABILITÉ</b><p class="txt" style="margin-top:6px;font-size:15px">' + (q.length ? 'Confiance réduite : ' + q.join(', ') + '. Tu peux refaire une session à tête reposée.' : 'Aucun signal d’alerte dans tes réponses.') + ' Les positions sont sur l’échelle de 1 à 5, sans comparaison à une population française (pas encore de normes).</p></div>';
+  h += '<div class="box"><b class="d" style="font-size:22px">ALLER PLUS LOIN AVEC CLAUDE</b><p class="txt muted" style="margin-top:6px;font-size:15px">Copie tes résultats, puis colle-les dans Claude : il rédigera un portrait détaillé à partir de tes scores, selon les règles de Myself.</p><button class="btn small" style="margin-top:10px" data-claude="1">COPIER POUR CLAUDE</button></div>';
+  h += '<div class="box"><b class="d" style="font-size:22px">CE QU’ON NE SAIT PAS ENCORE</b><p class="txt muted" style="margin-top:6px;font-size:15px">Tes valeurs, tes intérêts, tes émotions, tes relations, et le regard de tes proches : ces modules arrivent. Pour l’instant, ce portrait repose uniquement sur ce que tu déclares.</p></div>';
+  h += '<div class="care" style="margin-top:14px"><b>Prendre soin de soi.</b> Ce rapport décrit, il ne diagnostique rien. Si tu traverses une période difficile, parles-en à un proche ou à un professionnel. En cas de détresse : 3114, 24 h/24, gratuit.</div></div>';
+  return h;
+}
+var THEMES = [['atelier', 'Atelier', ['#FFFDF8', '#111111', '#FDE68A', '#FF7A1A']], ['nuit', 'Nuit', ['#0B0E13', '#E9EDF3', '#D4F53C', '#7DD3FC']], ['ocean', 'Océan', ['#F2F7FA', '#0F2A3D', '#9FD8E8', '#1F7A99']], ['rose', 'Corail', ['#FFF7F5', '#2A1420', '#FFC4B8', '#D9486B']]];
+function settings() {
+  var h = '<div class="hero"><small>RÉGLAGES</small><h1 class="d">TON <span>APPLI</span></h1></div><div class="sec">';
+  h += '<div class="box"><b class="d" style="font-size:20px">APPARENCE</b><div class="sw" style="margin-top:10px">' + THEMES.map(function (t) { return '<button data-theme="' + t[0] + '" class="' + (ST.theme === t[0] ? 'on' : '') + '" aria-pressed="' + (ST.theme === t[0]) + '"><span class="pal">' + t[2].map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span><b>' + t[1] + '</b></button>'; }).join('') + '</div>';
+  h += '<label class="f" style="margin-top:14px">Taille du texte</label><div class="seg"><button data-big="0" class="' + (!ST.big ? 'on' : '') + '">Normale</button><button data-big="1" class="' + (ST.big ? 'on' : '') + '">Grande</button></div></div>';
+  h += '<div class="box"><b class="d" style="font-size:20px">TOI</b><label class="f" for="nm" style="margin-top:10px">Ton prénom (facultatif)</label><input class="in" id="nm" value="' + esc(ST.name) + '" maxlength="30" autocomplete="given-name">';
+  h += '<label class="f" style="margin-top:12px">Accorder les textes au</label><div class="seg"><button data-g="m" class="' + (ST.g === 'm' ? 'on' : '') + '">Masculin</button><button data-g="f" class="' + (ST.g === 'f' ? 'on' : '') + '">Féminin</button></div></div>';
+  h += '<div class="box"><b class="d" style="font-size:20px">TES DONNÉES</b><p class="txt muted" style="font-size:14px;margin-top:6px">Tout reste sur ce téléphone. Aucune donnée n’est envoyée.</p><button class="btn small ghost" style="margin-top:10px" data-export="1">COPIER UNE SAUVEGARDE</button><button class="btn small ghost" style="margin-top:10px" data-import="1">RESTAURER UNE SAUVEGARDE</button><button class="btn small ghost" style="margin-top:10px;color:#B91C1C" data-wipe="1">TOUT EFFACER</button></div>';
+  h += '<div class="box"><b class="d" style="font-size:20px">À PROPOS</b><p class="txt muted" style="font-size:14px;margin-top:6px">Questions de personnalité : IPIP-NEO-120 (Johnson, 2014) et IPIP-HEXACO (Ashton, Lee &amp; Goldberg, 2007), domaine public, traduites pour Myself. Version française non validée scientifiquement : résultats indicatifs. Police Anton (licence OFL).</p></div>';
+  return h + '<div class="foot">Myself · version ' + APPVER + '</div></div>';
+}
+function route() {
+  applyTheme(); nav();
+  var a = document.getElementById('app');
+  a.innerHTML = ST.run ? session() : ST.tab === 'path' ? parcours() : ST.tab === 'rep' ? report() : ST.tab === 'set' ? settings() : home();
+}
+/* ================= ACTIONS ================= */
+var shownAt = Date.now();
+function advance() { var r = ST.run; if (r.i < SESS[r.s].length - 1) { r.i++; } else { ST.run = null; ST.tab = sessDone(r.s) ? 'rep' : 'home'; toast(sessDone(r.s) ? '✓ Session ' + (r.s + 1) + ' terminée' : 'Il reste des questions passées'); } save(); route(); window.scrollTo(0, 0); shownAt = Date.now(); }
+function claudeText() {
+  var out = { app: 'Myself', version: APPVER, prenom: ST.name || null, accord: ST.g, traits: {}, facettes: {}, qualite: quality() };
+  Object.keys(TRAITS).forEach(function (t) { var x = traitScore(t); out.traits[TRAITS[t].name] = x === null ? null : Math.round(x * 100) / 100; });
+  Object.keys(FACETS).forEach(function (f) { var y = facetScore(f); out.facettes[f + ' ' + FACETS[f][0]] = y === null ? null : Math.round(y * 100) / 100; });
+  return "Voici mes résultats à Myself, une appli de connaissance de soi (items IPIP-NEO-120 et IPIP-HEXACO, échelle de 1 à 5, sans normes françaises). Rédige mon portrait en français, en me tutoyant, en 600 mots maximum : 1) une phrase « ta clé » ; 2) mes traits dominants et leurs nuances via les facettes ; 3) mes ressources et les situations qui me coûtent de l'énergie ; 4) ce que tu ne peux pas conclure. Règles : ne jamais poser de diagnostic, ne pas inventer ce que les scores ne disent pas, présenter chaque affirmation avec prudence, aucun pourcentage ni comparaison à une population.\n\n" + JSON.stringify(out, null, 1);
+}
+function copy(t, ok) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { toast(ok); }, function () { window.prompt('Copie ce texte :', t); }); else window.prompt('Copie ce texte :', t); }
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('button'); if (!b) return; var d = b.dataset;
+  if (d.tab) { ST.tab = d.tab; save(); route(); window.scrollTo(0, 0); return; }
+  if (d.go !== undefined) { var s = +d.go, list = SESS[s], i = 0; while (i < list.length - 1 && ST.ans[list[i]] !== undefined) i++; ST.run = { s: s, i: sessDone(s) ? 0 : i }; save(); route(); window.scrollTo(0, 0); shownAt = Date.now(); return; }
+  if (d.stop) { ST.run = null; ST.tab = 'home'; save(); route(); toast('Pause : tout est sauvegardé'); return; }
+  if (d.ans) { var code = SESS[ST.run.s][ST.run.i]; ST.ans[code] = +d.ans; ST.times[code] = Date.now() - shownAt; b.classList.add('sel'); setTimeout(advance, 180); return; }
+  if (d.skip) { var c2 = SESS[ST.run.s][ST.run.i]; ST.ans[c2] = 0; advance(); return; }
+  if (d.prev) { if (ST.run.i > 0) { ST.run.i--; save(); route(); shownAt = Date.now(); } return; }
+  if (d.theme) { ST.theme = d.theme; save(); route(); return; }
+  if (d.big !== undefined) { ST.big = d.big === '1'; save(); route(); return; }
+  if (d.g) { ST.g = d.g; save(); route(); return; }
+  if (d.claude) { copy(claudeText(), '✓ Copié : colle-le dans Claude'); return; }
+  if (d['export']) { copy(JSON.stringify(ST), '✓ Sauvegarde copiée : garde-la dans une note'); return; }
+  if (d['import']) { var t = window.prompt('Colle ta sauvegarde Myself :'); if (!t) return; try { var o = JSON.parse(t); if (!o || !o.ans) throw 0; ST = o; ST.run = null; save(); route(); toast('✓ Sauvegarde restaurée'); } catch (e) { toast('Sauvegarde non reconnue'); } return; }
+  if (d.wipe) { if (window.confirm('Effacer toutes tes réponses et réglages ? Action définitive.')) { localStorage.removeItem(LKEY); ST = { v: 1, ans: {}, times: {}, tab: 'home', run: null, theme: 'atelier', big: false, name: '', g: 'm' }; route(); toast('Tout est effacé'); } return; }
+});
+document.addEventListener('input', function (ev) { if (ev.target.id === 'nm') { ST.name = ev.target.value.trim(); save(); } });
+/* ================= MISE À JOUR AUTOMATIQUE ================= */
+function checkUpdate() {
+  fetch('index.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+    var m = t.match(/APPVER = '([^']+)'/);
+    if (m && m[1] !== APPVER && !ST.run) { toast('⟳ Mise à jour…'); setTimeout(function () { location.reload(); }, 900); }
+  }).catch(function () {});
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+document.addEventListener('visibilitychange', function () { if (!document.hidden) checkUpdate(); });
+route(); setTimeout(checkUpdate, 1500);
+</script>
+</body>
+</html>
