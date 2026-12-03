@@ -60,6 +60,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ab div { border: 3px solid var(--ink); border-radius: 12px; padding: 8px 12px; background: var(--card); font-weight: 700; font-size: clamp(15px, 4.4vw, 18px); line-height: 1.25; display: flex; gap: 10px; align-items: center; }
 .ab b { flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--acc); color: #111; display: flex; align-items: center; justify-content: center; font-family: Anton, Impact, sans-serif; }
 .sess .opt.wrap { height: auto; min-height: 44px; padding: 8px 14px; font-size: 15px; line-height: 1.25; }
+.sess .opt.fc { min-height: 84px; font-size: 18px; margin-top: 4px; }
 /* session : tient pile dans l'écran visible (barre Safari comprise) */
 body.insess { padding: 0; }
 .sess { display: flex; flex-direction: column; height: 100vh; height: 100dvh; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); overflow: hidden; }
@@ -116,7 +117,7 @@ body.insess .toast { bottom: auto; top: calc(env(safe-area-inset-top) + 74px); }
 <div class="wrap" id="app"></div>
 <nav class="nav" id="nav" aria-label="Sections"></nav>
 <script>
-var APPVER = '2026.12.03-10';
+var APPVER = '2026.12.03-12';
 /* ================= DONNÉES ================= */
 var TRAITS = {
   N: { name: 'Sensibilité émotionnelle', low: 'Calme', high: 'Réactif(ve)', hi: "Tu ressens les choses avec intensité : les tensions, les imprévus et les inquiétudes te touchent vite, et tu les vis pleinement.", mid: "Tes émotions réagissent aux événements sans te submerger la plupart du temps.", lo: "Tu gardes ton calme dans la plupart des situations : peu de choses te déstabilisent durablement." },
@@ -263,6 +264,33 @@ var SMETA = [
   { t: 'Ton idéal', d: 'Ce que tu aimerais être' }, { t: 'Ton image', d: 'Ce que les autres diraient de toi' }, { t: 'Tes actes', d: 'Ce que tu fais vraiment' },
   { t: 'Recontrôle', d: '12 questions reposées 7 jours plus tard' }
 ];
+
+/* choix forcés (24 paires, chaque trait 8 fois) et échelle de franchise (validés le 03/12/2026) */
+var FC = [
+ ['N', "Je prends à cœur ce qui m'arrive.", 'E', "Je mets de l'ambiance dans un groupe."], ['N', "Je sens vite quand quelque chose ne va pas.", 'O', "J'aime explorer des idées nouvelles."],
+ ['N', "Je m'inquiète pour les gens que j'aime.", 'A', "Je fais passer les autres avant moi."], ['N', "Je vis mes émotions intensément.", 'C', "Je termine toujours ce que je commence."],
+ ['N', "Je me remets souvent en question.", 'H', "Je dis ce que je pense, même si ça ne m'arrange pas."], ['E', "Je vais facilement vers les gens.", 'O', "J'ai une imagination débordante."],
+ ['E', "J'aime être au centre de l'action.", 'A', "J'évite de blesser les gens."], ['E', "Je prends la parole facilement.", 'C', "Je planifie avant d'agir."],
+ ['E', "J'ai besoin de voir du monde.", 'H', "Le prestige ne m'intéresse pas."], ['O', "Je suis attiré(e) par l'art et la beauté.", 'A', "Je fais facilement confiance."],
+ ['O', "J'aime sortir de mes habitudes.", 'C', "Je suis très organisé(e)."], ['O', "Je me pose beaucoup de questions sur le monde.", 'H', "Je ne cherche pas à impressionner."],
+ ['A', "Je pardonne facilement.", 'C', "Je respecte les délais."], ['A', "Je cherche l'accord plutôt que le conflit.", 'H', "Je joue franc-jeu, même sans témoin."],
+ ['C', "Je vise l'excellence dans mon travail.", 'H', "Je ne me crois pas supérieur(e) aux autres."], ['N', "Je suis sensible aux critiques.", 'A', "Je suis à l'écoute des autres."],
+ ['N', "Je m'inquiète facilement pour l'avenir.", 'C', "Je réfléchis avant de décider."], ['N', "Je réagis vivement quand quelque chose me touche.", 'H', "Je préfère la simplicité au luxe."],
+ ['E', "J'aime les journées bien remplies.", 'A', "J'aide sans qu'on me le demande."], ['E', "Je m'enthousiasme facilement.", 'C', "Je garde mes affaires en ordre."],
+ ['E', "J'aime les sensations fortes.", 'H', "Je refuse de flatter pour obtenir quelque chose."], ['O', "J'aime les discussions profondes.", 'A', "Je me mets facilement à la place des autres."],
+ ['O', "J'aime découvrir des cultures différentes.", 'C', "Je me fixe des objectifs précis."], ['O', "Je cherche des façons originales de faire.", 'H', "Je reste discret(ète) sur mes réussites."]
+];
+var KB = ["Je n'ai jamais été jaloux(se) de la réussite de quelqu'un.", "Il ne m'est jamais arrivé de dire du mal de quelqu'un dans son dos.", "Je suis toujours poli(e), même avec les gens désagréables.", "Je n'ai jamais menti, même pour une petite chose.", "Je ne me suis jamais mis(e) en colère pour rien.", "J'écoute toujours attentivement, quelle que soit la personne qui me parle.", "Je n'ai jamais eu envie de me venger de quelqu'un.", "Je reconnais toujours mes torts, même quand j'aurais intérêt à me taire."];
+(function () { /* ordre : paires mélangées (A/B alterné), une phrase de franchise toutes les 3 paires */
+  var rnd = seeded(11), idx = FC.map(function (x, i) { return i; }).sort(function () { return rnd() - 0.5; }), out = [], k = 0;
+  idx.forEach(function (i, j) { out.push('FC-' + (i + 1)); if (j % 3 === 2 && k < KB.length) out.push('K-' + (++k)); });
+  while (k < KB.length) out.push('K-' + (++k));
+  SESS.push(out);
+  SMETA.push({ t: 'Tes choix', d: 'Entre deux qualités, laquelle est vraiment toi ?' });
+})();
+function fcSwap(n) { return n % 2 === 0; } /* une paire sur deux : la 2e phrase est affichée en haut (équilibre de position) */
+function fcScores() { var w = {}, n = {}; TR.forEach(function (t) { w[t] = 0; n[t] = 0; }); FC.forEach(function (p, i) { var a = ST.ans['FC-' + (i + 1)]; if (!a || a < 1) return; n[p[0]]++; n[p[2]]++; w[a === 1 ? p[0] : p[2]]++; }); var o = {}; TR.forEach(function (t) { o[t] = n[t] >= 6 ? w[t] / n[t] : null; }); return o; }
+function franchise() { var v = KB.map(function (x, i) { return ST.ans['K-' + (i + 1)]; }).filter(function (x) { return x > 0; }); return v.length >= 6 ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : null; }
 var LAB_M = ['Ils ne le diraient pas du tout', 'Ils le diraient peu', 'Entre les deux', 'Ils le diraient assez', 'Ils le diraient tout à fait'];
 var LAB_F = [[1, '0 fois'], [2, '1 à 2 fois'], [3, '3 à 5 fois'], [4, '6 fois ou plus'], [-1, "Je n'en ai pas eu l'occasion"]];
 var LAB_FH = [[3, 'Toujours'], [2, 'Parfois'], [1, 'Jamais'], [-1, "Je n'en ai pas eu l'occasion"]];
@@ -275,6 +303,8 @@ function qdef(code) {
   if (p === 'S' || p === 'P') { var b = BP[code]; return { k: p === 'S' ? 'Telle que tu aimerais être, plutôt…' : 'Ceux qui te connaissent bien te décriraient plutôt…', ab: [b[0], b[1]], opts: [[1, 'Tout à fait A'], [2, 'Plutôt A'], [3, 'Entre les deux'], [4, 'Plutôt B'], [5, 'Tout à fait B']] }; }
   if (p === 'C') return { k: 'Au cours des 30 derniers jours, combien de fois…', text: CB[code][0], opts: code === 'C-H-1' ? LAB_FH : LAB_F, small: 1 };
   if (p === 'X') return { k: 'À quel point cette phrase te ressemble ?', text: XB[code], opts: L5(LABELS).concat([[-1, 'Ne s’applique pas à moi']]), small: 1 };
+  if (p === 'FC') { var pr = FC[+code.slice(3) - 1]; return { k: 'Laquelle te ressemble le plus ?', text: 'Choisis, même si les deux te ressemblent.', opts: fcSwap(+code.slice(3)) ? [[2, pr[3]], [1, pr[1]]] : [[1, pr[1]], [2, pr[3]]], small: 1, wrap: 1, fc: 1 }; }
+  if (p === 'K') return { k: 'À quel point cette phrase te ressemble ?', text: KB[+code.slice(2) - 1], opts: L5(LABELS) };
   if (p === 'T') return { k: 'Choisis la réaction qui te ressemble le plus (pas la meilleure).', text: TB[code][0], opts: TB[code][1].map(function (l, k) { return [k + 1, l]; }), small: 1, wrap: 1 };
   return { k: 'À quel point cette phrase te ressemble ?', text: ITEM[code].text, opts: L5(LABELS) };
 }
@@ -310,6 +340,7 @@ function quality() {
     if (mids > 0.45) notes.push('beaucoup de réponses « Entre les deux » (' + Math.round(mids * 100) + ' %), ce qui tire tes scores vers le bas sur les traits où la plupart des gens se notent haut');
     var run = 1, maxRun = 1; for (var i = 1; i < given.length; i++) { run = given[i] === given[i - 1] ? run + 1 : 1; if (run > maxRun) maxRun = run; }
   }
+  var fr0 = franchise(); if (fr0 !== null && fr0 >= 4) notes.push('tu as beaucoup approuvé des phrases quasiment fausses pour tout le monde (« je n\u2019ai jamais menti »…) : tu as peut-être embelli certaines réponses');
   var ts = Object.keys(ST.times).map(function (k) { return ST.times[k]; });
   if (ts.length > 20) { var m = ts.reduce(function (a, b) { return a + b; }, 0) / ts.length; if (m < 1500) notes.push('les réponses ont été données très vite'); }
   return notes;
@@ -329,16 +360,17 @@ function nav() {
   n.innerHTML = tabs.map(function (t) { return '<button type="button" data-tab="' + t[0] + '" class="' + (ST.tab === t[0] ? 'on' : '') + '"' + (ST.tab === t[0] ? ' aria-current="page"' : '') + '>' + ICON[t[0]] + t[1] + '</button>'; }).join('');
 }
 function retestOpen() { return ST.doneAt && Date.now() - ST.doneAt >= 7 * 864e5; }
-function nextSess() { for (var i = 0; i < 6; i++) if (!sessDone(i)) return i; if (retestOpen() && !sessDone(6)) return 6; return -1; }
+var CORE = [0, 1, 2, 3, 4, 5, 7];
+function nextSess() { for (var j = 0; j < CORE.length; j++) if (!sessDone(CORE[j])) return CORE[j]; if (retestOpen() && !sessDone(6)) return 6; return -1; }
 function home() {
-  var all = [0, 1, 2, 3, 4, 5], done = all.filter(sessDone).length, nx = nextSess(), hello = ST.name ? 'Salut ' + esc(ST.name) : 'Salut';
+  var all = CORE, done = all.filter(sessDone).length, nx = nextSess(), hello = ST.name ? 'Salut ' + esc(ST.name) : 'Salut';
   var h = '<div class="hero"><small>MYSELF</small><h1 class="d">' + hello + '<span>.</span></h1><p>Découvre qui tu es vraiment. Pas qui tu voudrais être.</p></div><div class="sec">';
   if (!ST.mode) {
     h += '<div class="box"><b class="d" style="font-size:22px">COMMENT VEUX-TU FAIRE TON PARCOURS ?</b><p class="txt muted" style="margin-top:6px;font-size:15px">Tu pourras changer d’avis à tout moment dans Réglages.</p>';
     h += '<button class="lnk" style="margin-top:12px" data-mode="seul"><span class="num ok">1</span><span><span class="w d">Seul(e)</span><small>Tu es la seule personne à répondre. Le rapport estime tes angles morts.</small></span></button>'.replace('Seul(e)', g('Seul(e)'));
     h += '<button class="lnk" data-mode="proches"><span class="num ok">2</span><span><span class="w d">Avec mes proches</span><small>En plus, 3 proches ou plus répondent sur toi (anonyme). Le rapport confirme tes angles morts.</small></span></button></div>';
   }
-  h += '<div class="box"><div class="row" style="justify-content:space-between"><b class="d" style="font-size:20px">TON PARCOURS</b><span class="muted" style="font-weight:700">' + done + ' / 6 sessions</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(done / 6 * 100) + '%"></i></div>';
+  h += '<div class="box"><div class="row" style="justify-content:space-between"><b class="d" style="font-size:20px">TON PARCOURS</b><span class="muted" style="font-weight:700">' + done + ' / ' + all.length + ' sessions</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(done / all.length * 100) + '%"></i></div>';
   if (nx >= 0) { var c = sessCount(nx); h += '<p class="muted" style="margin:12px 0 4px;font-size:14px;font-weight:700">Prochaine session</p><div class="d" style="font-size:26px">' + SMETA[nx].t.toUpperCase() + '</div><p class="muted" style="margin:4px 0 12px;font-size:14px">' + SMETA[nx].d + ' · ' + SESS[nx].length + ' questions · environ ' + Math.max(2, Math.round(SESS[nx].length / 6)) + ' min' + (c ? ' · déjà ' + c + ' réponses' : '') + '</p><button class="btn" data-go="' + nx + '">' + (c ? 'CONTINUER' : 'COMMENCER') + '</button>'; }
   else h += '<p style="margin:12px 0" class="txt">Toutes les sessions disponibles sont faites.' + (ST.doneAt && !sessDone(6) ? ' Le recontrôle s’ouvrira 7 jours après ta session 3.' : '') + '</p>';
   if ([0, 1, 2].every(sessDone)) h += '<button class="btn ghost" style="margin-top:10px" data-tab="rep">VOIR MON PORTRAIT</button>';
@@ -350,9 +382,9 @@ function sessBtn(i) { var d = sessDone(i), c = sessCount(i), now = !d && c > 0, 
 function parcours() {
   var h = '<div class="hero"><small>PARCOURS</small><h1 class="d">TES MODULES</h1><p>Mode : ' + (ST.mode === 'proches' ? 'avec tes proches' : ST.mode === 'seul' ? g('seul(e)') : 'pas encore choisi') + ' (modifiable dans Réglages).</p></div><div class="sec">';
   h += '<b class="d t" style="display:block">PERSONNALITÉ</b>' + [0, 1, 2].map(sessBtn).join('');
-  h += '<b class="d t" style="display:block;margin-top:22px">TES AUTRES FACETTES</b><p class="muted" style="font-size:14px;margin:-4px 0 10px">Les mêmes traits, vus autrement : c’est le croisement de ces regards qui révèle tes angles morts.</p>' + [3, 4, 5, 6].map(sessBtn).join('');
+  h += '<b class="d t" style="display:block;margin-top:22px">TES AUTRES FACETTES</b><p class="muted" style="font-size:14px;margin:-4px 0 10px">Les mêmes traits, vus autrement : c’est le croisement de ces regards qui révèle tes angles morts.</p>' + [3, 4, 5, 7, 6].map(sessBtn).join('');
   h += '<b class="d t" style="display:block;margin-top:22px">À VENIR</b>';
-  var soon = [['Tes choix forcés', 'Entre deux qualités, laquelle est vraiment toi ?'], ['Ta franchise', 'Mesure de la tendance à embellir ses réponses']];
+  var soon = [];
   if (ST.mode === 'proches') soon.push(['Le regard de tes proches', '30 questions pour 3 proches ou plus, anonyme']);
   soon = soon.concat([['Ce qui compte pour toi', 'Valeurs, besoins, dilemmes'], ["Ce qui t'attire", 'Activités, métiers, travail idéal'], ['Tes émotions et tes relations', 'Ressentir, exprimer, aimer, décider'], ['Module complémentaire', 'Forces, estime de soi, sens de la vie']]);
   soon.forEach(function (m) { h += '<div class="lnk" style="opacity:.75"><span class="num">·</span><span><span class="w d">' + esc(m[0]) + '</span><small>' + esc(m[1]) + '</small></span><span class="tag">BIENTÔT</span></div>'; });
@@ -363,7 +395,7 @@ function session() {
   var h = '<div class="sess"><div class="qtop"><div class="row"><button class="x" data-stop="1">✕ PAUSE</button><span>' + SMETA[r.s].t.toUpperCase() + ' · ' + (r.i + 1) + ' / ' + list.length + '</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(r.i / list.length * 100) + '%"></i></div></div>';
   var kk = ST.g === 'f' ? q.k : q.k.replace('Telle que', 'Tel que');
   h += '<div class="q"><div class="k">' + esc(kk) + '</div>' + (q.ab ? '<div class="ab"><div><b>A</b>' + esc(g(q.ab[0])) + '</div><div><b>B</b>' + esc(g(q.ab[1])) + '</div></div>' : '<h2 class="d' + (q.small ? ' sm' : '') + '">' + esc(g(q.text)) + '</h2>') + '</div><div class="opts" role="radiogroup">';
-  q.opts.forEach(function (o, k) { h += '<button class="opt' + (q.wrap ? ' wrap' : '') + (a === o[0] ? ' sel' : '') + '" role="radio" aria-checked="' + (a === o[0]) + '" data-ans="' + o[0] + '">' + (o[0] > 0 && !q.wrap ? o[0] + ' · ' : '') + esc(g(o[1])) + '</button>'; });
+  q.opts.forEach(function (o, k) { h += '<button class="opt' + (q.wrap ? ' wrap' : '') + (q.fc ? ' fc' : '') + (a === o[0] ? ' sel' : '') + '" role="radio" aria-checked="' + (a === o[0]) + '" data-ans="' + o[0] + '">' + (o[0] > 0 && !q.wrap ? o[0] + ' · ' : '') + esc(g(o[1])) + '</button>'; });
   h += '</div><div class="qfoot"><button data-prev="1">‹ Précédente</button><button data-skip="1">Passer cette question</button></div></div>';
   return h;
 }
@@ -509,6 +541,8 @@ function claudeText() {
   out.selon_contexte = {}; Object.keys(XB).forEach(function (k) { var v = ans(k); if (v) out.selon_contexte[XB[k]] = v === -1 ? 'ne s’applique pas' : v; });
   out.scenarios = {}; Object.keys(TB).forEach(function (k) { var v = ans(k); if (v) out.scenarios[TB[k][0]] = TB[k][1][v - 1]; });
   out.recontrole = {}; RETEST.forEach(function (c) { if (ans('RT-' + c)) out.recontrole[ITEM[c].text] = { premiere_fois: ans(c), sept_jours_apres: ans('RT-' + c) }; });
+  var fcs = fcScores(); out.choix_forces_part_des_victoires = {}; TR.forEach(function (t) { out.choix_forces_part_des_victoires[TRAITS[t].name] = fcs[t] === null ? null : Math.round(fcs[t] * 100) / 100; });
+  var fr = franchise(); out.franchise = fr === null ? null : { moyenne_1_5: Math.round(fr * 100) / 100, embellissement_probable: fr >= 4 };
   out.mode = ST.mode || 'non choisi';
   return "Voici mes résultats à Myself, une appli de connaissance de soi (items IPIP-NEO-120 et IPIP-HEXACO, échelle de 1 à 5 ; centiles calculés par rapport à 320 128 répondants américains, Kajonius & Johnson 2019, repère approximatif, pas de normes françaises ; Honnêteté-Humilité sans repère). Rédige mon portrait en français, en me tutoyant, en 600 mots maximum : 1) une phrase « ta clé » ; 2) mes traits dominants et leurs nuances via les facettes ; 3) mes ressources et les situations qui me coûtent de l'énergie ; 4) ce que tu ne peux pas conclure. Règles strictes : aucune phrase qui pourrait s'appliquer à n'importe qui (effet Barnum) ; chaque affirmation doit s'appuyer sur un score précis que tu cites entre parenthèses ; exploite surtout les contrastes entre facettes d'un même trait et les combinaisons de traits ; Équité (H2) est presque toujours notée haut et n'a pas de repère : ne l'interprète que si elle est moyenne ou basse ; ne jamais poser de diagnostic ; utilise les niveaux et centiles fournis (repère américain approximatif, à présenter comme tel) plutôt que les scores bruts ; si le profil est peu tranché, dis-le au lieu de broder. Si les autres regards sont fournis (idéal, image imaginée, comportements, contexte, scénarios, recontrôle), croise-les avec les scores : signale ce qui converge (« ce qui est sûr ») et ce qui diverge (« angles morts possibles »), en rappelant que ces questions sont exploratoires.\n\n" + JSON.stringify(out, null, 1);
 }
