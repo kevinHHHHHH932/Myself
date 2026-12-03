@@ -109,7 +109,7 @@ input.in { width: 100%; min-height: 48px; border: 3px solid var(--ink); border-r
 <div class="wrap" id="app"></div>
 <nav class="nav" id="nav" aria-label="Sections"></nav>
 <script>
-var APPVER = '2026.12.03-5';
+var APPVER = '2026.12.03-8';
 /* ================= DONNÉES ================= */
 var TRAITS = {
   N: { name: 'Sensibilité émotionnelle', low: 'Calme', high: 'Réactif(ve)', hi: "Tu ressens les choses avec intensité : les tensions, les imprévus et les inquiétudes te touchent vite, et tu les vis pleinement.", mid: "Tes émotions réagissent aux événements sans te submerger la plupart du temps.", lo: "Tu gardes ton calme dans la plupart des situations : peu de choses te déstabilisent durablement." },
@@ -138,7 +138,7 @@ var FACETS = {
   O4: ['Goût de la nouveauté', "Tu aimes l'inédit", 'Tu préfères le connu'],
   O5: ['Curiosité intellectuelle', 'Tu aimes réfléchir aux idées', 'Tu préfères le pratique'],
   A1: ['Confiance', 'Tu fais confiance d’emblée', 'Tu es méfiant(e), tu vérifies'],
-  A2: ['Franchise', "Tu ne triches pas et n'exploites personne", 'Tu peux contourner les règles à ton avantage'],
+  A2: ['Franchise', "Tu ne triches pas et n'exploites personne", 'Tu reconnais plus volontiers que la moyenne contourner les règles à ton avantage'],
   A3: ['Altruisme', 'Tu te rends disponible pour aider', 'Tu protèges ton temps'],
   A4: ['Conciliation', 'Tu évites de blesser', "Tu aimes l'affrontement"],
   A5: ['Modestie', 'Tu es discret(ète) sur tes réussites', 'Tu assumes pleinement ta valeur'],
@@ -150,7 +150,7 @@ var FACETS = {
   C5: ['Autodiscipline', 'Tu termines ce que tu commences', 'Tu procrastines facilement'],
   C6: ['Prudence', 'Tu réfléchis avant d’agir', 'Tu te précipites parfois'],
   H1: ['Sincérité', 'Tu es authentique, sans flatterie calculée', 'Tu sais flatter pour obtenir'],
-  H2: ['Équité', 'Tu joues réglo même sans témoin', 'Tu tentes ta chance si c’est sans risque'],
+  H2: ['Équité', 'Tu joues réglo même sans témoin', 'Tu reconnais tenter ta chance si c’est sans risque'],
   H3: ['Désintérêt matériel', 'Le prestige te laisse indifférent(e)', "L'argent et le statut te motivent"],
   H4: ['Simplicité', "Tu te vois comme quelqu'un d'ordinaire", 'Tu te sais plus capable que la moyenne']
 };
@@ -240,6 +240,12 @@ function quality() {
   var notes = [];
   if (ST.ans['Q-1'] > 0 && ST.ans['Q-1'] !== VIG.expect) notes.push('la question de vérification n’a pas reçu la réponse attendue');
   [['C3-1', 'C3-4'], ['N5-1', 'N5-2'], ['N2-2', 'N2-4']].forEach(function (p) { if (ST.ans[p[0]] >= 5 && ST.ans[p[1]] >= 5 && notes.indexOf('certaines réponses se contredisent') < 0) notes.push('certaines réponses se contredisent'); });
+  var given = ITEMS.map(function (it) { return ST.ans[it[0]]; }).filter(function (v) { return v > 0; });
+  if (given.length > 40) {
+    var mids = given.filter(function (v) { return v === 3; }).length / given.length;
+    if (mids > 0.45) notes.push('beaucoup de réponses « Entre les deux » (' + Math.round(mids * 100) + ' %), ce qui tire tes scores vers le bas sur les traits où la plupart des gens se notent haut');
+    var run = 1, maxRun = 1; for (var i = 1; i < given.length; i++) { run = given[i] === given[i - 1] ? run + 1 : 1; if (run > maxRun) maxRun = run; }
+  }
   var ts = Object.keys(ST.times).map(function (k) { return ST.times[k]; });
   if (ts.length > 20) { var m = ts.reduce(function (a, b) { return a + b; }, 0) / ts.length; if (m < 1500) notes.push('les réponses ont été données très vite'); }
   return notes;
@@ -285,78 +291,111 @@ function session() {
   h += '</div><div class="qfoot"><button data-prev="1">‹ Précédente</button><button data-skip="1">Passer cette question</button></div></div>';
   return h;
 }
+/* ================= REPÈRES DE COMPARAISON =================
+   Kajonius & Johnson (2019), Europe's Journal of Psychology 15(2), Table A1 :
+   IPIP-NEO-120, N = 320 128 (États-Unis, 19-69 ans, en ligne). Somme de 4 items (4-20) ramenée à la moyenne par item (/4).
+   [moyenne, écart-type, alpha]. O = moyenne de O1-O5 (Myself n'utilise pas O6) ; son écart-type est approché par celui du domaine.
+   Honnêteté-Humilité (HEXACO) : pas de repère publié compatible -> position brute uniquement. */
+var NORM = (function () {
+  var r = { N1: [12.07, 3.77, .79], N2: [11.51, 4.11, .87], N3: [9.35, 3.87, .85], N4: [11.69, 3.64, .72], N5: [11.94, 3.44, .72], N6: [10.07, 3.63, .78],
+    E1: [14.48, 3.60, .81], E2: [12.36, 4.02, .80], E3: [14.56, 3.43, .86], E4: [12.84, 3.15, .71], E5: [12.52, 3.32, .74], E6: [15.35, 3.20, .80],
+    O1: [14.60, 3.41, .75], O2: [14.67, 3.58, .75], O3: [15.20, 3.01, .66], O4: [12.28, 3.26, .71], O5: [14.50, 3.55, .74],
+    A1: [13.43, 3.54, .86], A2: [16.63, 2.88, .74], A3: [16.72, 2.56, .73], A4: [15.10, 3.49, .69], A5: [12.34, 3.35, .72], A6: [15.03, 3.10, .73],
+    C1: [16.32, 2.40, .77], C2: [13.23, 4.31, .85], C3: [16.32, 2.57, .67], C4: [16.06, 3.09, .78], C5: [14.07, 3.16, .72], C6: [13.68, 4.09, .88],
+    N: [11.10, 2.66, .90], E: [13.69, 2.36, .89], O: [14.25, 2.06, .80], A: [14.87, 2.01, .85], C: [14.95, 2.34, .90] }, o = {};
+  for (var k in r) o[k] = { m: r[k][0] / 4, sd: r[k][1] / 4, a: r[k][2] };
+  return o;
+})();
+function Phi(z) { var t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; }
+/* position d'un score : z, centile et fourchette (± 1 erreur de mesure) quand un repère existe */
+function stat(code, x) {
+  var n = NORM[code];
+  if (!n) return { z: (x - 3) / 0.85, p: null };
+  var z = (x - n.m) / n.sd, e = Math.sqrt(1 - n.a);
+  return { z: z, p: Phi(z) * 100, plo: Phi(z - e) * 100, phi: Phi(z + e) * 100 };
+}
+function label(code, x) {
+  var s = stat(code, x);
+  if (s.p === null) return x <= 1.8 ? 'Très bas' : x <= 2.4 ? 'Plutôt bas' : x < 3.6 ? 'Milieu de l’échelle' : x < 4.2 ? 'Plutôt haut' : 'Très haut';
+  return s.p < 10 ? 'Très bas' : s.p < 30 ? 'Plutôt bas' : s.p < 70 ? 'Dans la moyenne' : s.p < 90 ? 'Plutôt haut' : 'Très haut';
+}
+function pctTxt(s) { var r = function (v) { return Math.max(1, Math.min(99, Math.round(v))); }; var up = s.p >= 50, a = up ? r(s.p) : r(100 - s.p), lo = up ? r(s.plo) : r(100 - s.phi), hi = up ? r(s.phi) : r(100 - s.plo); return (up ? 'plus haut' : 'plus bas') + ' que ' + a + ' % des gens' + (lo !== hi ? ' (entre ' + lo + ' et ' + hi + ' %)' : ''); }
+var HI = 0.52, VHI = 0.84; /* 70e et 80e centiles */
+
 /* ================= MOTEUR DE SYNTHÈSE =================
    Principe : ne rien affirmer que les scores ne montrent pas.
-   - un trait au milieu ne produit pas de phrase « bateau » : soit il cache un contraste entre facettes (on le dit), soit on l'indique comme non tranché ;
-   - les facettes où presque tout le monde se note haut (désirabilité sociale) ne comptent que si le score est moyen ou bas ;
+   - tout est jugé par rapport au repère (centiles), ce qui neutralise la désirabilité sociale (tout le monde se note haut en Franchise : 4,2/5 est donc « dans la moyenne ») ;
+   - un trait moyen ne produit pas de phrase « bateau » : soit il cache un contraste entre facettes (on le dit), soit on l'indique comme non tranché ;
    - « Ta clé » = l'élément le plus distinctif du profil (trait, facette ou contraste). */
-var SKEW = { A2: 1, A3: 1, A4: 1, C3: 1, H2: 1 };
+var SKEW = { H2: 1 };
 function lc(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
-function fdesc(f, x) { if (SKEW[f] && x > 2.5 && x <= 3.25) return 'Sur la ' + FACETS[f][0].toLowerCase() + ', tu te notes plus modestement que ce qu\u2019on observe d\u2019habitude'; return g(x > 3 ? FACETS[f][1] : FACETS[f][2]); }
+function fdesc(f, x) { if (SKEW[f] && x > 2.5 && x <= 3.25) return 'Sur l’' + FACETS[f][0].toLowerCase() + ', tu te notes plus modestement que ce qu’on observe d’habitude'; return g(stat(f, x).z > 0 ? FACETS[f][1] : FACETS[f][2]); }
 function analyse() {
   var facets = Object.keys(FACETS).map(function (f) { var x = facetScore(f); return { f: f, t: f[0], x: x }; }).filter(function (o) { return o.x !== null; });
-  facets.forEach(function (o) { o.inf = SKEW[o.f] ? o.x <= 3.25 : Math.abs(o.x - 3) >= 1; });
+  facets.forEach(function (o) { o.z = stat(o.f, o.x).z; if (SKEW[o.f]) o.z = Math.min(o.z, 0) - (o.x <= 3.25 ? 0.9 : 0); o.inf = Math.abs(o.z) >= VHI; });
   var cands = [], lines = [], flats = [];
-  var order = Object.keys(TRAITS).map(function (t) { return { t: t, x: traitScore(t) }; }).filter(function (o) { return o.x !== null; });
-  order.sort(function (a, b) { return Math.abs(b.x - 3) - Math.abs(a.x - 3); });
+  var order = Object.keys(TRAITS).map(function (t) { var x = traitScore(t); return { t: t, x: x, z: x === null ? 0 : stat(t, x).z }; }).filter(function (o) { return o.x !== null; });
+  order.sort(function (a, b) { return Math.abs(b.z) - Math.abs(a.z); });
   order.forEach(function (o) {
-    var T = TRAITS[o.t], fl = facets.filter(function (f) { return f.t === o.t && !(SKEW[f.f] && f.x > 3.25); });
-    fl.sort(function (a, b) { return b.x - a.x; });
-    var hi = fl[0], lo = fl[fl.length - 1], spread = hi && lo ? hi.x - lo.x : 0;
-    var contrast = spread >= 1.5 && hi.x >= 3.5 && lo.x <= 2.5;
-    var L = lvl(o.x), d = Math.abs(o.x - 3);
+    var T = TRAITS[o.t], fl = facets.filter(function (f) { return f.t === o.t; });
+    fl.sort(function (a, b) { return b.z - a.z; });
+    var hi = fl[0], lo = fl[fl.length - 1], spread = hi && lo ? hi.z - lo.z : 0;
+    var contrast = spread >= 1.6 && hi.z >= HI && lo.z <= -HI;
+    var L = o.z >= HI ? 'hi' : o.z <= -HI ? 'lo' : 'mid';
     if (L !== 'mid') {
       var s = g(T[L]);
-      var odd = L === 'hi' ? (lo && lo.x <= 2.5 ? lo : null) : (hi && hi.x >= 3.5 ? hi : null);
+      var odd = L === 'hi' ? (lo && lo.z <= -HI ? lo : null) : (hi && hi.z >= HI ? hi : null);
       if (odd) s += ' Nuance : ' + lc(fdesc(odd.f, odd.x)) + '.';
-      if (L === 'hi') facets.forEach(function (f) { if (f.t === o.t && SKEW[f.f] && f.x <= 3.25) s += ' Nuance : ' + lc(fdesc(f.f, f.x)) + '.'; });
       lines.push(s);
-      cands.push({ s: d, text: g(T[L]), why: 'Ton trait le plus marqué : ' + T.name + ' (' + word(o.x).toLowerCase() + ').' });
+      cands.push({ s: Math.abs(o.z), text: g(T[L]), why: 'Ton trait le plus marqué : ' + T.name + ' (' + label(o.t, o.x).toLowerCase() + ').' });
     } else if (contrast) {
       lines.push(T.name + ' : ta moyenne cache de vrais écarts. ' + fdesc(hi.f, hi.x) + ' ; en revanche, ' + lc(fdesc(lo.f, lo.x)) + '.');
-      cands.push({ s: spread / 2, text: fdesc(hi.f, hi.x) + ' ; en revanche, ' + lc(fdesc(lo.f, lo.x)) + '.', why: 'Le contraste le plus net de ton profil (' + T.name + ' : ' + FACETS[hi.f][0] + ' vs ' + FACETS[lo.f][0] + ').' });
+      cands.push({ s: spread / 2, text: fdesc(hi.f, hi.x) + ' ; en revanche, ' + lc(fdesc(lo.f, lo.x)) + '.', why: 'Le contraste le plus net de ton profil (' + T.name + ' : ' + FACETS[hi.f][0] + ' / ' + FACETS[lo.f][0] + ').' });
     } else flats.push(T.name.toLowerCase());
   });
-  facets.forEach(function (f) { if (f.inf) cands.push({ s: (SKEW[f.f] ? 3.5 - f.x : Math.abs(f.x - 3)) * 0.9, text: fdesc(f.f, f.x) + '.', why: 'Ta facette la plus marquée : ' + FACETS[f.f][0] + ' (' + word(f.x).toLowerCase() + ').' }); });
-  if (flats.length) lines.push('Sans tendance nette (au milieu de l’échelle, sans contraste interne) : ' + flats.join(', ') + '.');
+  var MORAL = { A2: 1, C3: 1, H1: 1, H2: 1 };
+  facets.forEach(function (f) { if (f.inf && !MORAL[f.f]) cands.push({ s: Math.abs(f.z) * 0.9, text: fdesc(f.f, f.x) + '.', why: 'Ta facette la plus marquée : ' + FACETS[f.f][0] + ' (' + label(f.f, f.x).toLowerCase() + ').' }); });
+  if (flats.length) lines.push('Dans la moyenne, sans contraste interne : ' + flats.join(', ') + '.');
   cands.sort(function (a, b) { return b.s - a.s; });
-  var key = (cands[0] && cands[0].s >= 0.5) ? cands[0] : { text: 'Ton profil est équilibré : aucun trait ne domine nettement.', why: 'Aucun score ne s’écarte franchement du milieu.' };
-  var xs = facets.filter(function (f) { return !SKEW[f.f]; }).map(function (f) { return f.x; }), m = xs.reduce(function (a, b) { return a + b; }, 0) / (xs.length || 1);
-  var sd = Math.sqrt(xs.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / (xs.length || 1));
-  return { key: key, lines: lines, facets: facets, flat: xs.length > 20 && sd < 0.45, sd: sd };
+  var key = (cands[0] && cands[0].s >= 0.7) ? cands[0] : { text: 'Ton profil est équilibré : aucun trait ne s’écarte nettement de la moyenne.', why: 'Aucun score ne sort franchement du lot.' };
+  var zs = facets.map(function (f) { return f.z; }), m = zs.reduce(function (a, b) { return a + b; }, 0) / (zs.length || 1);
+  var sd = Math.sqrt(zs.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / (zs.length || 1));
+  return { key: key, lines: lines, facets: facets, flat: zs.length > 20 && sd < 0.45, sd: sd };
 }
-function bandPos(x) { return (x - 1) / 4 * 100; }
 function report() {
   var h = '<div class="hero"><small>TON RAPPORT</small><h1 class="d">TON <span>PORTRAIT</span></h1><p>Ce que tes réponses disent de toi. Une description, pas un diagnostic.</p></div><div class="sec">';
-  var ts = Object.keys(TRAITS).map(function (t) { return { t: t, x: traitScore(t) }; }).filter(function (o) { return o.x !== null; });
-  if (!ts.length) return h + '<div class="box"><p class="txt">Ton portrait se débloque quand les 3 sessions de personnalité sont terminées (' + [0,1,2].filter(sessDone).length + ' / 3 pour l\u2019instant). Chaque trait a besoin de toutes ses questions pour être fiable.</p><button class="btn" style="margin-top:12px" data-tab="home">CONTINUER</button></div></div>';
+  var ts = Object.keys(TRAITS).filter(function (t) { return traitScore(t) !== null; });
+  if (!ts.length) return h + '<div class="box"><p class="txt">Ton portrait se débloque quand les 3 sessions de personnalité sont terminées (' + [0, 1, 2].filter(sessDone).length + ' / 3 pour l’instant). Chaque trait a besoin de toutes ses questions pour être fiable.</p><button class="btn" style="margin-top:12px" data-tab="home">CONTINUER</button></div></div>';
   var nm = ST.name ? esc(ST.name) + ', ' : '';
   var A = analyse(), full = ts.length === 6;
   var kt = A.key.text; if (nm) kt = kt.charAt(0).toLowerCase() + kt.slice(1);
   h += '<div class="key"><small>TA CLÉ</small><p>' + nm + esc(kt) + '</p><div style="font-size:13px;margin-top:8px;opacity:.85">' + esc(A.key.why) + '</div></div>';
   h += '<div class="box" style="margin-top:14px"><b class="d" style="font-size:22px">EN RÉSUMÉ, TU ES…</b>' + A.lines.map(function (l) { return '<p class="txt" style="margin-top:8px">' + esc(l) + '</p>'; }).join('');
-  if (A.flat) h += '<p class="muted" style="font-size:14px;margin:10px 0 0">Tes réponses restent souvent proches du milieu. Soit tu es réellement nuancé(e) sur ces points, soit tu as hésité : dans ce cas, le portrait est moins tranché qu’il pourrait l’être.</p>'.replace(/\(e\)/g, ST.g === 'f' ? 'e' : '');
+  if (A.flat) h += '<p class="muted" style="font-size:14px;margin:10px 0 0">' + g('Tes scores sortent peu de la moyenne. Soit tu es réellement nuancé(e) sur ces points, soit tu as souvent hésité : dans ce cas, le portrait est moins tranché qu’il pourrait l’être.') + '</p>';
   if (!full) h += '<p class="muted" style="font-size:14px;margin:10px 0 0">Portrait partiel : termine les 3 sessions pour l’ensemble des traits.</p>';
   h += '</div>';
   var fs = A.facets.filter(function (o) { return o.inf; });
-  fs.sort(function (a, b) { return Math.abs(b.x - 3) - Math.abs(a.x - 3); });
-  if (fs.length) { h += '<div class="box"><b class="d" style="font-size:22px">CE QUI RESSORT LE PLUS</b>'; fs.slice(0, 5).forEach(function (o) { var F = FACETS[o.f]; h += '<div class="fct"><span><b>' + esc(F[0]) + '</b><br>' + esc(fdesc(o.f, o.x)) + (SKEW[o.f] ? '<br><small class="muted">La plupart des gens se notent très haut ici : un score moyen ou bas est donc parlant.</small>' : '') + '</span><span class="muted" style="white-space:nowrap">' + word(o.x) + '</span></div>'; }); h += '</div>'; }
-  h += '<div class="box"><b class="d" style="font-size:22px">TES 6 GRANDS TRAITS</b><p class="muted" style="font-size:13px;margin:4px 0 0">Le point : ta position sur l’échelle. La bande : la marge d’incertitude.</p>';
+  fs.sort(function (a, b) { return Math.abs(b.z) - Math.abs(a.z); });
+  if (fs.length) { h += '<div class="box"><b class="d" style="font-size:22px">CE QUI TE DISTINGUE LE PLUS</b>'; fs.slice(0, 5).forEach(function (o) { var F = FACETS[o.f], s = stat(o.f, o.x); h += '<div class="fct"><span><b>' + esc(F[0]) + '</b><br>' + esc(fdesc(o.f, o.x)) + (s.p !== null ? '<br><small class="muted">' + pctTxt(s) + '</small>' : '') + '</span><span class="muted" style="white-space:nowrap">' + label(o.f, o.x) + '</span></div>'; }); h += '</div>'; }
+  h += '<div class="box"><b class="d" style="font-size:22px">TES 6 GRANDS TRAITS</b><p class="muted" style="font-size:13px;margin:4px 0 0">Le point : ta position par rapport aux autres (au centre = la moyenne). La bande : la marge d’incertitude.</p>';
   Object.keys(TRAITS).forEach(function (t) {
     var x = traitScore(t), T = TRAITS[t];
-    h += '<div class="tr"><div class="h"><span>' + T.name + '</span><span class="muted">' + (x === null ? 'Pas encore mesuré' : word(x)) + '</span></div>';
+    h += '<div class="tr"><div class="h"><span>' + T.name + '</span><span class="muted">' + (x === null ? 'Pas encore mesuré' : label(t, x)) + '</span></div>';
     if (x !== null) {
-      var p = bandPos(x);
-      h += '<div class="scale"><span class="band" style="left:' + Math.max(0, p - 7) + '%;width:14%"></span><span class="dot" style="left:calc(' + p + '% - 8px)"></span></div><div class="ends"><span>' + g(T.low) + '</span><span>' + g(T.high) + '</span></div>';
+      var s = stat(t, x), p, lo, hi;
+      if (s.p !== null) { p = s.p; lo = s.plo; hi = s.phi; } else { p = (x - 1) / 4 * 100; lo = p - 7; hi = p + 7; }
+      lo = Math.max(0, lo); hi = Math.min(100, hi);
+      h += '<div class="scale"><span class="band" style="left:' + lo + '%;width:' + (hi - lo) + '%"></span><span class="dot" style="left:calc(' + p + '% - 8px)"></span></div><div class="ends"><span>' + g(T.low) + '</span><span>' + g(T.high) + '</span></div>';
+      h += '<div class="muted" style="font-size:12px;margin-top:2px">' + (s.p !== null ? 'Repère : ' + pctTxt(s) + '.' : 'Pas de repère publié : position sur l’échelle de 1 à 5.') + '</div>';
       h += '<details><summary>Voir les facettes</summary>';
-      Object.keys(FACETS).filter(function (f) { return f[0] === t; }).forEach(function (f) { var y = facetScore(f); h += '<div class="fct"><span>' + esc(FACETS[f][0]) + '</span><span class="muted">' + (y === null ? '—' : word(y)) + '</span></div>'; });
+      Object.keys(FACETS).filter(function (f) { return f[0] === t; }).forEach(function (f) { var y = facetScore(f); h += '<div class="fct"><span>' + esc(FACETS[f][0]) + '</span><span class="muted">' + (y === null ? '—' : label(f, y)) + '</span></div>'; });
       h += '</details>';
     }
     h += '</div>';
   });
   h += '</div>';
   var q = quality();
-  h += '<div class="box"><b class="d" style="font-size:22px">FIABILITÉ</b><p class="txt" style="margin-top:6px;font-size:15px">' + (q.length ? 'Confiance réduite : ' + q.join(', ') + '. Tu peux refaire une session à tête reposée.' : 'Aucun signal d’alerte dans tes réponses.') + ' Les positions sont sur l’échelle de 1 à 5, sans comparaison à une population française (pas encore de normes).</p></div>';
+  h += '<div class="box"><b class="d" style="font-size:22px">FIABILITÉ</b><p class="txt" style="margin-top:6px;font-size:15px">' + (q.length ? 'Confiance réduite : ' + q.join(', ') + '. Tu peux refaire une session à tête reposée.' : 'Aucun signal d’alerte dans tes réponses.') + '</p><p class="txt muted" style="margin-top:8px;font-size:14px">Comparaison : 320 000 personnes ayant répondu aux mêmes questions en anglais (États-Unis, Kajonius &amp; Johnson, 2019). Repère solide mais approximatif : pas de normes françaises, ni séparées par sexe ou par âge. Honnêteté-Humilité : pas de repère, position brute.</p></div>';
   h += '<div class="box"><b class="d" style="font-size:22px">ALLER PLUS LOIN AVEC CLAUDE</b><p class="txt muted" style="margin-top:6px;font-size:15px">Copie tes résultats, puis colle-les dans Claude : il rédigera un portrait détaillé à partir de tes scores, selon les règles de Myself.</p><button class="btn small" style="margin-top:10px" data-claude="1">COPIER POUR CLAUDE</button></div>';
   h += '<div class="box"><b class="d" style="font-size:22px">CE QU’ON NE SAIT PAS ENCORE</b><p class="txt muted" style="margin-top:6px;font-size:15px">Tes valeurs, tes intérêts, tes émotions, tes relations, et le regard de tes proches : ces modules arrivent. Pour l’instant, ce portrait repose uniquement sur ce que tu déclares.</p></div>';
   h += '<div class="care" style="margin-top:14px"><b>Prendre soin de soi.</b> Ce rapport décrit, il ne diagnostique rien. Si tu traverses une période difficile, parles-en à un proche ou à un professionnel. En cas de détresse : 3114, 24 h/24, gratuit.</div></div>';
@@ -383,9 +422,9 @@ var shownAt = Date.now(), busy = false;
 function advance() { busy = false; var r = ST.run; if (r.i < SESS[r.s].length - 1) { r.i++; } else { ST.run = null; var all = nextSess() < 0; ST.tab = all ? 'rep' : 'home'; toast(all ? '✓ Ton portrait est prêt' : '✓ Session ' + (r.s + 1) + ' terminée'); } save(); route(); window.scrollTo(0, 0); shownAt = Date.now(); }
 function claudeText() {
   var A0 = analyse(); var out = { app: 'Myself', version: APPVER, prenom: ST.name || null, accord: ST.g, traits: {}, facettes: {}, synthese_app: A0.lines, ecart_type_facettes: Math.round(A0.sd * 100) / 100, qualite: quality() };
-  Object.keys(TRAITS).forEach(function (t) { var x = traitScore(t); out.traits[TRAITS[t].name] = x === null ? null : Math.round(x * 100) / 100; });
-  Object.keys(FACETS).forEach(function (f) { var y = facetScore(f); out.facettes[f + ' ' + FACETS[f][0]] = y === null ? null : Math.round(y * 100) / 100; });
-  return "Voici mes résultats à Myself, une appli de connaissance de soi (items IPIP-NEO-120 et IPIP-HEXACO, échelle de 1 à 5, sans normes françaises). Rédige mon portrait en français, en me tutoyant, en 600 mots maximum : 1) une phrase « ta clé » ; 2) mes traits dominants et leurs nuances via les facettes ; 3) mes ressources et les situations qui me coûtent de l'énergie ; 4) ce que tu ne peux pas conclure. Règles strictes : aucune phrase qui pourrait s'appliquer à n'importe qui (effet Barnum) ; chaque affirmation doit s'appuyer sur un score précis que tu cites entre parenthèses ; exploite surtout les contrastes entre facettes d'un même trait et les combinaisons de traits ; les facettes Franchise, Altruisme, Conciliation, Sens du devoir et Équité sont presque toujours notées haut, ne les interprète que si elles sont moyennes ou basses ; ne jamais poser de diagnostic ; aucun pourcentage ni comparaison à une population ; si le profil est peu tranché, dis-le au lieu de broder.\n\n" + JSON.stringify(out, null, 1);
+  Object.keys(TRAITS).forEach(function (t) { var x = traitScore(t), st = x === null ? null : stat(t, x); out.traits[TRAITS[t].name] = x === null ? null : { score_1_5: Math.round(x * 100) / 100, centile_repere_US: st.p === null ? null : Math.round(st.p), niveau: label(t, x) }; });
+  Object.keys(FACETS).forEach(function (f) { var y = facetScore(f), st = y === null ? null : stat(f, y); out.facettes[f + ' ' + FACETS[f][0]] = y === null ? null : { score_1_5: Math.round(y * 100) / 100, centile_repere_US: st.p === null ? null : Math.round(st.p), niveau: label(f, y) }; });
+  return "Voici mes résultats à Myself, une appli de connaissance de soi (items IPIP-NEO-120 et IPIP-HEXACO, échelle de 1 à 5 ; centiles calculés par rapport à 320 128 répondants américains, Kajonius & Johnson 2019, repère approximatif, pas de normes françaises ; Honnêteté-Humilité sans repère). Rédige mon portrait en français, en me tutoyant, en 600 mots maximum : 1) une phrase « ta clé » ; 2) mes traits dominants et leurs nuances via les facettes ; 3) mes ressources et les situations qui me coûtent de l'énergie ; 4) ce que tu ne peux pas conclure. Règles strictes : aucune phrase qui pourrait s'appliquer à n'importe qui (effet Barnum) ; chaque affirmation doit s'appuyer sur un score précis que tu cites entre parenthèses ; exploite surtout les contrastes entre facettes d'un même trait et les combinaisons de traits ; Équité (H2) est presque toujours notée haut et n'a pas de repère : ne l'interprète que si elle est moyenne ou basse ; ne jamais poser de diagnostic ; utilise les niveaux et centiles fournis (repère américain approximatif, à présenter comme tel) plutôt que les scores bruts ; si le profil est peu tranché, dis-le au lieu de broder.\n\n" + JSON.stringify(out, null, 1);
 }
 function copy(t, ok) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { toast(ok); }, function () { window.prompt('Copie ce texte :', t); }); else window.prompt('Copie ce texte :', t); }
 document.addEventListener('click', function (ev) {
