@@ -164,6 +164,10 @@ label.f { font-weight: 600; font-size: 13px; color: var(--muted); }
 input.in { border: 1px solid var(--line); border-radius: 10px; }
 .toast { background: var(--ink); color: var(--paper); border-radius: 22px; font-weight: 500; font-size: 14px; bottom: calc(env(safe-area-inset-bottom) + 84px); }
 .mqk { border-top: 1px solid var(--line); }
+.duo { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 10px; align-items: stretch; padding: 0 4px; }
+.duo .pa, .duo .pb { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 12px; font-family: var(--serif); font-weight: 600; font-size: clamp(17px, 4.9vw, 21px); line-height: 1.2; display: flex; align-items: center; }
+.duo .pb { text-align: right; justify-content: flex-end; }
+.duo .ou { align-self: center; font-size: 12px; color: var(--muted); font-style: italic; }
 /* ===== rapport : format document ===== */
 .doc { --ink:#1d2330; --acc:#E9DDC7; --acc2:#8A6D3B; --card:#ffffff; --sand:#f4f5f7; --muted:#6b7280; background:#FFFDF9; color:#1d2330; margin:12px 10px 0; border:1px solid #E3DBCC; padding:24px 20px 26px; border-radius:16px;  font-size:16px; line-height:1.6; }
 .doc .cover { border-bottom:1px solid #e5e7eb; padding-bottom:16px; }
@@ -228,7 +232,7 @@ input.in { border: 1px solid var(--line); border-radius: 10px; }
 <div class="wrap" id="app"></div>
 <nav class="nav" id="nav" aria-label="Sections"></nav>
 <script>
-var APPVER = '2026.12.03-29';
+var APPVER = '2026.12.03-31';
 /* ================= DONNÉES ================= */
 var TRAITS = {
   N: { name: 'Sensibilité émotionnelle', low: 'Calme', high: 'Réactif(ve)', hi: "Tu ressens les choses avec intensité : les tensions, les imprévus et les inquiétudes te touchent vite, et tu les vis pleinement.", mid: "Tes émotions réagissent aux événements sans te submerger la plupart du temps.", lo: "Tu gardes ton calme dans la plupart des situations : peu de choses te déstabilisent durablement." },
@@ -570,12 +574,12 @@ function qdef(code) {
   if (p === 'RT') return { k: 'À quel point cette phrase te ressemble ?', text: ITEM[code.slice(3)].text, opts: L5(LABELS) };
   if (p === 'M') return { k: 'Ceux qui te connaissent bien diraient-ils ça de toi ?', text: ITEM[code.slice(2)].text, opts: L5(LAB_M) };
   if (p === 'S' || p === 'P') { var b = BP[code]; return { k: p === 'S' ? 'Telle que tu aimerais être, plutôt…' : 'Ceux qui te connaissent bien te décriraient plutôt…', ab: [b[0], b[1]], opts: [[1, 'Tout à fait A'], [2, 'Plutôt A'], [3, 'Entre les deux'], [4, 'Plutôt B'], [5, 'Tout à fait B']] }; }
-  if (p === 'C') return { k: 'Au cours des 30 derniers jours, combien de fois…', text: CB[code][0], opts: code === 'C-H-1' ? LAB_FH : LAB_F, small: 1 };
+  if (p === 'C') return { k: 'Au cours des 30 derniers jours, combien de fois…', text: CB[code][0], opts: (code === 'C-H-1' ? LAB_FH.filter(function (o) { return o[0] > 0; }).sort(function (x, y) { return x[0] - y[0]; }).concat([[-1, LAB_FH[3][1]]]) : LAB_F), small: 1, ordered: 1 };
   if (p === 'X') return { k: 'À quel point cette phrase te ressemble ?', text: XB[code], opts: L5(LABELS).concat([[-1, 'Ne s’applique pas à moi']]), small: 1 };
   if (p === 'FC') { var pr = FC[+code.slice(3) - 1]; return { k: 'Laquelle te ressemble le plus ?', text: 'Choisis, même si les deux te ressemblent.', opts: fcSwap(+code.slice(3)) ? [[2, pr[3]], [1, pr[1]]] : [[1, pr[1]], [2, pr[3]]], small: 1, wrap: 1, fc: 1 }; }
   if (p === 'K') return { k: 'À quel point cette phrase te ressemble ?', text: KB[+code.slice(2) - 1], opts: L5(LABELS) };
   if (code === 'CONS-1') return { k: 'Question facultative', text: 'La question suivante porte sur la religion (donnée sensible). Ta réponse reste uniquement sur ce téléphone. Veux-tu y répondre ?', opts: [[1, 'Oui, je veux répondre'], [2, 'Non, passer cette question']], small: 1, wrap: 1 };
-  if (p === 'V') return { k: 'À quel point cette personne te ressemble ?', text: VAL[code][0], opts: L5(LAB_V).concat([[6, LAB_V[5]]]).filter(function (o, i) { return i < 6; }).concat(code === 'V-02' ? [[-1, 'Je préfère ne pas répondre']] : []), small: 1, wrap: 1 };
+  if (p === 'V') return { k: 'À quel point cette personne te ressemble ?', text: VAL[code][0], opts: L5(LAB_V).concat([[6, LAB_V[5]]]).filter(function (o, i) { return i < 6; }).concat(code === 'V-02' ? [[-1, 'Je préfère ne pas répondre']] : []), small: 1, ordered: 1 };
   if (p === 'DV') { var dv = DIL[code]; return { k: 'Les deux se défendent. Vers quoi pencherais-tu vraiment ?', ab: [dv[0], dv[1]], opts: [[1, 'Clairement A'], [2, 'Plutôt A'], [3, 'Plutôt B'], [4, 'Clairement B'], [-1, 'Je n\u2019arrive pas à me projeter']] }; }
   if (p === 'B') return { k: 'À ce moment de ta vie, est-ce vrai pour toi ?', text: NEED[code][0], opts: L5(LAB_B), small: 1 };
   if (p === 'I') return { k: 'Aimerais-tu faire cette activité ? (sans penser à la formation ni au salaire)', text: ACT[+code.slice(2) - 1], opts: L5(LAB_I), small: 1 };
@@ -675,6 +679,10 @@ function parcours() {
   soon.forEach(function (m) { h += '<div class="lnk" style="opacity:.75"><span class="num">·</span><span><span class="w d">' + esc(m[0]) + '</span><small>' + esc(m[1]) + '</small></span><span class="tag">BIENTÔT</span></div>'; });
   return h + '</div>';
 }
+function circRow(pos, a, sayf, attr) { /* cercles de gauche à droite, plus grands aux extrémités, pour 3 à 6 niveaux */
+  var n = pos.length, mid = (n - 1) / 2;
+  return '<div class="circles">' + pos.map(function (o, k) { var sz = Math.round(38 + 16 * Math.abs(k - mid) / mid); return '<button class="circ' + (a === o[0] ? ' sel' : '') + '" style="width:' + sz + 'px;height:' + sz + 'px" role="radio" aria-checked="' + (a === o[0]) + '" aria-label="' + esc(sayf(o)) + '" ' + (attr || 'data-ans') + '="' + o[0] + '"></button>'; }).join('') + '</div>';
+}
 function session() {
   if (ST.run.intro) return intro(ST.run.s);
   var code0 = SESS[ST.run.s][ST.run.i]; if (code0 === 'BART') return bartScreen(); if (code0.indexOf('MR-') === 0) return marsScreen(code0);
@@ -682,18 +690,21 @@ function session() {
   var h = '<div class="sess"><div class="qtop"><div class="row"><button class="x" data-stop="1" aria-label="Pause">✕</button><span>' + SMETA[r.s].t.toUpperCase() + ' · ' + (r.i + 1) + ' / ' + list.length + '</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(r.i / list.length * 100) + '%"></i></div></div>';
   var kk = ST.g === 'f' ? q.k : q.k.replace('Telle que', 'Tel que');
   if (q.ab) {
-    /* échelle visuelle : proposition 1 en haut, proposition 2 en bas, les réponses entre les deux */
-    var lab = function (o) { return o[1].replace(/^(Tout à fait|Clairement) [AB]$/, '$1').replace(/^Plutôt [AB]$/, 'Plutôt'); };
-    var up = q.opts.filter(function (o) { return o[0] > 0 && /A$/.test(o[1]); }), mid = q.opts.filter(function (o) { return o[0] > 0 && !/[AB]$/.test(o[1]); }), dn = q.opts.filter(function (o) { return o[0] > 0 && /B$/.test(o[1]); }), na = q.opts.filter(function (o) { return o[0] < 0; });
-    var btn = function (o, arrow) { return '<button class="opt sc' + (a === o[0] ? ' sel' : '') + '" role="radio" aria-checked="' + (a === o[0]) + '" data-ans="' + o[0] + '">' + (arrow ? '<span style="color:var(--gold);font-size:11px;margin-right:8px">' + arrow + '</span>' : '') + esc(lab(o)) + '</button>'; };
-    h += '<div class="q sc"><div class="k">' + esc(kk) + '</div></div><div class="opts sc" role="radiogroup">';
-    h += '<div class="pole">' + esc(g(q.ab[0])) + '</div>' + up.map(function (o) { return btn(o, '▲'); }).join('') + mid.map(function (o) { return btn(o, ''); }).join('') + dn.map(function (o) { return btn(o, '▼'); }).join('') + '<div class="pole">' + esc(g(q.ab[1])) + '</div>' + na.map(function (o) { return btn(o, ''); }).join('');
-  } else if (!q.wrap && q.opts.filter(function (o) { return o[0] > 0; }).length === 5) {
+    /* échelle de gauche à droite : proposition A à gauche, B à droite, des cercles entre les deux ; le choix s'écrit en clair */
+    var pos = q.opts.filter(function (o) { return o[0] > 0; }), na = q.opts.filter(function (o) { return o[0] < 0; }), A = g(q.ab[0]), Bp = g(q.ab[1]);
+    var say = function (o) { var t = o[1]; if (/A$/.test(t)) return (/^Plutôt/.test(t) ? 'Plutôt : ' : 'Clairement : ') + lc(A); if (/B$/.test(t)) return (/^Plutôt/.test(t) ? 'Plutôt : ' : 'Clairement : ') + lc(Bp); return 'Un peu des deux'; };
+    var cls = pos.length === 4 ? ['c0', 'c1', 'c3', 'c4'] : ['c0', 'c1', 'c2', 'c3', 'c4'], cur = pos.filter(function (o) { return o[0] === a; })[0];
+    h += '<div class="q lk" style="justify-content:flex-start;padding-top:22px"><div class="k">' + esc(kk) + '</div></div><div class="opts lkw" role="radiogroup" aria-label="Ta réponse">';
+    h += '<div class="duo"><div class="pa">' + esc(A) + '</div><div class="ou">ou</div><div class="pb">' + esc(Bp) + '</div></div>';
+    h += circRow(pos, a, say).replace('class="circles"', 'class="circles" style="margin-top:18px"');
+    h += '<div class="circ-ends"><span>Plutôt à gauche</span><span>Plutôt à droite</span></div><div class="circ-lab" style="font-size:18px;line-height:1.25">' + (cur ? esc(say(cur)) : '') + '</div>';
+    h += na.map(function (o) { return '<button class="na' + (a === o[0] ? ' sel' : '') + '" data-ans="' + o[0] + '">' + esc(g(o[1])) + '</button>'; }).join('');
+  } else if (!q.fc && (q.ordered || !q.wrap) && q.opts.filter(function (o) { return o[0] > 0; }).length >= 3 && q.opts.filter(function (o) { return o[0] > 0; }).length <= 6) {
     /* échelle à 5 niveaux : 5 cercles, libellés aux extrémités, choix affiché en toutes lettres */
     var five = q.opts.filter(function (o) { return o[0] > 0; }), extra = q.opts.filter(function (o) { return o[0] < 0; }), cur = five.filter(function (o) { return o[0] === a; })[0];
     h += '<div class="q lk"><div class="k">' + esc(kk) + '</div><h2 class="d' + (q.small ? ' sm' : '') + '">' + esc(g(q.text)) + '</h2></div><div class="opts lkw" role="radiogroup" aria-label="Ta réponse">';
-    h += '<div class="circles">' + five.map(function (o, k) { return '<button class="circ c' + k + (a === o[0] ? ' sel' : '') + '" role="radio" aria-checked="' + (a === o[0]) + '" aria-label="' + esc(g(o[1])) + '" data-ans="' + o[0] + '"></button>'; }).join('') + '</div>';
-    h += '<div class="circ-ends"><span>' + esc(g(five[0][1])) + '</span><span>' + esc(g(five[4][1])) + '</span></div><div class="circ-lab">' + (cur ? esc(g(cur[1])) : '') + '</div>';
+    h += circRow(five, a, function (o) { return g(o[1]); });
+    h += '<div class="circ-ends"><span>' + esc(g(five[0][1])) + '</span><span>' + esc(g(five[five.length - 1][1])) + '</span></div><div class="circ-lab">' + (cur ? esc(g(cur[1])) : '') + '</div>';
     h += extra.map(function (o) { return '<button class="na' + (a === o[0] ? ' sel' : '') + '" data-ans="' + o[0] + '">' + esc(g(o[1])) + '</button>'; }).join('');
   } else {
   h += '<div class="q"><div class="k">' + esc(kk) + '</div><h2 class="d' + (q.small ? ' sm' : '') + '">' + esc(g(q.text)) + '</h2></div><div class="opts" role="radiogroup">';
@@ -949,7 +960,8 @@ function testsHTML() {
   return h;
 }
 /* ================= CONSIGNES ET EXEMPLE AVANT CHAQUE SESSION ================= */
-function exCircles(sel, left, right, lab) { return '<div class="circles" aria-hidden="true" style="padding:0 6px">' + [0, 1, 2, 3, 4].map(function (k) { return '<span class="circ c' + k + (k === sel ? ' sel' : '') + '" style="display:inline-block"></span>'; }).join('') + '</div><div class="circ-ends" style="padding:8px 4px 0"><span>' + left + '</span><span>' + right + '</span></div><div class="circ-lab" style="font-size:18px;margin-top:8px">' + lab + '</div>'; }
+function exCircles(sel, left, right, lab, n) { n = n || 5; var mid = (n - 1) / 2; return '<div class="circles" aria-hidden="true" style="padding:0 6px">' + Array.apply(null, Array(n)).map(function (x, k) { var sz = Math.round(38 + 16 * Math.abs(k - mid) / mid); return '<span class="circ' + (k === sel ? ' sel' : '') + '" style="display:inline-block;width:' + sz + 'px;height:' + sz + 'px"></span>'; }).join('') + '</div><div class="circ-ends" style="padding:8px 4px 0"><span>' + left + '</span><span>' + right + '</span></div><div class="circ-lab" style="font-size:18px;margin-top:8px">' + lab + '</div>'; }
+function exDuo(A, B, sel, lab) { return '<div class="duo" style="padding:0"><div class="pa" style="font-size:17px">' + A + '</div><div class="ou">ou</div><div class="pb" style="font-size:17px">' + B + '</div></div>' + exCircles(sel, 'Plutôt à gauche', 'Plutôt à droite', lab).replace('padding:0 6px', 'padding:14px 6px 0'); }
 function exList(items, sel) { return items.map(function (t, i) { return '<div class="opt' + (i === sel ? ' sel' : '') + '" style="height:auto;min-height:44px;padding:8px 14px;margin-top:8px;font-size:15px">' + t + '</div>'; }).join(''); }
 function exBox(q, body) { return '<div style="margin-top:14px;border:1px dashed var(--gold);border-radius:14px;padding:14px"><div style="font-size:11px;letter-spacing:.16em;color:var(--acc2);font-weight:600">EXEMPLE</div>' + (q ? '<div class="d" style="font-size:22px;margin-top:6px;line-height:1.2">' + q + '</div>' : '') + '<div style="margin-top:10px">' + body + '</div></div>'; }
 var LIK = function (q, why) { return exBox(q, exCircles(3, 'Ne me ressemble pas du tout', 'Me ressemble tout à fait', 'Me ressemble assez') + '<p class="muted" style="font-size:13px;margin:8px 0 0">' + why + '</p>'); };
@@ -957,16 +969,16 @@ function intro(s) {
   var T = {
     0: ['Des phrases qui décrivent des façons d’être. Pour chacune, indique à quel point elle te ressemble, <b>tel(le) que tu es en général aujourd’hui</b>, pas tel(le) que tu aimerais être. Réponds spontanément : ta première impression est souvent la plus juste. Tu peux passer une question si elle ne te parle pas.', LIK('« J’aime cuisiner pour les autres. »', 'Si c’est plutôt vrai pour toi, sans être une passion, touche le 4e cercle. Plus le cercle est proche d’un bord, plus ta réponse est nette.')],
     14: ['Quelques phrases de plus, uniquement sur tes traits les plus marqués, pour rendre ton portrait plus précis. Même principe : à quel point chaque phrase te ressemble aujourd’hui.', LIK('« Je range mes affaires avant de partir. »', 'Choisis le cercle qui correspond à ce que tu fais d’habitude.')],
-    13: ['Des phrases sur la façon dont tu te considères. Indique si tu es d’accord, en pensant à ce que tu ressens en général.', exBox('« Je suis satisfait(e) de ma journée. »', exList(['Tout à fait en désaccord', 'Plutôt en désaccord', 'Plutôt en accord', 'Tout à fait en accord'], 2))],
-    3: ['Cette fois, réponds <b>comme tu aimerais être</b>, pas comme tu es. Chaque question propose deux façons d’être, toutes deux défendables. Place-toi entre les deux : plus tu choisis près d’une proposition, plus tu aimerais lui ressembler.', exBox('', '<div class="pole">Qui aime le calme</div>' + exList(['▲ Tout à fait', '▲ Plutôt', 'Entre les deux', '▼ Plutôt', '▼ Tout à fait'], 3) + '<div class="pole" style="margin-top:8px">Qui aime les sensations fortes</div><p class="muted" style="font-size:13px;margin:8px 0 0">Ici, la personne aimerait être plutôt attirée par les sensations fortes.</p>')],
+    13: ['Des phrases sur la façon dont tu te considères. Indique si tu es d’accord, en pensant à ce que tu ressens en général.', exBox('« Je suis satisfait(e) de ma journée. »', exCircles(2, 'Tout à fait en désaccord', 'Tout à fait en accord', 'Plutôt en accord', 4))],
+    3: ['Cette fois, réponds <b>comme tu aimerais être</b>, pas comme tu es. Chaque question propose deux façons d’être, une à gauche et une à droite, toutes deux défendables. Touche le cercle qui te correspond : plus il est proche d’une proposition, plus tu aimerais lui ressembler. Le cercle du milieu veut dire « un peu des deux ».', exBox('', exDuo('Qui aime le calme', 'Qui aime les sensations fortes', 3, 'Plutôt : qui aime les sensations fortes') + '<p class="muted" style="font-size:13px;margin:8px 0 0">Ici, la personne aimerait être plutôt attirée par les sensations fortes. Le cercle du milieu veut dire « un peu des deux ».</p>')],
     4: ['Imagine ce que diraient de toi <b>ceux qui te connaissent bien</b> (famille, amis, collègues). Ce n’est pas ce que tu penses de toi : c’est l’image que tu crois renvoyer.', exBox('« Il/elle arrive toujours à l’heure. »', exCircles(4, 'Ils ne le diraient pas du tout', 'Ils le diraient tout à fait', 'Ils le diraient tout à fait'))],
-    5: ['Des faits, pas des opinions : combien de fois as-tu fait chaque chose <b>au cours des 30 derniers jours</b> ? Si la situation ne s’est pas présentée, choisis « Je n’en ai pas eu l’occasion ». Ensuite, quelques phrases selon le contexte et 6 scénarios.', exBox('« … as-tu oublié un rendez-vous ? »', exList(['0 fois', '1 à 2 fois', '3 à 5 fois', '6 fois ou plus', 'Je n’en ai pas eu l’occasion'], 1))],
+    5: ['Des faits, pas des opinions : combien de fois as-tu fait chaque chose <b>au cours des 30 derniers jours</b> ? Si la situation ne s’est pas présentée, choisis « Je n’en ai pas eu l’occasion ». Ensuite, quelques phrases selon le contexte et 6 scénarios.', exBox('« … as-tu oublié un rendez-vous ? »', exCircles(1, '0 fois', '6 fois ou plus', '1 à 2 fois', 4) + '<p class="muted" style="font-size:13px;margin:8px 0 0;text-align:center;text-decoration:underline">Je n’en ai pas eu l’occasion</p>')],
     7: ['À chaque fois, deux phrases. Choisis <b>celle qui te ressemble le plus</b>, même si les deux te ressemblent, ou si aucune ne te ressemble vraiment. Il n’y a pas de bonne réponse : les deux sont des qualités. Quelques phrases classiques sont glissées entre les paires.', exBox('Laquelle te ressemble le plus ?', exList(['J’aime les longues balades.', 'J’aime les bons repas entre amis.'], 1) + '<p class="muted" style="font-size:13px;margin:8px 0 0">Même si tu aimes les deux, tranche.</p>')],
-    8: ['De courts portraits de personnes. Pour chacun, indique à quel point <b>cette personne te ressemble</b>. Ensuite, 8 dilemmes : deux choix défendables, dis vers lequel tu pencherais vraiment.', exBox('« Pour cette personne, il est important d’avoir du temps pour sa famille. »', exList(['Pas du tout comme moi', 'Pas comme moi', 'Un peu comme moi', 'Assez comme moi', 'Comme moi', 'Tout à fait comme moi'], 4))],
+    8: ['De courts portraits de personnes. Pour chacun, indique à quel point <b>cette personne te ressemble</b>. Ensuite, 8 dilemmes : deux choix défendables, dis vers lequel tu pencherais vraiment.', exBox('« Pour cette personne, il est important d’avoir du temps pour sa famille. »', exCircles(4, 'Pas du tout comme moi', 'Tout à fait comme moi', 'Comme moi', 6))],
     9: ['Des phrases sur ce que tu vis <b>en ce moment</b>, dans ta vie actuelle. Indique à quel point chacune est vraie pour toi aujourd’hui.', LIK('« Je me sens bien entouré(e). »', 'Ici, les libellés vont de « Complètement faux » à « Complètement vrai ».')],
     10: ['Des activités de travail. Pour chacune, dis si tu aimerais la faire. <b>Ne pense ni à la formation nécessaire, ni au salaire</b> : seulement à l’activité elle-même.', exBox('« Organiser un événement. »', exCircles(3, 'Je n’aimerais pas du tout', 'J’aimerais beaucoup', 'J’aimerais'))],
     11: ['Suite des activités de travail. Même principe : aimerais-tu les faire, sans penser à la formation ni au salaire ?', exBox('« Réparer un vélo. »', exCircles(1, 'Je n’aimerais pas du tout', 'J’aimerais beaucoup', 'Je n’aimerais pas'))],
-    12: ['Deux conditions de travail à chaque fois. Place-toi entre les deux selon ce qui te conviendrait le mieux <b>dans un travail idéal</b>.', exBox('', '<div class="pole">Travailler en ville</div>' + exList(['▲ Tout à fait', '▲ Plutôt', 'Entre les deux', '▼ Plutôt', '▼ Tout à fait'], 1) + '<div class="pole" style="margin-top:8px">Travailler à la campagne</div>')],
+    12: ['Deux conditions de travail à chaque fois, une à gauche et une à droite. Touche le cercle le plus proche de ce qui te conviendrait <b>dans un travail idéal</b>.', exBox('', exDuo('Travailler en ville', 'Travailler à la campagne', 1, 'Plutôt : travailler en ville'))],
     16: ['D’abord <b>7 petits problèmes</b> : lis chacun attentivement, puis choisis la bonne réponse. Ensuite, <b>3 situations de partage d’argent</b> avec un inconnu : réponds comme tu ferais vraiment, il n’y a pas de bonne réponse.', ''],
     17: ['27 choix entre une somme d’argent <b>tout de suite</b> et une somme plus grande <b>plus tard</b>. Imagine que l’argent est réel et choisis ce que tu préférerais vraiment. Il n’y a pas de bonne réponse.', exBox('Que préfères-tu ?', exList(['50 € aujourd’hui', '55 € dans 30 jours'], 0) + '<p class="muted" style="font-size:13px;margin:8px 0 0">Ici, la personne préfère les 50 € tout de suite.</p>')],
     19: ['5 questions sur ton rythme <b>naturel</b> : réponds comme si tu étais libre de tes horaires (vacances, jours de repos), pas selon tes horaires de travail.', exBox('« À quelle heure te lèverais-tu si tu étais libre ? »', exList(['Entre 6 h 30 et 7 h 45', 'Entre 7 h 45 et 9 h 45'], 1))],
@@ -1169,9 +1181,10 @@ function proche() {
   if (PX.i < 0) return '<div class="hero"><small>QUI SUIS-JE ?</small><h1 class="d">' + nm + ' te demande <span>ton regard.</span></h1><p>' + nm + ' fait un travail pour mieux se connaître, et ton avis compte.</p></div><div class="sec"><div class="box"><p class="txt">30 phrases, environ 4 minutes, sans rien installer.</p><p class="txt" style="margin-top:8px">Pense à ' + nm + ' tel' + (f ? 'le' : '') + ' que tu ' + (f ? 'la' : 'le') + ' connais aujourd’hui, pas tel' + (f ? 'le' : '') + ' que tu aimerais qu’' + (f ? 'elle' : 'il') + ' soit. Sois honnête : c’est ce qui l’aidera vraiment.</p><p class="txt muted" style="margin-top:8px;font-size:14px">Anonyme : ' + nm + ' ne verra jamais tes réponses une par une, seulement une moyenne d’au moins 3 proches.</p><button class="btn" style="margin-top:14px" data-pxstart="1">COMMENCER</button></div></div>';
   var i = PX.i, a = PX.a[i];
   var h = '<div class="sess"><div class="qtop"><div class="row"><span style="font-weight:800">REGARD SUR ' + nm.toUpperCase() + '</span><span>' + (i + 1) + ' / 30</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(i / 30 * 100) + '%"></i></div></div>';
-  h += '<div class="q"><div class="k">À quel point cette phrase ressemble à ' + nm + ' ?</div><h2 class="d">' + nm + ' ' + esc(pxG(RQ[i])) + '</h2></div><div class="opts" role="radiogroup">';
-  LAB_R.forEach(function (l, k) { h += '<button class="opt' + (a === k + 1 ? ' sel' : '') + '" data-pxans="' + (k + 1) + '">' + (k + 1) + ' · ' + l + '</button>'; });
-  h += '<button class="opt' + (a === 0 ? ' sel' : '') + '" data-pxans="0">Je ne sais pas</button></div><div class="qfoot"><button data-pxprev="1">‹ Précédente</button><span></span></div></div>';
+  h += '<div class="q lk"><div class="k">À quel point cette phrase ressemble à ' + nm + ' ?</div><h2 class="d">' + nm + ' ' + esc(pxG(RQ[i])) + '</h2></div><div class="opts" role="radiogroup">';
+  var pxo = LAB_R.map(function (l, k) { return [k + 1, l]; }), pcur = pxo.filter(function (o) { return o[0] === a; })[0];
+  h += circRow(pxo, a, function (o) { return o[1]; }, 'data-pxans') + '<div class="circ-ends"><span>' + LAB_R[0] + '</span><span>' + LAB_R[4] + '</span></div><div class="circ-lab">' + (pcur ? pcur[1] : '') + '</div>';
+  h += '<button class="na' + (a === 0 ? ' sel' : '') + '" data-pxans="0">Je ne sais pas</button></div><div class="qfoot"><button data-pxprev="1">‹ Précédente</button><span></span></div></div>';
   return h;
 }
 function pxRoute() { document.body.className = 'insess'; document.getElementById('nav').style.display = 'none'; document.getElementById('app').innerHTML = proche(); window.scrollTo(0, 0); }
