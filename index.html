@@ -3,57 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#F7F4EE">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Myself">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>Myself</title>
+<meta name="apple-mobile-web-app-title" content="Qui suis-je ?">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Qui suis-je ?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>
-@font-face { font-family: 'Anton'; src: url('anton.woff') format('woff'); font-display: swap; }
-:root { --ink:#111111; --paper:#FFFDF8; --card:#FFFFFF; --sand:#F3F1EA; --acc:#FDE68A; --acc2:#FF7A1A; --muted:#4B5563; --hero:#111111; --heroInk:#FFFFFF; --navBg:#111111; --fs:16px; }
-body.t-nuit { --ink:#E9EDF3; --paper:#0B0E13; --card:#141A23; --sand:#1B2230; --acc:#D4F53C; --acc2:#7DD3FC; --muted:#A7B1C2; --hero:#1A2336; --heroInk:#FFFFFF; --navBg:#000000; }
-body.t-ocean { --ink:#0F2A3D; --paper:#F2F7FA; --card:#FFFFFF; --sand:#E3EEF4; --acc:#9FD8E8; --acc2:#1F7A99; --muted:#40576A; --hero:#0F2A3D; --heroInk:#FFFFFF; --navBg:#0F2A3D; }
-body.t-rose { --ink:#2A1420; --paper:#FFF7F5; --card:#FFFFFF; --sand:#F8E8E4; --acc:#FFC4B8; --acc2:#D9486B; --muted:#5B4450; --hero:#2A1420; --heroInk:#FFFFFF; --navBg:#2A1420; }
+:root { --ink:#14213D; --paper:#F7F4EE; --card:#FFFFFF; --sand:#EFE9DD; --line:#E3DBCC; --acc:#14213D; --accInk:#F7F4EE; --acc2:#A07C45; --gold:#B08D57; --muted:#5A6377; --hero:#F7F4EE; --heroInk:#14213D; --navBg:#F7F4EE; --fs:16px; --serif:'Cormorant Garamond', 'Iowan Old Style', Georgia, 'Times New Roman', serif; --sans:Inter, -apple-system, 'SF Pro Text', system-ui, sans-serif; }
+body.t-nuit { --ink:#EDE6D8; --paper:#0F1626; --card:#16203A; --sand:#1E2A47; --line:#2A3657; --acc:#C9A96E; --accInk:#0F1626; --acc2:#C9A96E; --gold:#C9A96E; --muted:#A3ABBE; --hero:#0F1626; --heroInk:#EDE6D8; --navBg:#0F1626; }
 body.big { --fs:18px; }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: -apple-system, "SF Pro Text", Inter, Roboto, system-ui, sans-serif; font-size: var(--fs); -webkit-tap-highlight-color: transparent; }
-body { padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 110px) env(safe-area-inset-left); }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: var(--fs); -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
+body { padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 84px) env(safe-area-inset-left); }
 .wrap { max-width: 560px; margin: 0 auto; }
-.d { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: .01em; }
+.d { font-family: var(--serif); font-weight: 600; letter-spacing: 0; }
 button { font: inherit; color: inherit; cursor: pointer; }
-.hero { background: var(--hero); color: var(--heroInk); padding: 26px 18px 22px; }
-.hero small { display: block; color: var(--acc); font-weight: 800; letter-spacing: .14em; font-size: 12px; }
-.hero h1 { margin: 6px 0 0; font-size: 42px; line-height: .98; }
+.hero { background: var(--hero); color: var(--heroInk); padding: 34px 22px 8px; }
+.hero small { display: block; color: var(--acc2); font-weight: 600; letter-spacing: .2em; font-size: 11px; }
+.hero small::before { content: ''; display: block; width: 36px; height: 1px; background: var(--gold); margin-bottom: 14px; }
+.hero h1 { margin: 8px 0 0; font-size: 40px; line-height: 1.05; }
 .hero h1 span { color: var(--acc2); }
-.hero p { margin: 10px 0 0; font-size: 15px; opacity: .9; line-height: 1.4; }
-.sec { padding: 18px 16px 0; }
+.hero p { margin: 10px 0 0; font-size: 15px; color: var(--muted); line-height: 1.55; }
+.sec { padding: 18px 18px 0; }
 .t { font-size: 24px; margin: 0 0 10px; }
-.box { background: var(--card); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); border-radius: 16px; padding: 14px 16px; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px; }
 .box + .box { margin-top: 14px; }
-.btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; border: 3px solid var(--ink); border-radius: 14px; background: var(--acc); color: #111; font-family: Anton, Impact, sans-serif; font-size: 20px; letter-spacing: .02em; box-shadow: 3px 3px 0 var(--ink); }
-.btn.ghost { background: var(--card); color: var(--ink); }
-.btn.small { min-height: 46px; font-size: 16px; }
-.btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; border: 0; border-radius: 12px; background: var(--acc); color: var(--accInk); font-family: var(--sans); font-weight: 600; font-size: 16px; letter-spacing: .01em; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.btn.small { min-height: 46px; font-size: 15px; }
+.btn:active { opacity: .85; }
 .muted { color: var(--muted); }
-.bar { height: 12px; border: 2px solid var(--ink); border-radius: 8px; background: var(--sand); overflow: hidden; }
-.bar > i { display: block; height: 100%; background: var(--acc2); }
+.bar { height: 3px; border: 0; border-radius: 2px; background: var(--sand); overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--gold); }
 .row { display: flex; align-items: center; gap: 12px; }
-.lnk { display: flex; align-items: center; gap: 12px; background: var(--card); border: 3px solid var(--ink); border-radius: 14px; padding: 12px 14px; width: 100%; min-height: 60px; text-align: left; }
+.lnk { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; width: 100%; min-height: 64px; text-align: left; color: var(--ink); }
 .lnk + .lnk { margin-top: 10px; }
-.num { flex: none; width: 38px; height: 38px; border-radius: 10px; border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center; font-family: Anton, Impact, sans-serif; font-size: 18px; }
-.num.ok { background: var(--acc); color: #111; }
-.num.now { background: var(--acc2); color: #fff; }
-.lnk .w { font-family: Anton, Impact, sans-serif; font-size: 19px; line-height: 1.05; }
-.lnk small { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
-.tag { margin-left: auto; font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 99px; border: 2px solid var(--ink); white-space: nowrap; }
-.nav { position: fixed; left: 10px; right: 10px; bottom: calc(env(safe-area-inset-bottom) + 10px); z-index: 15; max-width: 540px; margin: 0 auto; background: var(--navBg); border-radius: 22px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 4px; padding: 5px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
-.nav button { background: none; border: 0; border-radius: 16px; color: #E5E7EB; min-height: 60px; font-family: Anton, Impact, sans-serif; font-size: 11px; letter-spacing: .03em; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
-.nav button.on { background: var(--acc); color: #111; }
-.nav svg { width: 22px; height: 22px; }
+.num { flex: none; width: 36px; height: 36px; border-radius: 18px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-weight: 600; font-size: 18px; color: var(--muted); }
+.num.ok { background: var(--acc); color: var(--accInk); border-color: var(--acc); font-family: var(--sans); font-size: 14px; }
+.num.now { background: var(--gold); color: #fff; border-color: var(--gold); }
+.lnk .w { font-family: var(--serif); font-weight: 600; font-size: 20px; line-height: 1.1; }
+.lnk small { display: block; font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+.tag { margin-left: auto; font-size: 10px; font-weight: 600; letter-spacing: .1em; padding: 4px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; background: var(--navBg); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); padding: 6px 8px calc(env(safe-area-inset-bottom) + 6px); }
+.nav button { background: none; border: 0; color: var(--muted); min-height: 54px; font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: .1em; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.nav button.on { color: var(--ink); }
+.nav button.on svg { color: var(--gold); }
+.nav svg { width: 21px; height: 21px; stroke-width: 1.5; }
 /* variantes de questions */
 .sess .q h2.sm { font-size: clamp(19px, 5.6vw, 26px); }
 .ab { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
@@ -71,6 +71,7 @@ body.insess { padding: 0; }
 .sess .q { flex: 1 1 auto; min-height: 0; padding: 12px 16px; }
 .sess .q h2 { font-size: clamp(21px, 6.6vw, 30px); }
 .sess .opts { gap: 8px; flex: none; }
+.sess .opts.lkw { padding-bottom: 6px; }
 .sess .opt { min-height: 0; height: clamp(44px, 6.6dvh, 54px); font-size: 16px; }
 .sess .qfoot { flex: none; padding: 6px 16px 8px; }
 .sess .qtop { position: static; padding: 8px 16px; }
@@ -122,16 +123,57 @@ details.det { margin-top: 18px; }
 details.det > summary { font-size: 22px; border: 3px solid var(--ink); border-radius: 14px; padding: 12px 16px; background: var(--card); color: var(--ink); list-style: none; }
 details.det > summary::after { content: ' ▾'; }
 details.det[open] > summary::after { content: ' ▴'; }
+/* ===== Cabinet : surcharges ===== */
+.qtop { background: var(--paper); border-bottom: 0; padding: 14px 20px 6px !important; }
+.qtop .row { font-size: 11px; font-weight: 600; letter-spacing: .14em; color: var(--acc2); }
+.qtop .bar { margin-top: 12px !important; }
+.x { background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 22px; width: 44px; height: 44px; padding: 0; font-size: 16px; font-weight: 400; }
+.q .k { font-size: 14px; font-weight: 400; color: var(--muted); }
+.q h2, .sess .q h2 { font-family: var(--serif); font-weight: 600; line-height: 1.15; font-size: clamp(26px, 8vw, 36px); }
+.sess .q h2.sm { font-size: clamp(22px, 6.4vw, 29px); }
+.q.lk { text-align: center; }
+.opt, .sess .opt { border: 1px solid var(--line); border-radius: 14px; background: var(--card); font-weight: 500; font-size: 16px; color: var(--ink); display: flex; align-items: center; gap: 12px; }
+.opt::before { content: ''; flex: none; width: 16px; height: 16px; border-radius: 8px; border: 1px solid #A9A08F; box-sizing: border-box; }
+.opt.sel { background: var(--card); color: var(--ink); border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.opt.sel::before { border: 5px solid var(--gold); }
+.opt.sc { justify-content: center; } .opt.sc::before { display: none; }
+.pole { border-left: 2px solid var(--gold); font-family: var(--serif); font-weight: 600; font-size: clamp(19px, 5.6vw, 23px); padding: 2px 12px; }
+.circles { display: flex; justify-content: space-between; align-items: center; padding: 0 22px; }
+.circ { border-radius: 50%; border: 1px solid #BDB29E; background: var(--card); padding: 0; }
+.circ.c0, .circ.c4 { width: 54px; height: 54px; } .circ.c1, .circ.c3 { width: 46px; height: 46px; } .circ.c2 { width: 40px; height: 40px; }
+.circ.sel { background: var(--acc); border-color: var(--acc); box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px var(--gold); }
+.circ-ends { display: flex; justify-content: space-between; gap: 20px; font-size: 12px; color: var(--muted); padding: 10px 20px 0; }
+.circ-ends span { max-width: 45%; } .circ-ends span:last-child { text-align: right; }
+.circ-lab { text-align: center; font-family: var(--serif); font-weight: 600; font-size: 21px; color: var(--acc2); min-height: 30px; margin-top: 14px; }
+.na { display: block; margin: 8px auto 0; background: none; border: 0; color: var(--muted); font-size: 14px; text-decoration: underline; min-height: 40px; }
+.qfoot button { font-weight: 500; }
+.key { background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+.key small { color: var(--acc2); font-weight: 600; }
+.key p { font-family: var(--serif); font-weight: 600; font-style: italic; }
+.scale { height: 6px; border: 0; background: var(--sand); }
+.scale .dot { top: -5px; width: 16px; height: 16px; background: var(--acc); border: 2px solid var(--paper); }
+.scale .band { top: 0; bottom: 0; background: #E6D7BC; }
+.fct { border-top: 1px solid var(--line); }
+.care { background: var(--sand); border: 0; border-radius: 12px; }
+.seg button { border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-weight: 500; min-height: 46px; }
+.seg button.on { background: var(--acc); color: var(--accInk); border-color: var(--acc); }
+.sw button { border: 1px solid var(--line); border-radius: 12px; }
+.sw button.on { box-shadow: none; outline: 2px solid var(--gold); outline-offset: 2px; }
+.sw .pal i { border: 1px solid rgba(0,0,0,.2); }
+label.f { font-weight: 600; font-size: 13px; color: var(--muted); }
+input.in { border: 1px solid var(--line); border-radius: 10px; }
+.toast { background: var(--ink); color: var(--paper); border-radius: 22px; font-weight: 500; font-size: 14px; bottom: calc(env(safe-area-inset-bottom) + 84px); }
+.mqk { border-top: 1px solid var(--line); }
 /* ===== rapport : format document ===== */
-.doc { --ink:#1d2330; --acc:#f6d7ae; --acc2:#b45309; --card:#ffffff; --sand:#f4f5f7; --muted:#6b7280; background:#fff; color:#1d2330; margin:12px 10px 0; padding:24px 20px 26px; border-radius:16px; box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.06); font-size:16px; line-height:1.6; }
+.doc { --ink:#1d2330; --acc:#E9DDC7; --acc2:#8A6D3B; --card:#ffffff; --sand:#f4f5f7; --muted:#6b7280; background:#FFFDF9; color:#1d2330; margin:12px 10px 0; border:1px solid #E3DBCC; padding:24px 20px 26px; border-radius:16px;  font-size:16px; line-height:1.6; }
 .doc .cover { border-bottom:1px solid #e5e7eb; padding-bottom:16px; }
-.doc .eyebrow { font-size:11px; letter-spacing:.16em; font-weight:700; color:#b45309; }
-.doc .cover h1 { font-family:Georgia,'Iowan Old Style','Times New Roman',serif; font-size:34px; line-height:1.1; margin:8px 0 6px; font-weight:700; color:#111827; }
+.doc .eyebrow { font-size:11px; letter-spacing:.16em; font-weight:700; color:#8A6D3B; }
+.doc .cover h1 { font-family:var(--serif); font-size:42px; line-height:1.1; margin:8px 0 6px; font-weight:700; color:#111827; }
 .doc .meta { font-size:13px; color:#6b7280; }
-.doc .clef { margin:20px 0 4px; padding:14px 16px; border-left:4px solid #b45309; background:#fbf6ef; font-family:Georgia,serif; font-size:20px; line-height:1.35; font-style:italic; color:#111827; }
-.doc h2 { font-family:Georgia,'Iowan Old Style',serif; font-size:23px; margin:34px 0 10px; padding-bottom:6px; border-bottom:1px solid #e5e7eb; color:#111827; font-weight:700; }
-.doc h2 .n { font-family:-apple-system,system-ui,sans-serif; font-size:13px; color:#b45309; margin-right:10px; letter-spacing:.08em; vertical-align:3px; }
-.doc h3 { font-family:Georgia,serif; font-size:17px; margin:18px 0 4px; color:#111827; }
+.doc .clef { margin:20px 0 4px; padding:14px 16px; border-left:4px solid #8A6D3B; background:#F7F4EE; font-family:var(--serif); font-size:23px; line-height:1.3; font-style:italic; font-weight:600; color:#111827; }
+.doc h2 { font-family:var(--serif); font-size:27px; margin:34px 0 10px; padding-bottom:6px; border-bottom:1px solid #e5e7eb; color:#111827; font-weight:700; }
+.doc h2 .n { font-family:-apple-system,system-ui,sans-serif; font-size:13px; color:#8A6D3B; margin-right:10px; letter-spacing:.08em; vertical-align:3px; }
+.doc h3 { font-family:var(--serif); font-size:20px; margin:18px 0 4px; color:#111827; }
 .doc p { margin:6px 0 0; }
 .doc .lede { color:#6b7280; font-size:14px; margin-top:-2px; }
 .doc .tt { width:100%; border-collapse:collapse; margin-top:8px; }
@@ -140,14 +182,14 @@ details.det[open] > summary::after { content: ' ▴'; }
 .doc .tt small { color:#6b7280; font-weight:500; }
 .doc .tline { margin-top:6px; }
 .doc .tbar, .doc .dl { position:relative; display:block; height:6px; background:linear-gradient(90deg,#eef0f3 0,#eef0f3 30%,#e4e7eb 30%,#e4e7eb 70%,#eef0f3 70%); border-radius:3px; }
-.doc .tbar i, .doc .dl i { position:absolute; top:-4px; width:14px; height:14px; margin-left:-7px; border-radius:7px; background:#b45309; box-shadow:0 0 0 3px #fff; }
+.doc .tbar i, .doc .dl i { position:absolute; top:-4px; width:14px; height:14px; margin-left:-7px; border-radius:7px; background:#8A6D3B; box-shadow:0 0 0 3px #fff; }
 .doc .ends { display:flex; justify-content:space-between; font-size:12px; color:#9ca3af; margin-top:3px; }
 .doc .tdesc { font-size:14px; color:#374151; margin-top:4px; }
 .doc .mk { border:1px solid #e5e7eb; border-radius:12px; padding:14px 16px; margin-top:12px; }
-.doc .mkh { font-family:Georgia,serif; font-size:19px; font-weight:700; color:#111827; display:flex; gap:10px; align-items:baseline; }
-.doc .mkh span { font-family:-apple-system,system-ui,sans-serif; font-size:13px; color:#b45309; }
+.doc .mkh { font-family:var(--serif); font-size:22px; font-weight:700; color:#111827; display:flex; gap:10px; align-items:baseline; }
+.doc .mkh span { font-family:-apple-system,system-ui,sans-serif; font-size:13px; color:#8A6D3B; }
 .doc dl { margin:10px 0 0; }
-.doc dt { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#b45309; font-weight:700; margin-top:8px; }
+.doc dt { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#8A6D3B; font-weight:700; margin-top:8px; }
 .doc dd { margin:2px 0 0; font-size:15px; }
 .doc .src { font-size:12px; color:#9ca3af; margin-top:10px; }
 .doc .dm { padding:14px 0; border-bottom:1px solid #f0f1f3; }
@@ -163,13 +205,13 @@ details.det[open] > summary::after { content: ' ▴'; }
 .doc .fr { display:grid; grid-template-columns:1.4fr 1fr auto; gap:10px; align-items:center; font-size:14px; padding:6px 0; }
 .doc .fl { font-size:12px; color:#6b7280; white-space:nowrap; }
 .doc .acts { display:grid; gap:10px; margin-top:24px; }
-.doc .btn { background:#111827; color:#fff; border:0; box-shadow:none; font-family:-apple-system,system-ui,sans-serif; font-weight:700; font-size:16px; letter-spacing:0; border-radius:12px; }
+.doc .btn { background:#14213D; color:#fff; border:0; box-shadow:none; font-family:-apple-system,system-ui,sans-serif; font-weight:700; font-size:16px; letter-spacing:0; border-radius:12px; }
 .doc .btn.ghost { background:#fff; color:#111827; border:1px solid #d1d5db; }
 .doc .care { margin-top:20px; background:#f4f5f7; border:0; border-radius:10px; font-size:14px; padding:12px 14px; }
 .doc .box { background:#fafafa; border:1px solid #e5e7eb; box-shadow:none; border-radius:12px; color:#1d2330; }
-.doc .box .d, .doc b.d { font-family:Georgia,serif; font-weight:700; letter-spacing:0; font-size:18px !important; }
+.doc .box .d, .doc b.d { font-family:var(--serif); font-weight:700; letter-spacing:0; font-size:21px !important; }
 .doc .bar { border:0; background:#eef0f3; height:8px; }
-.doc .bar > i { background:#b45309; }
+.doc .bar > i { background:#8A6D3B; }
 .doc .fct { border-top:1px solid #eef0f3; }
 .doc svg { color:#1d2330; }
 @media print {
@@ -186,7 +228,7 @@ details.det[open] > summary::after { content: ' ▴'; }
 <div class="wrap" id="app"></div>
 <nav class="nav" id="nav" aria-label="Sections"></nav>
 <script>
-var APPVER = '2026.12.03-24';
+var APPVER = '2026.12.03-27';
 /* ================= DONNÉES ================= */
 var TRAITS = {
   N: { name: 'Sensibilité émotionnelle', low: 'Calme', high: 'Réactif(ve)', hi: "Tu ressens les choses avec intensité : les tensions, les imprévus et les inquiétudes te touchent vite, et tu les vis pleinement.", mid: "Tes émotions réagissent aux événements sans te submerger la plupart du temps.", lo: "Tu gardes ton calme dans la plupart des situations : peu de choses te déstabilisent durablement." },
@@ -491,14 +533,14 @@ function lot34HTML() {
     var conf = 0, tot = 0, tens = [];
     Object.keys(DIL).forEach(function (k) { var a = ST.ans[k]; if (!(a > 0)) return; var D = DIL[k], ch = a <= 2 ? 0 : 1, cv = D[2 + ch], ov = D[3 - ch]; if (V[cv] === null || V[ov] === null) return; tot++; if (V[cv] >= V[ov] - 0.5) conf++; else tens.push('Face à « ' + D[0] + ' » ou « ' + D[1] + ' », tu choisis ' + (ch ? 'la 2e option' : 'la 1re option') + ' : dans le concret, ' + VNAME[cv][0].toLowerCase() + ' l’emporte sur ' + VNAME[ov][0].toLowerCase() + ', alors que tu places ' + VNAME[ov][0].toLowerCase() + ' plus haut dans tes valeurs.'); });
     if (tot) body += '<p class="txt" style="margin-top:12px;font-size:15px"><b>Tes dilemmes :</b> ils confirment tes valeurs dans ' + conf + ' cas sur ' + tot + '.</p>' + tens.map(function (t) { return '<p class="txt" style="margin-top:8px;font-size:15px">' + esc(t) + '</p>'; }).join('');
-    h += box('CE QUI COMPTE POUR TOI', 'Tes valeurs, comparées entre elles (ce qui compte plus ou moins pour toi, pas par rapport aux autres).', body);
+    h += box('Ce qui compte pour toi', 'Tes valeurs, comparées entre elles (ce qui compte plus ou moins pour toi, pas par rapport aux autres).', body);
   }
   var N = needScores();
   if (N) {
     var nn = [['A', 'Autonomie', 'te sentir libre de tes choix'], ['L', 'Lien', 'te sentir relié(e) et apprécié(e)'], ['C', 'Compétence', 'te sentir capable']], heavy = false;
     var body2 = nn.map(function (x) { var s = N[x[0] + 'S'], f = N[x[0] + 'F']; if (s === null || f === null) return ''; var st = f >= 3.5 ? 'ce besoin semble malmené en ce moment' : s >= 4 && f <= 2.5 ? 'ce besoin est plutôt comblé en ce moment' : 'ce besoin est en partie comblé'; if (f >= 3.5) heavy = true; return '<p class="txt" style="margin-top:10px"><b>' + x[1] + '</b> (' + g(x[2]) + ') : ' + st + '.</p>'; }).join('');
     if (heavy) body2 += '<p class="txt muted" style="margin-top:10px;font-size:14px">Si cette période est lourde, la section « Prendre soin de soi » en bas du rapport peut t’aider.</p>';
-    h += box('TES BESOINS EN CE MOMENT', 'Ce n’est pas un trait de personnalité : ça décrit ta période actuelle, et ça peut changer.', body2);
+    h += box('Tes besoins en ce moment', 'Ce n’est pas un trait de personnalité : ça décrit ta période actuelle, et ça peut changer.', body2);
   }
   var J = jobMatches();
   if (J) {
@@ -513,7 +555,7 @@ function lot34HTML() {
       body4 += top.map(function (r) { var common = r.j[1].split('').filter(function (t) { return J.code.order.slice(0, 3).indexOf(t) >= 0; }).map(function (t) { return RNAME[t][0].toLowerCase(); }); return '<div class="fct" style="display:block"><b>' + esc(jn(r.j[0])) + '</b> <span class="muted" style="font-size:13px">· ' + r.j[1] + ' · ' + esc(r.j[2]) + '</span><br><span style="font-size:14px">Pourquoi : ' + (common.length ? 'tes intérêts ' + common.join(', ') : 'proximité d’ensemble avec ton profil') + (r.plus.length ? ' ; tu recherches ' + r.plus.join(', ') : '') + '.</span>' + (r.warn.length ? '<br><span style="font-size:14px;color:var(--acc2);font-weight:700">Vigilance : ' + r.warn.join(', ') + ', que tu dis ne pas rechercher.</span>' : '') + '</div>'; }).join('');
       if (!Object.keys(WORK).some(function (w) { return ST.ans[w] > 0; })) body4 += '<p class="muted" style="font-size:13px;margin-top:8px">Fais la session « Ton travail idéal » pour trier ces métiers selon tes conditions de travail.</p>';
       body4 += '<p class="muted" style="font-size:12px;margin-top:10px">Des pistes à explorer, pas une liste de métiers « faits pour toi ». Les intérêts ne disent rien de tes aptitudes ni du marché de l’emploi. Codes des métiers établis d’après les profils O*NET équivalents (approximation).</p>';
-      h += box('MÉTIERS À EXPLORER', 'Classés selon la proximité avec tes intérêts, puis triés selon ton travail idéal.', body4);
+      h += box('Métiers à explorer', 'Classés selon la proximité avec tes intérêts, puis triés selon ton travail idéal.', body4);
     }
   }
   return h;
@@ -557,7 +599,7 @@ function g(s) {
   return s.replace(/eur\(trice\)/g, 'rice').replace(/x\(se\)/g, 'se').replace(/r\(se\)/g, 'se').replace(/f\(ve\)/g, 've').replace(/et\(ète\)/g, 'ète').replace(/\(e\)/g, 'e').replace(/\(se\)/g, 'se').replace(/\(ne\)/g, 'ne');
 }
 function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2200); }
-function applyTheme() { document.body.className = (ST.theme !== 'atelier' ? 't-' + ST.theme : '') + (ST.big ? ' big' : '') + (ST.run ? ' insess' : ''); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = getComputedStyle(document.body).getPropertyValue('--hero').trim() || '#111111'; }
+function applyTheme() { if (ST.theme !== 'nuit') ST.theme = 'atelier'; document.body.className = (ST.theme !== 'atelier' ? 't-' + ST.theme : '') + (ST.big ? ' big' : '') + (ST.run ? ' insess' : ''); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = getComputedStyle(document.body).getPropertyValue('--hero').trim() || '#111111'; }
 
 /* ================= CALCULS ================= */
 function sessDone(i) { if (!SESS[i].length) return false; return SESS[i].every(function (c) { return ST.ans[c] !== undefined; }); }
@@ -599,27 +641,28 @@ var CORE = [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14];
 function nextSess() { for (var j = 0; j < CORE.length; j++) if (SESS[CORE[j]].length && !sessDone(CORE[j])) return CORE[j]; if (retestOpen() && !sessDone(6)) return 6; return -1; }
 function home() {
   var all = CORE, done = all.filter(sessDone).length, nx = nextSess(), hello = ST.name ? 'Salut ' + esc(ST.name) : 'Salut';
-  var h = '<div class="hero"><small>MYSELF</small><h1 class="d">' + hello + '<span>.</span></h1><p>Découvre qui tu es vraiment. Pas qui tu voudrais être.</p></div><div class="sec">';
+  var h = '<div class="hero"><small>QUI SUIS-JE ?</small><h1 class="d">' + hello + '<span>.</span></h1><p>Découvre qui tu es vraiment. Pas qui tu voudrais être.</p></div><div class="sec">';
   if (!ST.mode) {
     h += '<div class="box"><b class="d" style="font-size:22px">COMMENT VEUX-TU FAIRE TON PARCOURS ?</b><p class="txt muted" style="margin-top:6px;font-size:15px">Tu pourras changer d’avis à tout moment dans Réglages.</p>';
     h += '<button class="lnk" style="margin-top:12px" data-mode="seul"><span class="num ok">1</span><span><span class="w d">Seul(e)</span><small>Tu es la seule personne à répondre. Le rapport estime tes angles morts.</small></span></button>'.replace('Seul(e)', g('Seul(e)'));
     h += '<button class="lnk" data-mode="proches"><span class="num ok">2</span><span><span class="w d">Avec mes proches</span><small>En plus, 3 proches ou plus répondent sur toi (anonyme). Le rapport confirme tes angles morts.</small></span></button></div>';
   }
-  h += '<div class="box"><div class="row" style="justify-content:space-between"><b class="d" style="font-size:20px">TON PARCOURS</b><span class="muted" style="font-weight:700">' + done + ' / ' + all.length + ' sessions</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(done / all.length * 100) + '%"></i></div>';
-  if (nx >= 0) { var c = sessCount(nx); h += '<p class="muted" style="margin:12px 0 4px;font-size:14px;font-weight:700">Prochaine session</p><div class="d" style="font-size:26px">' + SMETA[nx].t.toUpperCase() + '</div><p class="muted" style="margin:4px 0 12px;font-size:14px">' + SMETA[nx].d + ' · ' + SESS[nx].length + ' questions · environ ' + Math.max(2, Math.round(SESS[nx].length / 6)) + ' min' + (c ? ' · déjà ' + c + ' réponses' : '') + '</p><button class="btn" data-go="' + nx + '">' + (c ? 'CONTINUER' : 'COMMENCER') + '</button>'; }
+  h += '<div class="box"><div class="row" style="justify-content:space-between"><b class="d" style="font-size:20px">Ton parcours</b><span class="muted" style="font-weight:700">' + done + ' / ' + all.length + ' sessions</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(done / all.length * 100) + '%"></i></div>';
+  if (nx >= 0) { var c = sessCount(nx); h += '<p class="muted" style="margin:12px 0 4px;font-size:14px;font-weight:700">Prochaine session</p><div class="d" style="font-size:26px">' + SMETA[nx].t + '</div><p class="muted" style="margin:4px 0 12px;font-size:14px">' + SMETA[nx].d + ' · ' + SESS[nx].length + ' questions · environ ' + Math.max(2, Math.round(SESS[nx].length / 6)) + ' min' + (c ? ' · déjà ' + c + ' réponses' : '') + '</p><button class="btn" data-go="' + nx + '">' + (c ? 'Continuer' : 'Commencer') + '</button>'; }
   else h += '<p style="margin:12px 0" class="txt">Toutes les sessions disponibles sont faites.' + (ST.doneAt && !sessDone(6) ? ' Le recontrôle s’ouvrira 7 jours après ta session 3.' : '') + '</p>';
-  if ([0, 1, 2].every(sessDone)) h += '<button class="btn ghost" style="margin-top:10px" data-tab="rep">VOIR MON PORTRAIT</button>';
+  if ([0, 1, 2].every(sessDone)) h += '<button class="btn ghost" style="margin-top:10px" data-tab="rep">Voir mon portrait</button>';
   h += '</div>';
-  h += '<div class="box"><b class="d" style="font-size:20px">COMMENT ÇA MARCHE</b><p class="txt muted" style="margin-top:6px;font-size:15px">Une question à la fois. Réponds spontanément, comme tu es en général. Tu peux t’arrêter quand tu veux : tout est sauvegardé sur ton téléphone, rien ne part ailleurs.</p></div></div>';
+  h += '<button class="btn ghost" style="margin:14px 0" data-shareapp="1">Partager l\u2019application</button>';
+  h += '<div class="box"><b class="d" style="font-size:20px">Comment ça marche</b><p class="txt muted" style="margin-top:6px;font-size:15px">Une question à la fois. Réponds spontanément, comme tu es en général. Tu peux t’arrêter quand tu veux : tout est sauvegardé sur ton téléphone, rien ne part ailleurs.</p></div></div>';
   return h;
 }
 function sessBtn(i) { var d = sessDone(i), c = sessCount(i), now = !d && c > 0, lock = (i === 6 && !retestOpen()) || (i === 14 && !SESS[14].length); return '<' + (lock ? 'div' : 'button') + ' class="lnk"' + (lock ? ' style="opacity:.6"' : ' data-go="' + i + '"') + '><span class="num ' + (d ? 'ok' : now ? 'now' : '') + '">' + (d ? '✓' : i + 1) + '</span><span><span class="w d">' + SMETA[i].t + '</span><small>' + SMETA[i].d + ' · ' + SESS[i].length + ' questions' + (c && !d ? ' · ' + c + ' répondues' : '') + '</small></span><span class="tag">' + (d ? 'FAIT' : now ? 'EN COURS' : lock ? (i === 14 ? 'APRÈS 1-3' : 'J+7') : Math.max(2, Math.round(SESS[i].length / 6)) + ' MIN') + '</span></' + (lock ? 'div' : 'button') + '>'; }
 function parcours() {
-  var h = '<div class="hero"><small>PARCOURS</small><h1 class="d">TES MODULES</h1><p>Mode : ' + (ST.mode === 'proches' ? 'avec tes proches' : ST.mode === 'seul' ? g('seul(e)') : 'pas encore choisi') + ' (modifiable dans Réglages).</p></div><div class="sec">';
-  h += '<b class="d t" style="display:block">PERSONNALITÉ</b>' + [0, 1, 2, 14].map(sessBtn).join('');
-  h += '<b class="d t" style="display:block;margin-top:22px">TES AUTRES FACETTES</b><p class="muted" style="font-size:14px;margin:-4px 0 10px">Les mêmes traits, vus autrement : c’est le croisement de ces regards qui révèle tes angles morts.</p>' + [3, 4, 5, 7, 13, 6].map(sessBtn).join('') + '<b class="d t" style="display:block;margin-top:22px">TES MOTEURS</b>' + [8, 9, 10, 11, 12].map(sessBtn).join('') + '<b class="d t" style="display:block;margin-top:22px">FACULTATIF</b>' + sessBtn(15);
+  var h = '<div class="hero"><small>PARCOURS</small><h1 class="d">Ton parcours</h1><p>Mode : ' + (ST.mode === 'proches' ? 'avec tes proches' : ST.mode === 'seul' ? g('seul(e)') : 'pas encore choisi') + ' (modifiable dans Réglages).</p></div><div class="sec">';
+  h += '<b class="d t" style="display:block">Personnalité</b>' + [0, 1, 2, 14].map(sessBtn).join('');
+  h += '<b class="d t" style="display:block;margin-top:22px">Tes autres regards</b><p class="muted" style="font-size:14px;margin:-4px 0 10px">Les mêmes traits, vus autrement : c’est le croisement de ces regards qui révèle tes angles morts.</p>' + [3, 4, 5, 7, 13, 6].map(sessBtn).join('') + '<b class="d t" style="display:block;margin-top:22px">Tes moteurs</b>' + [8, 9, 10, 11, 12].map(sessBtn).join('') + '<b class="d t" style="display:block;margin-top:22px">Facultatif</b>' + sessBtn(15);
   if (ST.mode === 'proches') h += proxCard();
-  h += '<b class="d t" style="display:block;margin-top:22px">À VENIR</b>';
+  h += '<b class="d t" style="display:block;margin-top:22px">À venir</b>';
   var soon = [];
   soon = soon.concat([['Tes émotions et tes relations', 'Ressentir, exprimer, aimer, décider'], ['Tes forces et ton sens de la vie', 'Forces de caractère, sens, émotions positives']]);
   soon.forEach(function (m) { h += '<div class="lnk" style="opacity:.75"><span class="num">·</span><span><span class="w d">' + esc(m[0]) + '</span><small>' + esc(m[1]) + '</small></span><span class="tag">BIENTÔT</span></div>'; });
@@ -627,18 +670,25 @@ function parcours() {
 }
 function session() {
   var r = ST.run, list = SESS[r.s], code = list[r.i], q = qdef(code), a = ST.ans[code];
-  var h = '<div class="sess"><div class="qtop"><div class="row"><button class="x" data-stop="1">✕ PAUSE</button><span>' + SMETA[r.s].t.toUpperCase() + ' · ' + (r.i + 1) + ' / ' + list.length + '</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(r.i / list.length * 100) + '%"></i></div></div>';
+  var h = '<div class="sess"><div class="qtop"><div class="row"><button class="x" data-stop="1" aria-label="Pause">✕</button><span>' + SMETA[r.s].t.toUpperCase() + ' · ' + (r.i + 1) + ' / ' + list.length + '</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(r.i / list.length * 100) + '%"></i></div></div>';
   var kk = ST.g === 'f' ? q.k : q.k.replace('Telle que', 'Tel que');
   if (q.ab) {
     /* échelle visuelle : proposition 1 en haut, proposition 2 en bas, les réponses entre les deux */
     var lab = function (o) { return o[1].replace(/^(Tout à fait|Clairement) [AB]$/, '$1').replace(/^Plutôt [AB]$/, 'Plutôt'); };
     var up = q.opts.filter(function (o) { return o[0] > 0 && /A$/.test(o[1]); }), mid = q.opts.filter(function (o) { return o[0] > 0 && !/[AB]$/.test(o[1]); }), dn = q.opts.filter(function (o) { return o[0] > 0 && /B$/.test(o[1]); }), na = q.opts.filter(function (o) { return o[0] < 0; });
-    var btn = function (o, arrow) { return '<button class="opt sc' + (a === o[0] ? ' sel' : '') + '" role="radio" aria-checked="' + (a === o[0]) + '" data-ans="' + o[0] + '">' + (arrow ? arrow + ' ' : '') + esc(lab(o)) + '</button>'; };
+    var btn = function (o, arrow) { return '<button class="opt sc' + (a === o[0] ? ' sel' : '') + '" role="radio" aria-checked="' + (a === o[0]) + '" data-ans="' + o[0] + '">' + (arrow ? '<span style="color:var(--gold);font-size:11px;margin-right:8px">' + arrow + '</span>' : '') + esc(lab(o)) + '</button>'; };
     h += '<div class="q sc"><div class="k">' + esc(kk) + '</div></div><div class="opts sc" role="radiogroup">';
     h += '<div class="pole">' + esc(g(q.ab[0])) + '</div>' + up.map(function (o) { return btn(o, '▲'); }).join('') + mid.map(function (o) { return btn(o, ''); }).join('') + dn.map(function (o) { return btn(o, '▼'); }).join('') + '<div class="pole">' + esc(g(q.ab[1])) + '</div>' + na.map(function (o) { return btn(o, ''); }).join('');
+  } else if (!q.wrap && q.opts.filter(function (o) { return o[0] > 0; }).length === 5) {
+    /* échelle à 5 niveaux : 5 cercles, libellés aux extrémités, choix affiché en toutes lettres */
+    var five = q.opts.filter(function (o) { return o[0] > 0; }), extra = q.opts.filter(function (o) { return o[0] < 0; }), cur = five.filter(function (o) { return o[0] === a; })[0];
+    h += '<div class="q lk"><div class="k">' + esc(kk) + '</div><h2 class="d' + (q.small ? ' sm' : '') + '">' + esc(g(q.text)) + '</h2></div><div class="opts lkw" role="radiogroup" aria-label="Ta réponse">';
+    h += '<div class="circles">' + five.map(function (o, k) { return '<button class="circ c' + k + (a === o[0] ? ' sel' : '') + '" role="radio" aria-checked="' + (a === o[0]) + '" aria-label="' + esc(g(o[1])) + '" data-ans="' + o[0] + '"></button>'; }).join('') + '</div>';
+    h += '<div class="circ-ends"><span>' + esc(g(five[0][1])) + '</span><span>' + esc(g(five[4][1])) + '</span></div><div class="circ-lab">' + (cur ? esc(g(cur[1])) : '') + '</div>';
+    h += extra.map(function (o) { return '<button class="na' + (a === o[0] ? ' sel' : '') + '" data-ans="' + o[0] + '">' + esc(g(o[1])) + '</button>'; }).join('');
   } else {
   h += '<div class="q"><div class="k">' + esc(kk) + '</div><h2 class="d' + (q.small ? ' sm' : '') + '">' + esc(g(q.text)) + '</h2></div><div class="opts" role="radiogroup">';
-  q.opts.forEach(function (o, k) { h += '<button class="opt' + (q.wrap ? ' wrap' : '') + (q.fc ? ' fc' : '') + (a === o[0] ? ' sel' : '') + '" role="radio" aria-checked="' + (a === o[0]) + '" data-ans="' + o[0] + '">' + (o[0] > 0 && !q.wrap ? o[0] + ' · ' : '') + esc(g(o[1])) + '</button>'; });
+  q.opts.forEach(function (o, k) { h += '<button class="opt' + (q.wrap ? ' wrap' : '') + (q.fc ? ' fc' : '') + (a === o[0] ? ' sel' : '') + '" role="radio" aria-checked="' + (a === o[0]) + '" data-ans="' + o[0] + '">' + esc(g(o[1])) + '</button>'; });
   }
   h += '</div><div class="qfoot"><button data-prev="1">‹ Précédente</button><button data-skip="1">Passer cette question</button></div></div>';
   return h;
@@ -872,12 +922,12 @@ function crossHTML() {
   var R = cross(); if (!R.any) return '';
   var box = function (title, sub, items) { return items.length ? '<div class="box"><b class="d" style="font-size:22px">' + title + '</b>' + (sub ? '<p class="muted" style="font-size:13px;margin:4px 0 0">' + sub + '</p>' : '') + items.map(function (x) { return '<p class="txt" style="margin-top:10px">' + x + '</p>'; }).join('') + '</div>' : ''; };
   var h = '';
-  h += box('CE QUI EST SÛR', 'Ce que tes différents regards confirment ensemble.', R.sure.map(esc));
-  h += box('TES ANGLES MORTS POSSIBLES', ST.mode === 'proches' ? 'Des pistes, pas des verdicts : le regard de tes proches pourra les confirmer.' : 'Des pistes, pas des verdicts : là où tes regards se contredisent.', R.blind.map(esc));
-  if (!R.blind.length && R.sure.length) h += box('TES ANGLES MORTS POSSIBLES', '', ['Aucune contradiction nette entre tes regards : ton image de toi semble cohérente.']);
-  h += box('TOI ET TON IDÉAL', 'Les plus grands écarts entre ce que tu es et ce que tu aimerais être.', R.ideal.map(esc).concat(R.keep.map(esc)));
-  h += box('SELON LE CONTEXTE', '', R.ctx.map(esc));
-  if (R.refl.length) h += '<div class="box"><b class="d" style="font-size:22px">TES RÉFLEXES</b><p class="muted" style="font-size:13px;margin:4px 0 0">Tes choix dans les scénarios (aucun n’est meilleur qu’un autre).</p>' + R.refl.map(function (r) { return '<div class="fct"><span>' + esc(r[0]) + '<br><b>' + esc(r[1]) + '</b></span></div>'; }).join('') + '</div>';
+  h += box('Ce qui est sûr', 'Ce que tes différents regards confirment ensemble.', R.sure.map(esc));
+  h += box('Tes angles morts possibles', ST.mode === 'proches' ? 'Des pistes, pas des verdicts : le regard de tes proches pourra les confirmer.' : 'Des pistes, pas des verdicts : là où tes regards se contredisent.', R.blind.map(esc));
+  if (!R.blind.length && R.sure.length) h += box('Tes angles morts possibles', '', ['Aucune contradiction nette entre tes regards : ton image de toi semble cohérente.']);
+  h += box('Toi et ton idéal', 'Les plus grands écarts entre ce que tu es et ce que tu aimerais être.', R.ideal.map(esc).concat(R.keep.map(esc)));
+  h += box('Selon le contexte', '', R.ctx.map(esc));
+  if (R.refl.length) h += '<div class="box"><b class="d" style="font-size:22px">Tes réflexes</b><p class="muted" style="font-size:13px;margin:4px 0 0">Tes choix dans les scénarios (aucun n’est meilleur qu’un autre).</p>' + R.refl.map(function (r) { return '<div class="fct"><span>' + esc(r[0]) + '<br><b>' + esc(r[1]) + '</b></span></div>'; }).join('') + '</div>';
   return h;
 }
 function crossReliability() {
@@ -950,11 +1000,11 @@ function proxHTML() {
     if (o.desaccord >= 1) lines.push('<b>' + T.name + '</b> : tes proches ne sont pas d’accord entre eux. Tu te montres sans doute différemment selon les personnes.');
   });
   if (same.length) lines.push('Tes proches te voient comme tu te vois sur : ' + same.join(', ') + '.');
-  return '<div class="box"><b class="d" style="font-size:22px">LE REGARD DE TES PROCHES</b><p class="muted" style="font-size:13px;margin:4px 0 0">Moyenne de ' + R.n + ' proches, sur les mêmes phrases que toi. Aucune réponse individuelle n’est affichée.</p>' + lines.map(function (l) { return '<p class="txt" style="margin-top:10px">' + l + '</p>'; }).join('') + '</div>';
+  return '<div class="box"><b class="d" style="font-size:22px">Le regard de tes proches</b><p class="muted" style="font-size:13px;margin:4px 0 0">Moyenne de ' + R.n + ' proches, sur les mêmes phrases que toi. Aucune réponse individuelle n’est affichée.</p>' + lines.map(function (l) { return '<p class="txt" style="margin-top:10px">' + l + '</p>'; }).join('') + '</div>';
 }
 function proxCard() {
   var n = (ST.prox || []).length;
-  return '<b class="d t" style="display:block;margin-top:22px">LE REGARD DE TES PROCHES</b><div class="box"><p class="txt" style="font-size:15px">' + (n ? '<b>' + n + ' réponse' + (n > 1 ? 's' : '') + ' reçue' + (n > 1 ? 's' : '') + '.</b> ' : '') + (n >= 3 ? 'Les résultats sont dans ton rapport.' : 'Il en faut au moins 3 pour voir les résultats (anonymat).') + '</p><p class="txt muted" style="font-size:14px;margin-top:6px">Choisis des personnes qui te connaissent bien et dans des contextes différents (famille, amis, travail). 30 questions, environ 4 minutes, sans rien installer.</p><button class="btn small" style="margin-top:12px" data-invite="1">INVITER UN PROCHE</button><button class="btn small ghost" style="margin-top:10px" data-addprox="1">AJOUTER UNE RÉPONSE REÇUE</button></div>';
+  return '<b class="d t" style="display:block;margin-top:22px">Le regard de tes proches</b><div class="box"><p class="txt" style="font-size:15px">' + (n ? '<b>' + n + ' réponse' + (n > 1 ? 's' : '') + ' reçue' + (n > 1 ? 's' : '') + '.</b> ' : '') + (n >= 3 ? 'Les résultats sont dans ton rapport.' : 'Il en faut au moins 3 pour voir les résultats (anonymat).') + '</p><p class="txt muted" style="font-size:14px;margin-top:6px">Choisis des personnes qui te connaissent bien et dans des contextes différents (famille, amis, travail). 30 questions, environ 4 minutes, sans rien installer.</p><button class="btn small" style="margin-top:12px" data-invite="1">Inviter un proche</button><button class="btn small ghost" style="margin-top:10px" data-addprox="1">Ajouter une réponse reçue</button></div>';
 }
 /* ---------- écran du proche (ouvert via le lien) ---------- */
 var PX = null;
@@ -967,8 +1017,8 @@ function pxSave() { try { localStorage.setItem('myself-proche-' + PX.id, JSON.st
 function pxG(s) { var f = PX.g === 'f'; s = s.replace('{lui}', f ? 'elle' : 'lui').replace("qu'{il}", f ? "qu'elle" : "qu'il"); return f ? s.replace(/\(e\)/g, 'e') : s.replace(/\(e\)/g, ''); }
 function proche() {
   var nm = esc(PX.n), f = PX.g === 'f';
-  if (PX.code) return '<div class="hero"><small>MYSELF</small><h1 class="d">MERCI<span>.</span></h1><p>Il reste une étape : envoyer ton code à ' + nm + '.</p></div><div class="sec"><div class="box"><b class="d" style="font-size:20px">TON CODE</b><p class="txt" style="margin-top:8px;word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:15px;background:var(--sand);border:2px solid var(--ink);border-radius:10px;padding:10px">' + esc(PX.code) + '</p><button class="btn" style="margin-top:12px" data-pxshare="1">ENVOYER À ' + nm.toUpperCase() + '</button><button class="btn small ghost" style="margin-top:10px" data-pxcopy="1">COPIER LE CODE</button><p class="txt muted" style="font-size:14px;margin-top:10px">' + nm + ' le collera dans son appli Myself. Tes réponses sont brouillées dans ce code, et ' + nm + ' ne verra qu’une moyenne d’au moins 3 proches.</p></div></div>';
-  if (PX.i < 0) return '<div class="hero"><small>MYSELF</small><h1 class="d">' + nm.toUpperCase() + ' TE DEMANDE<span> TON REGARD.</span></h1><p>' + nm + ' fait un travail pour mieux se connaître, et ton avis compte.</p></div><div class="sec"><div class="box"><p class="txt">30 phrases, environ 4 minutes, sans rien installer.</p><p class="txt" style="margin-top:8px">Pense à ' + nm + ' tel' + (f ? 'le' : '') + ' que tu ' + (f ? 'la' : 'le') + ' connais aujourd’hui, pas tel' + (f ? 'le' : '') + ' que tu aimerais qu’' + (f ? 'elle' : 'il') + ' soit. Sois honnête : c’est ce qui l’aidera vraiment.</p><p class="txt muted" style="margin-top:8px;font-size:14px">Anonyme : ' + nm + ' ne verra jamais tes réponses une par une, seulement une moyenne d’au moins 3 proches.</p><button class="btn" style="margin-top:14px" data-pxstart="1">COMMENCER</button></div></div>';
+  if (PX.code) return '<div class="hero"><small>QUI SUIS-JE ?</small><h1 class="d">Merci<span>.</span></h1><p>Il reste une étape : envoyer ton code à ' + nm + '.</p></div><div class="sec"><div class="box"><b class="d" style="font-size:20px">Ton code</b><p class="txt" style="margin-top:8px;word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:15px;background:var(--sand);border:2px solid var(--ink);border-radius:10px;padding:10px">' + esc(PX.code) + '</p><button class="btn" style="margin-top:12px" data-pxshare="1">Envoyer à ' + nm + '</button><button class="btn small ghost" style="margin-top:10px" data-pxcopy="1">Copier le code</button><p class="txt muted" style="font-size:14px;margin-top:10px">' + nm + ' le collera dans son appli Qui suis-je ?. Tes réponses sont brouillées dans ce code, et ' + nm + ' ne verra qu’une moyenne d’au moins 3 proches.</p></div></div>';
+  if (PX.i < 0) return '<div class="hero"><small>QUI SUIS-JE ?</small><h1 class="d">' + nm + ' te demande <span>ton regard.</span></h1><p>' + nm + ' fait un travail pour mieux se connaître, et ton avis compte.</p></div><div class="sec"><div class="box"><p class="txt">30 phrases, environ 4 minutes, sans rien installer.</p><p class="txt" style="margin-top:8px">Pense à ' + nm + ' tel' + (f ? 'le' : '') + ' que tu ' + (f ? 'la' : 'le') + ' connais aujourd’hui, pas tel' + (f ? 'le' : '') + ' que tu aimerais qu’' + (f ? 'elle' : 'il') + ' soit. Sois honnête : c’est ce qui l’aidera vraiment.</p><p class="txt muted" style="margin-top:8px;font-size:14px">Anonyme : ' + nm + ' ne verra jamais tes réponses une par une, seulement une moyenne d’au moins 3 proches.</p><button class="btn" style="margin-top:14px" data-pxstart="1">COMMENCER</button></div></div>';
   var i = PX.i, a = PX.a[i];
   var h = '<div class="sess"><div class="qtop"><div class="row"><span style="font-weight:800">REGARD SUR ' + nm.toUpperCase() + '</span><span>' + (i + 1) + ' / 30</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(i / 30 * 100) + '%"></i></div></div>';
   h += '<div class="q"><div class="k">À quel point cette phrase ressemble à ' + nm + ' ?</div><h2 class="d">' + nm + ' ' + esc(pxG(RQ[i])) + '</h2></div><div class="opts" role="radiogroup">';
@@ -1047,9 +1097,9 @@ function portraitHTML() {
   var tu = M.slice(0, 4).map(function (h) { return g(h.m[4]); }), tues = 'Tu es ' + tu.slice(0, 2).join(' et ') + '.' + (tu.length > 2 ? ' Tu es aussi ' + (tu.length > 3 ? tu.slice(2, -1).join(', ') + ', et ' + tu[tu.length - 1] : tu[2]) + '.' : '');
   var V = valueScores(); if (V) { var tv = Object.keys(VNAME).filter(function (v) { return V[v] !== null; }).sort(function (a, b) { return V[b] - V[a]; }).slice(0, 2); tues += ' Ce qui compte le plus pour toi : ' + tv.map(function (v) { return g(VNAME[v][1]); }).join(', et ') + '.'; }
   var J = jobMatches(); if (J && !J.flat) tues += ' Ce qui t’attire dans le travail : ' + J.code.order.slice(0, 2).map(function (t) { return g(RNAME[t][1]); }).join(', et ') + '.';
-  var h = '<div class="key"><small>TA CLÉ</small><p>' + nm + esc(key) + '</p></div>';
-  h += '<div class="box" style="margin-top:14px"><b class="d" style="font-size:24px">TU ES…</b><p class="txt" style="margin-top:8px;font-size:17px;line-height:1.5">' + esc(tues) + '</p>' + radar() + '</div>';
-  h += '<b class="d t" style="display:block;margin-top:22px">TES MARQUEURS</b><p class="muted" style="font-size:14px;margin:-4px 0 10px">Ce qui te distingue vraiment : des combinaisons de traits nettement au-dessus ou en dessous de la moyenne.</p>';
+  var h = '<div class="key"><small>Ta clé</small><p>' + nm + esc(key) + '</p></div>';
+  h += '<div class="box" style="margin-top:14px"><b class="d" style="font-size:24px">Tu es…</b><p class="txt" style="margin-top:8px;font-size:17px;line-height:1.5">' + esc(tues) + '</p>' + radar() + '</div>';
+  h += '<b class="d t" style="display:block;margin-top:22px">Tes marqueurs</b><p class="muted" style="font-size:14px;margin:-4px 0 10px">Ce qui te distingue vraiment : des combinaisons de traits nettement au-dessus ou en dessous de la moyenne.</p>';
   h += M.map(function (x, i) { var m = x.m; return '<div class="box mq"><div class="row"><span class="num ' + (i === 0 ? 'now' : 'ok') + '">' + (i + 1) + '</span><b class="d" style="font-size:21px;line-height:1.1">' + esc(g(m[2])) + '</b></div><p class="txt" style="margin-top:10px">' + esc(g(m[5])) + '</p><div class="mqk"><p><b>Au quotidien.</b> ' + esc(g(m[6])) + '</p><p><b>Ta force.</b> ' + esc(g(m[7])) + '</p><p><b>Ta vigilance.</b> ' + esc(g(m[8])) + '</p></div><p class="muted" style="font-size:12px;margin:8px 0 0">' + m[1].map(function (c) { return esc(cite(c[0])); }).join(' · ') + '</p></div>'; }).join('');
   return h;
 }
@@ -1197,16 +1247,16 @@ function seHTML() {
 function darkHTML() {
   var D = darkScores(); if (!D) return '';
   var TX = { MAC: ['Tu joues franc-jeu : la manipulation n’est pas ton registre.', 'Tu sais être tactique quand il le faut, sans en faire une méthode.', 'Tu as un vrai sens tactique : tu sais jouer avec les gens et les informations pour arriver à tes fins. Utile en négociation, coûteux pour la confiance si ça se voit.'], NAR: ['Le besoin d’admiration compte peu pour toi.', 'Tu aimes être reconnu(e), dans des proportions ordinaires.', 'Tu as un fort besoin d’être admiré(e) et le sentiment d’être à part. C’est un moteur d’ambition, et un risque de susceptibilité face à la critique.'], PSY: ['Tu es sensible à ce que ressentent les autres et tu te sens mal quand tu blesses.', 'Tu sais être dur(e) quand c’est nécessaire, sans en abuser.', 'Tu peux être dur(e) sans culpabilité et tu acceptes mal qu’on te manque de respect. Utile en situation de crise ou de rapport de force, coûteux dans les relations proches.'] };
-  var h = '<p class="lede">Facultatif. Tout le monde a un peu de chacune de ces tendances. Questions originales de Myself, sans repère de population : position sur l’échelle de 1 à 5, aucun diagnostic.</p>';
+  var h = '<p class="lede">Facultatif. Tout le monde a un peu de chacune de ces tendances. Questions originales de Qui suis-je ?, sans repère de population : position sur l’échelle de 1 à 5, aucun diagnostic.</p>';
   Object.keys(DARK).forEach(function (d) { var x = D[d]; if (x === null) return; var lv = x >= 3.2 ? 2 : x >= 2.3 ? 1 : 0; h += '<div class="dm"><div class="dmh"><b>' + DARK[d][0] + '</b> <span class="muted" style="font-size:13px">· ' + ['faible', 'modéré', 'marqué'][lv] + ' (' + x.toFixed(1).replace('.', ',') + '/5)</span></div><div class="dsc"><span>Faible</span><span class="dl"><i style="left:' + ((x - 1) / 4 * 100) + '%"></i></span><span>Marqué</span></div><p>' + esc(pr(TX[d][lv])) + '</p></div>'; });
   return h;
 }
 function report() {
   var ts = TR.filter(function (t) { return traitScore(t) !== null; });
-  if (ts.length < 6) return '<div class="hero"><small>TON RAPPORT</small><h1 class="d">TON <span>PORTRAIT</span></h1></div><div class="sec"><div class="box"><p class="txt">Ton rapport se débloque quand les 3 sessions de personnalité sont terminées (' + [0, 1, 2].filter(sessDone).length + ' / 3 pour l’instant). Chaque trait a besoin de toutes ses questions pour être fiable.</p><button class="btn" style="margin-top:12px" data-tab="home">CONTINUER</button></div></div>';
+  if (ts.length < 6) return '<div class="hero"><small>TON RAPPORT</small><h1 class="d">Ton <span>portrait</span></h1></div><div class="sec"><div class="box"><p class="txt">Ton rapport se débloque quand les 3 sessions de personnalité sont terminées (' + [0, 1, 2].filter(sessDone).length + ' / 3 pour l’instant). Chaque trait a besoin de toutes ses questions pour être fiable.</p><button class="btn" style="margin-top:12px" data-tab="home">CONTINUER</button></div></div>';
   var nmRaw = ST.name || '', q = quality(), nAns = Object.keys(ST.ans).filter(function (k) { return ST.ans[k] > 0; }).length;
   var dt = new Date(ST.doneAt || Date.now()).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-  var h = '<div class="doc"><div class="cover"><div class="eyebrow">MYSELF · RAPPORT DE PERSONNALITÉ</div><h1>' + (nmRaw ? esc(nmRaw) : 'Ton portrait') + '</h1><div class="meta">' + dt + ' · ' + nAns + ' réponses · comparé' + (ST.g === 'f' ? 'e' : '') + ' ' + ({ m: 'aux hommes', f: 'aux femmes', all: 'à tous' })[normGroup()] + ' · ' + (q.length ? 'fiabilité à nuancer' : 'fiabilité bonne') + (ST.mode === 'proches' ? ' · ' + (ST.prox || []).length + ' proche(s)' : '') + '</div></div>';
+  var h = '<div class="doc"><div class="cover"><div class="eyebrow">QUI SUIS-JE ? · RAPPORT DE PERSONNALITÉ</div><h1>' + (nmRaw ? esc(nmRaw) : 'Ton portrait') + '</h1><div class="meta">' + dt + ' · ' + nAns + ' réponses · comparé' + (ST.g === 'f' ? 'e' : '') + ' ' + ({ m: 'aux hommes', f: 'aux femmes', all: 'à tous' })[normGroup()] + ' · ' + (q.length ? 'fiabilité à nuancer' : 'fiabilité bonne') + (ST.mode === 'proches' ? ' · ' + (ST.prox || []).length + ' proche(s)' : '') + '</div></div>';
   var n = 0, ch = function (title) { n++; return '<h2><span class="n">' + (n < 10 ? '0' + n : n) + '</span>' + title + '</h2>'; };
   /* synthèse */
   var S = synthesis(), M = markers();
@@ -1232,35 +1282,53 @@ function report() {
   /* annexes */
   var A = analyse();
   h += ch('Annexes') + '<details class="ax"><summary>Tes 33 facettes</summary>' + TR.map(function (t) { return '<h3>' + TRAITS[t].name + '</h3>' + Object.keys(FACETS).filter(function (f) { return f[0] === t; }).map(function (f) { var y = facetScore(f), s = y === null ? null : stat(f, y); return '<div class="fr"><span>' + esc(FACETS[f][0]) + '</span><span class="dl sm"><i style="left:' + (s === null ? 50 : s.p === null ? (y - 1) / 4 * 100 : s.p) + '%"></i></span><span class="fl">' + (y === null ? '—' : label(f, y)) + '</span></div>'; }).join(''); }).join('') + '</details>';
-  h += '<details class="ax"><summary>Méthode et fiabilité</summary><p>Questions de personnalité : IPIP-NEO-120 (Johnson, 2014), complété pour tes facettes les plus marquées par des questions de l’IPIP-NEO-300 (Goldberg, 1999), et IPIP-HEXACO (Ashton, Lee &amp; Goldberg, 2007), domaine public, traduites pour Myself. Comparaison : 320 128 personnes ayant répondu aux mêmes questions en anglais, séparément pour les hommes et les femmes (États-Unis ; Kajonius &amp; Johnson, 2018). Honnêteté-Humilité : 411 adultes (Ashton, Lee &amp; Goldberg, 2007), repère ramené à 4 questions par facette et volontairement élargi (petit échantillon, plus âgé, questions en partie adaptées) : à lire avec prudence. Repère solide mais approximatif : pas de normes françaises ni par âge. Estime de soi : échelle de Rosenberg (version française de Vallières &amp; Vallerand, 1990). ' + (function () { var A = acquiescence(); return A === null ? '' : 'Tendance à approuver les phrases : ' + A.toFixed(2).replace('.', ',') + ' (3 = neutre)' + (Math.abs(A - 3) >= ACQ_T ? ', corrigée dans le calcul des facettes.' : ', aucune correction nécessaire.'); })() + ' Les marqueurs et domaines sont des règles d’interprétation propres à Myself, construites sur ces scores.</p>' + (q.length ? '<p><b>Signaux :</b> ' + esc(q.join(' ; ')) + '.</p>' : '<p>Aucun signal d’alerte dans tes réponses.</p>') + crossReliability().map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</details>';
+  h += '<details class="ax"><summary>Méthode et fiabilité</summary><p>Questions de personnalité : IPIP-NEO-120 (Johnson, 2014), complété pour tes facettes les plus marquées par des questions de l’IPIP-NEO-300 (Goldberg, 1999), et IPIP-HEXACO (Ashton, Lee &amp; Goldberg, 2007), domaine public, traduites pour Qui suis-je ?. Comparaison : 320 128 personnes ayant répondu aux mêmes questions en anglais, séparément pour les hommes et les femmes (États-Unis ; Kajonius &amp; Johnson, 2018). Honnêteté-Humilité : 411 adultes (Ashton, Lee &amp; Goldberg, 2007), repère ramené à 4 questions par facette et volontairement élargi (petit échantillon, plus âgé, questions en partie adaptées) : à lire avec prudence. Repère solide mais approximatif : pas de normes françaises ni par âge. Estime de soi : échelle de Rosenberg (version française de Vallières &amp; Vallerand, 1990). ' + (function () { var A = acquiescence(); return A === null ? '' : 'Tendance à approuver les phrases : ' + A.toFixed(2).replace('.', ',') + ' (3 = neutre)' + (Math.abs(A - 3) >= ACQ_T ? ', corrigée dans le calcul des facettes.' : ', aucune correction nécessaire.'); })() + ' Les marqueurs et domaines sont des règles d’interprétation propres à Qui suis-je ?, construites sur ces scores.</p>' + (q.length ? '<p><b>Signaux :</b> ' + esc(q.join(' ; ')) + '.</p>' : '<p>Aucun signal d’alerte dans tes réponses.</p>') + crossReliability().map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</details>';
   h += '<details class="ax"><summary>Lecture trait par trait</summary>' + A.lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</details>';
-  h += '<div class="acts"><button class="btn" data-print="1">EXPORTER EN PDF</button><button class="btn ghost" data-claude="1">COPIER POUR CLAUDE</button></div>';
+  h += '<div class="acts"><button class="btn" data-print="1">Exporter en PDF</button><button class="btn ghost" data-claude="1">Copier pour Claude</button></div>';
   h += '<div class="care"><b>Prendre soin de soi.</b> Ce rapport décrit une personnalité, il ne pose aucun diagnostic. Si tu traverses une période difficile, parles-en à un proche ou à un professionnel. En cas de détresse : 3114, 24 h/24, gratuit.</div></div>';
   return h;
 }
-var THEMES = [['atelier', 'Atelier', ['#FFFDF8', '#111111', '#FDE68A', '#FF7A1A']], ['nuit', 'Nuit', ['#0B0E13', '#E9EDF3', '#D4F53C', '#7DD3FC']], ['ocean', 'Océan', ['#F2F7FA', '#0F2A3D', '#9FD8E8', '#1F7A99']], ['rose', 'Corail', ['#FFF7F5', '#2A1420', '#FFC4B8', '#D9486B']]];
+var THEMES = [['atelier', 'Cabinet', ['#F7F4EE', '#14213D', '#B08D57', '#FFFFFF']], ['nuit', 'Cabinet nuit', ['#0F1626', '#EDE6D8', '#C9A96E', '#16203A']]];
 function settings() {
-  var h = '<div class="hero"><small>RÉGLAGES</small><h1 class="d">TON <span>APPLI</span></h1></div><div class="sec">';
-  h += '<div class="box"><b class="d" style="font-size:20px">APPARENCE</b><div class="sw" style="margin-top:10px">' + THEMES.map(function (t) { return '<button data-theme="' + t[0] + '" class="' + (ST.theme === t[0] ? 'on' : '') + '" aria-pressed="' + (ST.theme === t[0]) + '"><span class="pal">' + t[2].map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span><b>' + t[1] + '</b></button>'; }).join('') + '</div>';
+  var h = '<div class="hero"><small>RÉGLAGES</small><h1 class="d">Tes <span>réglages</span></h1></div><div class="sec">';
+  h += '<div class="box"><b class="d" style="font-size:20px">Apparence</b><div class="sw" style="margin-top:10px">' + THEMES.map(function (t) { return '<button data-theme="' + t[0] + '" class="' + (ST.theme === t[0] ? 'on' : '') + '" aria-pressed="' + (ST.theme === t[0]) + '"><span class="pal">' + t[2].map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span><b>' + t[1] + '</b></button>'; }).join('') + '</div>';
   h += '<label class="f" style="margin-top:14px">Taille du texte</label><div class="seg"><button data-big="0" class="' + (!ST.big ? 'on' : '') + '">Normale</button><button data-big="1" class="' + (ST.big ? 'on' : '') + '">Grande</button></div></div>';
-  h += '<div class="box"><b class="d" style="font-size:20px">MODE</b><p class="txt muted" style="font-size:14px;margin-top:6px">Avec tes proches, le module « Regard de tes proches » s\u2019ajoute à ton parcours. Seul, tu réponds à tout et le rapport estime tes angles morts.</p><div class="seg" style="margin-top:10px"><button data-mode="seul" class="' + (ST.mode !== 'proches' ? 'on' : '') + '">' + g('Seul(e)') + '</button><button data-mode="proches" class="' + (ST.mode === 'proches' ? 'on' : '') + '">Avec mes proches</button></div></div>';
-  h += '<div class="box"><b class="d" style="font-size:20px">TOI</b><label class="f" for="nm" style="margin-top:10px">Ton prénom (facultatif)</label><input class="in" id="nm" value="' + esc(ST.name) + '" maxlength="30" autocomplete="given-name">';
+  h += '<div class="box"><b class="d" style="font-size:20px">Mode</b><p class="txt muted" style="font-size:14px;margin-top:6px">Avec tes proches, le module « Regard de tes proches » s\u2019ajoute à ton parcours. Seul, tu réponds à tout et le rapport estime tes angles morts.</p><div class="seg" style="margin-top:10px"><button data-mode="seul" class="' + (ST.mode !== 'proches' ? 'on' : '') + '">' + g('Seul(e)') + '</button><button data-mode="proches" class="' + (ST.mode === 'proches' ? 'on' : '') + '">Avec mes proches</button></div></div>';
+  h += '<div class="box"><b class="d" style="font-size:20px">Toi</b><label class="f" for="nm" style="margin-top:10px">Ton prénom (facultatif)</label><input class="in" id="nm" value="' + esc(ST.name) + '" maxlength="30" autocomplete="given-name">';
   h += '<label class="f" style="margin-top:12px">Comparer mes résultats aux</label><div class="seg" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button data-norm="m" class="' + (normGroup() === 'm' ? 'on' : '') + '">Hommes</button><button data-norm="f" class="' + (normGroup() === 'f' ? 'on' : '') + '">Femmes</button><button data-norm="all" class="' + (normGroup() === 'all' ? 'on' : '') + '">Tous</button></div><p class="muted" style="font-size:13px;margin-top:6px">Hommes et femmes ne répondent pas pareil en moyenne (anxiété, compassion…). Se comparer à son groupe donne des résultats plus justes.</p>';
   h += '<label class="f" style="margin-top:12px">Accorder les textes au</label><div class="seg"><button data-g="m" class="' + (ST.g === 'm' ? 'on' : '') + '">Masculin</button><button data-g="f" class="' + (ST.g === 'f' ? 'on' : '') + '">Féminin</button></div></div>';
-  h += '<div class="box"><b class="d" style="font-size:20px">TES DONNÉES</b><p class="txt muted" style="font-size:14px;margin-top:6px">Tout reste sur ce téléphone. Aucune donnée n’est envoyée.</p><button class="btn small ghost" style="margin-top:10px" data-export="1">COPIER UNE SAUVEGARDE</button><button class="btn small ghost" style="margin-top:10px" data-import="1">RESTAURER UNE SAUVEGARDE</button><button class="btn small ghost" style="margin-top:10px;color:#B91C1C" data-wipe="1">TOUT EFFACER</button></div>';
-  h += '<div class="box"><b class="d" style="font-size:20px">À PROPOS</b><p class="txt muted" style="font-size:14px;margin-top:6px">Questions de personnalité : IPIP-NEO-120 (Johnson, 2014) et IPIP-HEXACO (Ashton, Lee &amp; Goldberg, 2007), domaine public, traduites pour Myself. Version française non validée scientifiquement : résultats indicatifs. Valeurs : TwIVI (Sandy, Gosling, Schwartz &amp; Koelkebeck, 2016). Besoins : BPNSFS, version française de Chevrier &amp; Lannegrand. Cette application contient des informations issues des O*NET Career Exploration Tools (O*NET® Interest Profiler) de l\u2019U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), utilisées sous la licence O*NET Tools Developer License. O*NET® est une marque de l\u2019USDOL/ETA. Myself a traduit et modifié tout ou partie de ces informations. L\u2019USDOL/ETA n\u2019a ni approuvé, ni cautionné, ni testé ces modifications. Police Anton (licence OFL).</p></div>';
-  return h + '<div class="foot">Myself · version ' + APPVER + '</div></div>';
+  h += '<div class="box"><b class="d" style="font-size:20px">Partager l\u2019application</b><p class="txt muted" style="font-size:14px;margin-top:6px">Envoie « Qui suis-je ? » à qui tu veux. La personne arrive sur une application vierge : elle indique son prénom, son âge et son sexe, et fait son propre bilan. Elle ne voit jamais tes réponses, et tu ne vois pas les siennes.</p><button class="btn" style="margin-top:10px" data-shareapp="1">Partager l\u2019application</button></div>';
+  h += '<div class="box"><b class="d" style="font-size:20px">Tes données</b><p class="txt muted" style="font-size:14px;margin-top:6px">Tout reste sur ce téléphone. Aucune donnée n’est envoyée.</p><button class="btn small ghost" style="margin-top:10px" data-export="1">Copier une sauvegarde</button><button class="btn small ghost" style="margin-top:10px" data-import="1">Restaurer une sauvegarde</button><button class="btn small ghost" style="margin-top:10px;color:#B91C1C" data-wipe="1">Tout effacer</button></div>';
+  h += '<div class="box"><b class="d" style="font-size:20px">À propos</b><p class="txt muted" style="font-size:14px;margin-top:6px">Questions de personnalité : IPIP-NEO-120 (Johnson, 2014) et IPIP-HEXACO (Ashton, Lee &amp; Goldberg, 2007), domaine public, traduites pour Qui suis-je ?. Version française non validée scientifiquement : résultats indicatifs. Valeurs : TwIVI (Sandy, Gosling, Schwartz &amp; Koelkebeck, 2016). Besoins : BPNSFS, version française de Chevrier &amp; Lannegrand. Cette application contient des informations issues des O*NET Career Exploration Tools (O*NET® Interest Profiler) de l\u2019U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), utilisées sous la licence O*NET Tools Developer License. O*NET® est une marque de l\u2019USDOL/ETA. Qui suis-je ? a traduit et modifié tout ou partie de ces informations. L\u2019USDOL/ETA n\u2019a ni approuvé, ni cautionné, ni testé ces modifications. Police Anton (licence OFL).</p></div>';
+  return h + '<div class="foot">Qui suis-je ? · version ' + APPVER + '</div></div>';
 }
+
+/* ================= PREMIER LANCEMENT (appli vierge) ================= */
+function needsOnboarding() { return !ST.onb && !Object.keys(ST.ans).length && !PX; }
+function onboarding() {
+  var o = ST.onbDraft || {};
+  var h = '<div class="hero"><small>QUI SUIS-JE ?</small><h1 class="d">Bienvenue<span>.</span></h1><p>Un bilan de personnalité approfondi, fondé sur des questionnaires scientifiques reconnus. Tes réponses restent uniquement sur ce téléphone.</p></div><div class="sec">';
+  h += '<div class="box"><label class="f" for="ob-nm">Ton prénom</label><input class="in" id="ob-nm" value="' + esc(o.n || '') + '" maxlength="30" autocomplete="given-name">';
+  h += '<label class="f" for="ob-age" style="margin-top:14px">Ton âge</label><input class="in" id="ob-age" type="number" inputmode="numeric" min="12" max="110" value="' + esc(o.a || '') + '">';
+  h += '<label class="f" style="margin-top:14px">Tu es</label><div class="seg" style="grid-template-columns:repeat(3,minmax(0,1fr))">' + [['m', 'Un homme'], ['f', 'Une femme'], ['x', 'Je préfère ne pas le dire']].map(function (x) { return '<button data-obs="' + x[0] + '" class="' + (o.s === x[0] ? 'on' : '') + '" style="font-size:14px;line-height:1.2;padding:6px">' + x[1] + '</button>'; }).join('') + '</div>';
+  h += '<p class="muted" style="font-size:13px;margin:8px 0 0">Sert à accorder les textes et à te comparer aux personnes de ton sexe, plus juste qu’une comparaison mixte.</p>';
+  if (o.s === 'x') h += '<label class="f" style="margin-top:14px">Accorder les textes au</label><div class="seg"><button data-obg="m" class="' + (o.g !== 'f' ? 'on' : '') + '">Masculin</button><button data-obg="f" class="' + (o.g === 'f' ? 'on' : '') + '">Féminin</button></div>';
+  h += '<button class="btn" style="margin-top:18px" data-obgo="1">Commencer mon bilan</button></div>';
+  h += '<div class="box"><b class="d" style="font-size:20px">Comment ça se passe</b><p class="txt muted" style="font-size:15px;margin-top:6px">Une quinzaine de sessions de 3 à 8 minutes, à ton rythme. Une question à la fois, sans bonne ni mauvaise réponse. À la fin, un rapport détaillé : ton tempérament, ton fonctionnement, tes valeurs, tes pistes de métiers. Ce bilan décrit, il ne pose aucun diagnostic.</p></div></div>';
+  return h;
+}
+function shareApp() { var url = location.origin + location.pathname; share('Je te conseille « Qui suis-je ? », un bilan de personnalité très complet, gratuit, et tes réponses restent sur ton téléphone : ' + url, '✓ Lien copié : envoie-le à qui tu veux'); }
 function route() {
   applyTheme(); nav();
   var a = document.getElementById('app');
+  if (needsOnboarding()) { document.getElementById('nav').style.display = 'none'; a.innerHTML = onboarding(); return; }
   a.innerHTML = ST.run ? session() : ST.tab === 'path' ? parcours() : ST.tab === 'rep' ? report() : ST.tab === 'set' ? settings() : home();
 }
 /* ================= ACTIONS ================= */
 var shownAt = Date.now(), busy = false;
-function advance() { busy = false; var r = ST.run; if (r.i < SESS[r.s].length - 1) { r.i++; } else { ST.run = null; var perso = [0, 1, 2].every(sessDone); if (perso && !ST.doneAt) ST.doneAt = Date.now(); if (perso && !(ST.deep && ST.deep.length)) { ST.deep = buildDeep(); SESS[14] = ST.deep; } var first = perso && r.s < 3; ST.tab = first ? 'rep' : 'home'; toast(first ? '✓ Ton portrait est prêt' : '✓ ' + SMETA[r.s].t + ' : terminé'); } save(); route(); window.scrollTo(0, 0); shownAt = Date.now(); }
+function advance() { busy = false; var r = ST.run; if (!r) return; if (r.i < SESS[r.s].length - 1) { r.i++; } else { ST.run = null; var perso = [0, 1, 2].every(sessDone); if (perso && !ST.doneAt) ST.doneAt = Date.now(); if (perso && !(ST.deep && ST.deep.length)) { ST.deep = buildDeep(); SESS[14] = ST.deep; } var first = perso && r.s < 3; ST.tab = first ? 'rep' : 'home'; toast(first ? '✓ Ton portrait est prêt' : '✓ ' + SMETA[r.s].t + ' : terminé'); } save(); route(); window.scrollTo(0, 0); shownAt = Date.now(); }
 function claudeText() {
-  var A0 = analyse(); var out = { app: 'Myself', version: APPVER, prenom: ST.name || null, accord: ST.g, traits: {}, facettes: {}, synthese_app: A0.lines, ecart_type_facettes: Math.round(A0.sd * 100) / 100, qualite: quality() };
+  var A0 = analyse(); var out = { app: 'Qui suis-je ?', version: APPVER, prenom: ST.name || null, accord: ST.g, traits: {}, facettes: {}, synthese_app: A0.lines, ecart_type_facettes: Math.round(A0.sd * 100) / 100, qualite: quality() };
   Object.keys(TRAITS).forEach(function (t) { var x = traitScore(t), st = x === null ? null : stat(t, x); out.traits[TRAITS[t].name] = x === null ? null : { score_1_5: Math.round(x * 100) / 100, centile_repere_US: st.p === null ? null : Math.round(st.p), niveau: label(t, x) }; });
   Object.keys(FACETS).forEach(function (f) { var y = facetScore(f), st = y === null ? null : stat(f, y); out.facettes[f + ' ' + FACETS[f][0]] = y === null ? null : { score_1_5: Math.round(y * 100) / 100, centile_repere_US: st.p === null ? null : Math.round(st.p), niveau: label(f, y) }; });
   var ans = function (c) { var v = ST.ans[c]; return v === undefined || v === 0 ? null : v; };
@@ -1283,8 +1351,9 @@ function claudeText() {
   var dk0 = darkScores(); if (dk0) { out.cote_sombre_1_5_sans_repere = {}; Object.keys(DARK).forEach(function (d) { out.cote_sombre_1_5_sans_repere[DARK[d][0]] = dk0[d] === null ? null : Math.round(dk0[d] * 100) / 100; }); }
   var aq = acquiescence(); if (aq !== null) out.tendance_a_approuver = { valeur: Math.round(aq * 100) / 100, neutre: 3, corrigee: Math.abs(aq - 3) >= ACQ_T };
   out.comparaison = ({ m: 'normes hommes', f: 'normes femmes', all: 'normes mixtes' })[normGroup()];
+  if (ST.age) out.age = ST.age;
   out.mode = ST.mode || 'non choisi';
-  return "Voici mes résultats à Myself, une appli de connaissance de soi (items IPIP-NEO-120 et IPIP-HEXACO, échelle de 1 à 5 ; centiles calculés par rapport à 320 128 répondants américains séparés par sexe (Kajonius & Johnson 2018) et, pour Honnêteté-Humilité, 411 adultes (IPIP-HEXACO), repère approximatif, pas de normes françaises). Rédige mon portrait en français, en me tutoyant, en 900 mots maximum : 1) une phrase « ta clé » ; 2) mes traits dominants et leurs nuances via les facettes ; 3) ce qui compte pour moi (valeurs) et mes besoins actuels ; 4) mes ressources et les situations qui me coûtent de l'énergie ; 5) mes pistes de métiers et d'activités, en croisant intérêts, valeurs, traits et conditions de travail, avec pour chacune pourquoi et les points de vigilance ; 6) un paragraphe final « Tu es… » ; 7) ce que tu ne peux pas conclure. Règles strictes : aucune phrase qui pourrait s'appliquer à n'importe qui (effet Barnum) ; chaque affirmation doit s'appuyer sur un score précis que tu cites entre parenthèses ; exploite surtout les contrastes entre facettes d'un même trait et les combinaisons de traits ; Équité (H2) est presque toujours notée haut et n'a pas de repère : ne l'interprète que si elle est moyenne ou basse ; ne jamais poser de diagnostic ; utilise les niveaux et centiles fournis (repère américain approximatif, à présenter comme tel) plutôt que les scores bruts ; si le profil est peu tranché, dis-le au lieu de broder. Si les autres regards sont fournis (idéal, image imaginée, comportements, contexte, scénarios, recontrôle), croise-les avec les scores : signale ce qui converge (« ce qui est sûr ») et ce qui diverge (« angles morts possibles »), en rappelant que ces questions sont exploratoires.\n\n" + JSON.stringify(out, null, 1);
+  return "Voici mes résultats à Qui suis-je ?, une appli de connaissance de soi (items IPIP-NEO-120 et IPIP-HEXACO, échelle de 1 à 5 ; centiles calculés par rapport à 320 128 répondants américains séparés par sexe (Kajonius & Johnson 2018) et, pour Honnêteté-Humilité, 411 adultes (IPIP-HEXACO), repère approximatif, pas de normes françaises). Rédige mon portrait en français, en me tutoyant, en 900 mots maximum : 1) une phrase « ta clé » ; 2) mes traits dominants et leurs nuances via les facettes ; 3) ce qui compte pour moi (valeurs) et mes besoins actuels ; 4) mes ressources et les situations qui me coûtent de l'énergie ; 5) mes pistes de métiers et d'activités, en croisant intérêts, valeurs, traits et conditions de travail, avec pour chacune pourquoi et les points de vigilance ; 6) un paragraphe final « Tu es… » ; 7) ce que tu ne peux pas conclure. Règles strictes : aucune phrase qui pourrait s'appliquer à n'importe qui (effet Barnum) ; chaque affirmation doit s'appuyer sur un score précis que tu cites entre parenthèses ; exploite surtout les contrastes entre facettes d'un même trait et les combinaisons de traits ; Équité (H2) est presque toujours notée haut et n'a pas de repère : ne l'interprète que si elle est moyenne ou basse ; ne jamais poser de diagnostic ; utilise les niveaux et centiles fournis (repère américain approximatif, à présenter comme tel) plutôt que les scores bruts ; si le profil est peu tranché, dis-le au lieu de broder. Si les autres regards sont fournis (idéal, image imaginée, comportements, contexte, scénarios, recontrôle), croise-les avec les scores : signale ce qui converge (« ce qui est sûr ») et ce qui diverge (« angles morts possibles »), en rappelant que ces questions sont exploratoires.\n\n" + JSON.stringify(out, null, 1);
 }
 function copy(t, ok) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { toast(ok); }, function () { window.prompt('Copie ce texte :', t); }); else window.prompt('Copie ce texte :', t); }
 document.addEventListener('click', function (ev) {
@@ -1292,7 +1361,7 @@ document.addEventListener('click', function (ev) {
   if (d.tab) { ST.tab = d.tab; save(); route(); window.scrollTo(0, 0); return; }
   if (d.go !== undefined) { var s = +d.go, list = SESS[s], i = 0; while (i < list.length - 1 && ST.ans[list[i]] !== undefined) i++; ST.run = { s: s, i: sessDone(s) ? 0 : i }; save(); route(); window.scrollTo(0, 0); shownAt = Date.now(); return; }
   if (d.stop) { ST.run = null; ST.tab = 'home'; save(); route(); toast('Pause : tout est sauvegardé'); return; }
-  if (d.ans) { if (busy) return; busy = true; var code = SESS[ST.run.s][ST.run.i]; ST.ans[code] = +d.ans; if (code.indexOf('RT-') === 0) ST.retestAt = Date.now(); if (code === 'CONS-2' && +d.ans === 2) { ST.ans['CONS-2'] = 2; ST.run = null; ST.tab = 'path'; save(); route(); toast('Module passé, tu pourras y revenir'); busy = false; return; } if (code === 'CONS-1') { if (+d.ans === 2) { ST.ans['V-02'] = -1; ST.run.i++; } else delete ST.ans['V-02']; } ST.times[code] = Date.now() - shownAt; b.classList.add('sel'); setTimeout(advance, 180); return; }
+  if (d.ans) { if (busy) return; busy = true; var code = SESS[ST.run.s][ST.run.i]; ST.ans[code] = +d.ans; if (code.indexOf('RT-') === 0) ST.retestAt = Date.now(); if (code === 'CONS-2' && +d.ans === 2) { ST.ans['CONS-2'] = 2; ST.run = null; ST.tab = 'path'; save(); route(); toast('Module passé, tu pourras y revenir'); busy = false; return; } if (code === 'CONS-1') { if (+d.ans === 2) { ST.ans['V-02'] = -1; ST.run.i++; } else delete ST.ans['V-02']; } ST.times[code] = Date.now() - shownAt; b.classList.add('sel'); var lb = document.querySelector('.circ-lab'); if (lb && b.getAttribute('aria-label')) lb.textContent = b.getAttribute('aria-label'); setTimeout(advance, 260); return; }
   if (d.skip) { if (busy) return; var c2 = SESS[ST.run.s][ST.run.i]; ST.ans[c2] = 0; advance(); return; }
   if (d.prev) { if (busy) return; if (ST.run.i > 0) { ST.run.i--; save(); route(); shownAt = Date.now(); } return; }
   if (d.theme) { ST.theme = d.theme; save(); route(); return; }
@@ -1303,14 +1372,25 @@ document.addEventListener('click', function (ev) {
   if (d.pxstart) { PX.i = 0; pxSave(); pxRoute(); return; }
   if (d.pxans !== undefined) { if (busy) return; busy = true; PX.a[PX.i] = +d.pxans; b.classList.add('sel'); setTimeout(function () { busy = false; if (PX.i < 29) PX.i++; else PX.code = encodeProx(PX.id, PX.a.map(function (x) { return x || 0; })); pxSave(); pxRoute(); }, 180); return; }
   if (d.pxprev) { if (PX.i > 0) { PX.i--; pxSave(); pxRoute(); } return; }
-  if (d.pxshare) { share('Mon code Myself pour toi : ' + PX.code + '\nColle-le dans Myself > Parcours > Ajouter une réponse reçue.', '✓ Code copié'); return; }
+  if (d.pxshare) { share('Mon code Qui suis-je ? pour toi : ' + PX.code + '\nColle-le dans Qui suis-je ? > Parcours > Ajouter une réponse reçue.', '✓ Code copié'); return; }
   if (d.pxcopy) { copy(PX.code, '✓ Code copié'); return; }
+  if (d.obs) { var od = ST.onbDraft = ST.onbDraft || {}; od.n = (document.getElementById('ob-nm') || {}).value || od.n; od.a = (document.getElementById('ob-age') || {}).value || od.a; od.s = d.obs; route(); return; }
+  if (d.obg) { var od2 = ST.onbDraft = ST.onbDraft || {}; od2.n = (document.getElementById('ob-nm') || {}).value || od2.n; od2.a = (document.getElementById('ob-age') || {}).value || od2.a; od2.g = d.obg; route(); return; }
+  if (d.obgo) {
+    var o3 = ST.onbDraft || {}, nmv = (document.getElementById('ob-nm').value || '').trim(), agev = parseInt(document.getElementById('ob-age').value, 10);
+    if (!nmv) { toast('Indique ton prénom'); return; }
+    if (!(agev > 0)) { toast('Indique ton âge'); return; }
+    if (agev < 18) { toast('Ce bilan est conçu pour les adultes (18 ans et plus)'); return; }
+    if (!o3.s) { toast('Choisis une réponse pour « Tu es »'); return; }
+    ST.name = nmv; ST.age = agev; ST.sex = o3.s; ST.g = o3.s === 'f' ? 'f' : o3.s === 'm' ? 'm' : (o3.g === 'f' ? 'f' : 'm'); ST.norm = o3.s === 'x' ? 'all' : o3.s; ST.onb = Date.now(); delete ST.onbDraft; save(); route(); window.scrollTo(0, 0); return;
+  }
+  if (d.shareapp) { shareApp(); return; }
   if (d.norm) { ST.norm = d.norm; save(); route(); toast('Comparaison mise à jour'); return; }
   if (d.mode) { ST.mode = d.mode; save(); route(); toast(d.mode === 'proches' ? 'Mode : avec tes proches' : 'Mode : seul'); return; }
   if (d.print) { document.querySelectorAll('details').forEach(function (x) { x.open = true; }); setTimeout(function () { window.print(); }, 100); return; }
   if (d.claude) { copy(claudeText(), '✓ Copié : colle-le dans Claude'); return; }
   if (d['export']) { copy(JSON.stringify(ST), '✓ Sauvegarde copiée : garde-la dans une note'); return; }
-  if (d['import']) { var t = window.prompt('Colle ta sauvegarde Myself :'); if (!t) return; try { var o = JSON.parse(t); if (!o || !o.ans) throw 0; var base = { v: 1, ans: {}, times: {}, tab: 'home', run: null, theme: 'atelier', big: false, name: '', g: 'm' }; for (var k2 in o) base[k2] = o[k2]; ST = base; ST.run = null; save(); route(); toast('✓ Sauvegarde restaurée'); } catch (e) { toast('Sauvegarde non reconnue'); } return; }
+  if (d['import']) { var t = window.prompt('Colle ta sauvegarde Qui suis-je ? :'); if (!t) return; try { var o = JSON.parse(t); if (!o || !o.ans) throw 0; var base = { v: 1, ans: {}, times: {}, tab: 'home', run: null, theme: 'atelier', big: false, name: '', g: 'm' }; for (var k2 in o) base[k2] = o[k2]; ST = base; ST.run = null; save(); route(); toast('✓ Sauvegarde restaurée'); } catch (e) { toast('Sauvegarde non reconnue'); } return; }
   if (d.wipe) { if (window.confirm('Effacer toutes tes réponses et réglages ? Action définitive.')) { localStorage.removeItem(LKEY); ST = { v: 1, ans: {}, times: {}, tab: 'home', run: null, theme: 'atelier', big: false, name: '', g: 'm', mode: null, doneAt: null }; route(); toast('Tout est effacé'); } return; }
 });
 document.addEventListener('input', function (ev) { if (ev.target.id === 'nm') { ST.name = ev.target.value.trim(); save(); } });
@@ -1323,6 +1403,7 @@ function checkUpdate() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 document.addEventListener('visibilitychange', function () { if (!document.hidden) checkUpdate(); });
+if (!ST.onb && (Object.keys(ST.ans).length || ST.name)) { ST.onb = Date.now(); save(); }
 if ([0, 1, 2].every(sessDone) && !(ST.deep && ST.deep.length)) ST.deep = buildDeep(); SESS[14] = ST.deep || [];
 if (PX) pxRoute(); else { route(); setTimeout(checkUpdate, 1500); }
 </script>
