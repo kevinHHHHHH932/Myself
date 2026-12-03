@@ -114,7 +114,7 @@ summary { font-weight: 700; font-size: 14px; color: var(--muted); cursor: pointe
 label.f { display: block; font-weight: 800; font-size: 14px; margin-bottom: 6px; }
 input.in { width: 100%; min-height: 48px; border: 3px solid var(--ink); border-radius: 12px; padding: 0 12px; font-size: 17px; background: var(--card); color: var(--ink); }
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 96px); background: #111; color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; z-index: 30; max-width: 90%; text-align: center; }
-body.insess .toast { bottom: auto; top: calc(env(safe-area-inset-top) + 74px); }
+body.insess .toast { bottom: auto; top: calc(env(safe-area-inset-top) + 6px); padding: 8px 14px; font-size: 13px; }
 .mq { padding-top: 16px; }
 .mq .num { flex: none; }
 .mqk { margin-top: 10px; border-top: 2px dashed var(--ink); padding-top: 8px; }
@@ -228,7 +228,7 @@ input.in { border: 1px solid var(--line); border-radius: 10px; }
 <div class="wrap" id="app"></div>
 <nav class="nav" id="nav" aria-label="Sections"></nav>
 <script>
-var APPVER = '2026.12.03-27';
+var APPVER = '2026.12.03-29';
 /* ================= DONNÉES ================= */
 var TRAITS = {
   N: { name: 'Sensibilité émotionnelle', low: 'Calme', high: 'Réactif(ve)', hi: "Tu ressens les choses avec intensité : les tensions, les imprévus et les inquiétudes te touchent vite, et tu les vis pleinement.", mid: "Tes émotions réagissent aux événements sans te submerger la plupart du temps.", lo: "Tu gardes ton calme dans la plupart des situations : peu de choses te déstabilisent durablement." },
@@ -584,6 +584,10 @@ function qdef(code) {
   if (p === 'RS') return { k: 'Es-tu d\u2019accord avec cette phrase ?', text: RSE[+code.slice(3) - 1][1], opts: LAB_RSE.map(function (l, i) { return [i + 1, l]; }), small: 1 };
   if (code === 'CONS-2') return { k: 'Module facultatif', text: 'Ces questions explorent ton côté sombre : manipulation, besoin d\u2019admiration, dureté. Tout le monde en a un peu. Les réponses restent sur ce téléphone, sans aucun diagnostic. Veux-tu continuer ?', opts: [[1, 'Oui, je réponds honnêtement'], [2, 'Non, pas maintenant']], small: 1, wrap: 1 };
   if (p === 'DK') { var dp = code.split('-'); return { k: 'À quel point cette phrase te ressemble ?', text: DARK[dp[1]][2][+dp[2] - 1][1], opts: L5(LABELS) }; }
+  if (p === 'CR') { if (code === 'CR-SEEN') return { k: 'Une dernière question sur ces problèmes', text: 'Avais-tu déjà vu certains de ces problèmes avant aujourd\u2019hui ?', opts: [[1, 'Oui, certains'], [2, 'Non, aucun']], small: 1, wrap: 1 }; var ci = +code.slice(3) - 1, cq = CRT[ci]; return { k: 'Lis attentivement, puis choisis la bonne réponse.', text: cq[0], opts: crtOrder(ci).map(function (k) { return [k + 1, cq[1][k]]; }), small: 1, wrap: 1 }; }
+  if (p === 'EG') { var eg = EGAME[+code.slice(3) - 1]; return { k: 'Réponds comme tu ferais vraiment.', text: eg[0], opts: eg[1].map(function (v, i) { return [i + 1, (v === 60 && eg[1].length === 7 ? '60 € ou plus' : v + eg[2])]; }), small: 1, wrap: 1 }; }
+  if (p === 'KB') { var mq = MCQ[+code.slice(3) - 1]; return { k: 'Que préfères-tu ?', text: 'Imagine que l\u2019argent est réel.', opts: [[1, mq[0] + ' € aujourd\u2019hui'], [2, mq[1] + ' € dans ' + mq[2] + ' jours']], small: 1, wrap: 1, fc: 1 }; }
+  if (p === 'MQ') { var rq = RMEQ[+code.slice(3) - 1]; return { k: 'Ton rythme naturel, si tu étais libre de tes horaires', text: rq[0], opts: rq[1].map(function (o, i) { return [i + 1, o[0]]; }), small: 1, wrap: 1 }; }
   if (p === 'T') return { k: 'Choisis la réaction qui te ressemble le plus (pas la meilleure).', text: TB[code][0], opts: TB[code][1].map(function (l, k) { return [k + 1, l]; }), small: 1, wrap: 1 };
   return { k: 'À quel point cette phrase te ressemble ?', text: ITEM[code].text, opts: L5(LABELS) };
 }
@@ -595,10 +599,10 @@ try { var raw = localStorage.getItem(LKEY); if (raw) { var o = JSON.parse(raw); 
 function save() { try { localStorage.setItem(LKEY, JSON.stringify(ST)); } catch (e) {} }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function g(s) {
-  if (ST.g !== 'f') return s.replace(/\((e|se|ne|ve|ète|trice)\)/g, '');
-  return s.replace(/eur\(trice\)/g, 'rice').replace(/x\(se\)/g, 'se').replace(/r\(se\)/g, 'se').replace(/f\(ve\)/g, 've').replace(/et\(ète\)/g, 'ète').replace(/\(e\)/g, 'e').replace(/\(se\)/g, 'se').replace(/\(ne\)/g, 'ne');
+  if (ST.g !== 'f') return s.replace(/\((e|se|ne|ve|ète|trice|le)\)/g, '');
+  return s.replace(/eur\(trice\)/g, 'rice').replace(/\(le\)/g, 'le').replace(/x\(se\)/g, 'se').replace(/r\(se\)/g, 'se').replace(/f\(ve\)/g, 've').replace(/et\(ète\)/g, 'ète').replace(/\(e\)/g, 'e').replace(/\(se\)/g, 'se').replace(/\(ne\)/g, 'ne');
 }
-function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2200); }
+function toast(t) { document.querySelectorAll('.toast').forEach(function (x) { x.remove(); }); var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2200); }
 function applyTheme() { if (ST.theme !== 'nuit') ST.theme = 'atelier'; document.body.className = (ST.theme !== 'atelier' ? 't-' + ST.theme : '') + (ST.big ? ' big' : '') + (ST.run ? ' insess' : ''); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = getComputedStyle(document.body).getPropertyValue('--hero').trim() || '#111111'; }
 
 /* ================= CALCULS ================= */
@@ -637,10 +641,9 @@ function nav() {
   n.innerHTML = tabs.map(function (t) { return '<button type="button" data-tab="' + t[0] + '" class="' + (ST.tab === t[0] ? 'on' : '') + '"' + (ST.tab === t[0] ? ' aria-current="page"' : '') + '>' + ICON[t[0]] + t[1] + '</button>'; }).join('');
 }
 function retestOpen() { return ST.doneAt && Date.now() - ST.doneAt >= 7 * 864e5; }
-var CORE = [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14];
-function nextSess() { for (var j = 0; j < CORE.length; j++) if (SESS[CORE[j]].length && !sessDone(CORE[j])) return CORE[j]; if (retestOpen() && !sessDone(6)) return 6; return -1; }
+function nextSess() { var CORE = core(); for (var j = 0; j < CORE.length; j++) if (SESS[CORE[j]].length && !sessDone(CORE[j])) return CORE[j]; if (retestOpen() && !sessDone(6)) return 6; return -1; }
 function home() {
-  var all = CORE, done = all.filter(sessDone).length, nx = nextSess(), hello = ST.name ? 'Salut ' + esc(ST.name) : 'Salut';
+  var all = core(), done = all.filter(sessDone).length, nx = nextSess(), hello = ST.name ? 'Salut ' + esc(ST.name) : 'Salut';
   var h = '<div class="hero"><small>QUI SUIS-JE ?</small><h1 class="d">' + hello + '<span>.</span></h1><p>Découvre qui tu es vraiment. Pas qui tu voudrais être.</p></div><div class="sec">';
   if (!ST.mode) {
     h += '<div class="box"><b class="d" style="font-size:22px">COMMENT VEUX-TU FAIRE TON PARCOURS ?</b><p class="txt muted" style="margin-top:6px;font-size:15px">Tu pourras changer d’avis à tout moment dans Réglages.</p>';
@@ -659,8 +662,12 @@ function home() {
 function sessBtn(i) { var d = sessDone(i), c = sessCount(i), now = !d && c > 0, lock = (i === 6 && !retestOpen()) || (i === 14 && !SESS[14].length); return '<' + (lock ? 'div' : 'button') + ' class="lnk"' + (lock ? ' style="opacity:.6"' : ' data-go="' + i + '"') + '><span class="num ' + (d ? 'ok' : now ? 'now' : '') + '">' + (d ? '✓' : i + 1) + '</span><span><span class="w d">' + SMETA[i].t + '</span><small>' + SMETA[i].d + ' · ' + SESS[i].length + ' questions' + (c && !d ? ' · ' + c + ' répondues' : '') + '</small></span><span class="tag">' + (d ? 'FAIT' : now ? 'EN COURS' : lock ? (i === 14 ? 'APRÈS 1-3' : 'J+7') : Math.max(2, Math.round(SESS[i].length / 6)) + ' MIN') + '</span></' + (lock ? 'div' : 'button') + '>'; }
 function parcours() {
   var h = '<div class="hero"><small>PARCOURS</small><h1 class="d">Ton parcours</h1><p>Mode : ' + (ST.mode === 'proches' ? 'avec tes proches' : ST.mode === 'seul' ? g('seul(e)') : 'pas encore choisi') + ' (modifiable dans Réglages).</p></div><div class="sec">';
-  h += '<b class="d t" style="display:block">Personnalité</b>' + [0, 1, 2, 14].map(sessBtn).join('');
-  h += '<b class="d t" style="display:block;margin-top:22px">Tes autres regards</b><p class="muted" style="font-size:14px;margin:-4px 0 10px">Les mêmes traits, vus autrement : c’est le croisement de ces regards qui révèle tes angles morts.</p>' + [3, 4, 5, 7, 13, 6].map(sessBtn).join('') + '<b class="d t" style="display:block;margin-top:22px">Tes moteurs</b>' + [8, 9, 10, 11, 12].map(sessBtn).join('') + '<b class="d t" style="display:block;margin-top:22px">Facultatif</b>' + sessBtn(15);
+  var F = ST.formula || 'int', sect = function (t, ids, sub) { return '<b class="d t" style="display:block;margin-top:22px">' + t + '</b>' + (sub ? '<p class="muted" style="font-size:14px;margin:-4px 0 10px">' + sub + '</p>' : '') + ids.map(sessBtn).join(''); };
+  h += '<div class="box" style="margin-bottom:4px"><div class="row" style="justify-content:space-between"><span><span class="muted" style="font-size:12px;letter-spacing:.12em">FORMULE</span><br><b class="d" style="font-size:22px">' + FORMULAS[F][0] + '</b></span><button class="btn ghost small" style="width:auto;padding:0 14px" data-tab="set">Changer</button></div></div>';
+  h += sect('Personnalité', [0, 1, 2, 14]).replace('margin-top:22px', 'margin-top:14px');
+  h += sect('Tes autres regards', [3, 4, 5, 7, 13, 6], 'Les mêmes traits, vus autrement : c\u2019est le croisement de ces regards qui révèle tes angles morts.');
+  if (F !== 'ess') { h += sect('Tes moteurs', [8, 9, 10, 11, 12]); h += sect('En situation', [16, 17, 18, 19], 'Ce que tu fais quand il faut choisir, et pas seulement ce que tu dis de toi.'); }
+  if (F === 'int') h += sect('Raisonnement et côté sombre', [20, 15]);
   if (ST.mode === 'proches') h += proxCard();
   h += '<b class="d t" style="display:block;margin-top:22px">À venir</b>';
   var soon = [];
@@ -669,6 +676,8 @@ function parcours() {
   return h + '</div>';
 }
 function session() {
+  if (ST.run.intro) return intro(ST.run.s);
+  var code0 = SESS[ST.run.s][ST.run.i]; if (code0 === 'BART') return bartScreen(); if (code0.indexOf('MR-') === 0) return marsScreen(code0);
   var r = ST.run, list = SESS[r.s], code = list[r.i], q = qdef(code), a = ST.ans[code];
   var h = '<div class="sess"><div class="qtop"><div class="row"><button class="x" data-stop="1" aria-label="Pause">✕</button><span>' + SMETA[r.s].t.toUpperCase() + ' · ' + (r.i + 1) + ' / ' + list.length + '</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(r.i / list.length * 100) + '%"></i></div></div>';
   var kk = ST.g === 'f' ? q.k : q.k.replace('Telle que', 'Tel que');
@@ -831,6 +840,145 @@ function darkScores() { var o = {}, any = false; Object.keys(DARK).forEach(funct
   SESS.push(RSE.map(function (r, i) { return 'RS-' + (i + 1); }), [], ['CONS-2'].concat(rr(Object.keys(DARK).map(function (d) { return DARK[d][2].map(function (x, i) { return 'DK-' + d + '-' + (i + 1); }); }))));
   SMETA.push({ t: 'Ton estime de toi', d: 'Comment tu te considères' }, { t: 'Approfondissement', d: 'Questions de précision sur tes facettes les plus marquées' }, { t: 'Ton côté sombre', d: 'Facultatif : manipulation, besoin d’admiration, dureté' });
 })();
+/* ================= TESTS EN SITUATION, RYTHME, RAISONNEMENT (validés le 03/12) ================= */
+/* Réflexion cognitive : CRT (Frederick, 2005) + CRT-2 (Thomson & Oppenheimer, 2016), format à choix multiples (Sirota & Juanchich, 2018). [question, [réponses], index juste, index intuitif] */
+var CRT = [
+ ["Une batte et une balle coûtent 1,10 € au total. La batte coûte 1 € de plus que la balle. Combien coûte la balle ?", ["10 centimes", "5 centimes", "9 centimes", "1 centime"], 1, 0],
+ ["5 machines fabriquent 5 objets en 5 minutes. Combien de temps faut-il à 100 machines pour fabriquer 100 objets ?", ["100 minutes", "5 minutes", "20 minutes", "500 minutes"], 1, 0],
+ ["Sur un lac, une tache de nénuphars double de surface chaque jour. Il faut 48 jours pour couvrir tout le lac. Combien de jours pour en couvrir la moitié ?", ["24 jours", "47 jours", "12 jours", "36 jours"], 1, 0],
+ ["Pendant une course, tu dépasses la personne qui est 2e. À quelle place es-tu ?", ["1re", "2e", "3e", "Ça dépend"], 1, 0],
+ ["Un éleveur a 15 moutons. Tous meurent sauf 8. Combien en reste-t-il ?", ["7", "8", "15", "0"], 1, 0],
+ ["La mère d'Emma a trois filles. La première s'appelle Avril, la deuxième Mai. Comment s'appelle la troisième ?", ["Juin", "Emma", "Juillet", "Impossible à savoir"], 1, 0],
+ ["Combien de mètres cubes de terre y a-t-il dans un trou de 3 m sur 3 m sur 3 m ?", ["27", "0", "9", "3"], 1, 0]
+];
+function crtOrder(i) { var r = seeded(31 + i * 7), o = [0, 1, 2, 3].sort(function () { return r() - 0.5; }); return o; }
+/* Jeux économiques (hypothétiques) : dictateur, ultimatum (seuil d'acceptation), confiance */
+var EGAME = [
+ ["On te donne 100 €. Tu peux en donner la part que tu veux à un inconnu, que tu ne reverras jamais. Il ne peut rien faire en retour. Combien lui donnes-tu ?", [0, 10, 20, 30, 40, 50, 60], ' €'],
+ ["Un inconnu reçoit 100 € et doit t'en proposer une part. Si tu refuses son offre, personne ne gagne rien, ni toi ni lui. À partir de combien acceptes-tu ?", [1, 10, 20, 30, 40, 50], ' €'],
+ ["Tu as 100 €. Tout ce que tu envoies à un inconnu est triplé. Ensuite, il te renvoie la somme qu'il veut, sans obligation. Combien lui envoies-tu ?", [0, 25, 50, 75, 100], ' €']
+];
+/* Patience : Monetary Choice Questionnaire (Kirby, Petry & Bickel, 1999), 27 choix. [immédiat, différé, délai en jours] */
+var MCQ = [[54, 55, 117], [55, 75, 61], [19, 25, 53], [31, 85, 7], [14, 25, 19], [47, 50, 160], [15, 35, 13], [25, 60, 14], [78, 80, 192], [40, 55, 62], [11, 30, 7], [67, 75, 119], [34, 35, 186], [27, 50, 21], [69, 85, 91], [49, 60, 89], [80, 85, 157], [24, 35, 29], [33, 80, 14], [28, 30, 179], [34, 50, 30], [25, 30, 80], [41, 75, 20], [54, 60, 111], [54, 80, 30], [22, 25, 136], [20, 55, 7]];
+/* Chronotype : questionnaire réduit du matin et du soir (rMEQ, Adan & Almirall, 1991, d'après Horne & Östberg, 1976). [question, [[libellé, points]]] */
+var RMEQ = [
+ ["Si tu étais entièrement libre d'organiser ta journée, à quelle heure te lèverais-tu ?", [["Entre 5 h et 6 h 30", 5], ["Entre 6 h 30 et 7 h 45", 4], ["Entre 7 h 45 et 9 h 45", 3], ["Entre 9 h 45 et 11 h", 2], ["Entre 11 h et midi", 1]]],
+ ["Pendant la première demi-heure après ton réveil, comment te sens-tu ?", [["Très fatigué(e)", 1], ["Plutôt fatigué(e)", 2], ["Plutôt en forme", 3], ["Très en forme", 4]]],
+ ["Si tu étais libre de ton emploi du temps, à quelle heure irais-tu te coucher ?", [["Entre 20 h et 21 h", 5], ["Entre 21 h et 22 h 15", 4], ["Entre 22 h 15 et 0 h 45", 3], ["Entre 0 h 45 et 2 h", 2], ["Entre 2 h et 3 h", 1]]],
+ ["À quel moment de la journée te sens-tu le mieux ?", [["Entre 5 h et 8 h", 5], ["Entre 8 h et 10 h", 4], ["Entre 10 h et 17 h", 3], ["Entre 17 h et 22 h", 2], ["Entre 22 h et 5 h", 1]]],
+ ["On parle de personnes « du matin » et « du soir ». Tu te considères comme :", [["Nettement du matin", 6], ["Plutôt du matin", 4], ["Plutôt du soir", 2], ["Nettement du soir", 0]]]
+];
+/* Raisonnement : Matrix Reasoning Item Bank (MaRs-IB ; Chierchia et al., 2019), forme courte 1 validée chez l'adulte (Zorowitz et al., 2023). [item, distracteurs, jeu de formes] */
+var MARS = [[55, 'pd', 2], [66, 'pd', 1], [30, 'pd', 1], [58, 'md', 2], [45, 'pd', 3], [29, 'pd', 3], [17, 'pd', 2], [24, 'pd', 3], [72, 'pd', 2], [64, 'pd', 3], [76, 'pd', 3], [35, 'pd', 3]];
+var MARS_P = [[5, 'pd', 1], [2, 'pd', 1], [8, 'pd', 1]];
+function marsItem(code) { var p = code.split('-'), prac = p[1] === 'P', it = (prac ? MARS_P : MARS)[+p[2] - 1]; return { prac: prac, it: it, m: 'mars/mars_' + it[0] + '_M_ss' + it[2] + '.jpeg', t: [1, 2, 3, 4].map(function (k) { return 'mars/mars_' + it[0] + '_T' + k + '_ss' + it[2] + '_' + it[1] + '.jpeg'; }) }; }
+(function () { /* sessions 16 à 20 */
+  SESS.push(CRT.map(function (x, i) { return 'CR-' + (i + 1); }).concat(['CR-SEEN'], EGAME.map(function (x, i) { return 'EG-' + (i + 1); })),
+    MCQ.map(function (x, i) { return 'KB-' + (i + 1); }), ['BART'], RMEQ.map(function (x, i) { return 'MQ-' + (i + 1); }),
+    ['MR-P-1', 'MR-P-2', 'MR-P-3'].concat(MARS.map(function (x, i) { return 'MR-T-' + (i + 1); })));
+  SMETA.push({ t: 'Tes réflexes de décision', d: 'Petits problèmes et jeux de partage' }, { t: 'Patience et récompense', d: '27 choix entre maintenant et plus tard' }, { t: 'Le jeu du ballon', d: 'Ta prise de risque, mesurée en jouant' }, { t: 'Ton rythme', d: 'Du matin ou du soir ?' }, { t: 'Ton raisonnement', d: '12 matrices à compléter (30 s chacune)' });
+})();
+/* formules */
+var FORMULAS = { ess: ['Essentielle', 'La personnalité, très approfondie', '~35 min'], comp: ['Complète', 'Personnalité + valeurs, métiers, tests en situation, rythme', '~70 min'], int: ['Intégrale', 'Complète + raisonnement logique + côté sombre', '~95 min'] };
+function core() { var f = ST.formula || 'int', c = [0, 1, 2, 14, 13, 3, 4, 5, 7]; if (f !== 'ess') c = c.concat([8, 9, 10, 11, 12, 16, 17, 18, 19]); if (f === 'int') c = c.concat([20, 15]); return c; }
+/* ---------- scores ---------- */
+function crtScore() { var ok = 0, lure = 0, n = 0; CRT.forEach(function (q, i) { var a = ST.ans['CR-' + (i + 1)]; if (!(a > 0)) return; n++; if (a - 1 === q[2]) ok++; else if (a - 1 === q[3]) lure++; }); return n >= 5 ? { ok: ok, lure: lure, n: n, seen: ST.ans['CR-SEEN'] === 1 } : null; }
+function mcqK() {
+  var ch = MCQ.map(function (m, i) { var a = ST.ans['KB-' + (i + 1)]; return a > 0 ? { k: (m[1] / m[0] - 1) / m[2], later: a === 2 } : null; }).filter(Boolean); if (ch.length < 20) return null;
+  var ks = ch.map(function (c) { return c.k; }).sort(function (a, b) { return a - b; }), cands = [ks[0] / 2].concat(ks.map(function (k, i) { return i < ks.length - 1 ? Math.sqrt(k * ks[i + 1]) : k * 2; }));
+  var best = null; cands.forEach(function (K) { var c = ch.filter(function (x) { return x.later === (x.k > K); }).length; if (!best || c > best.c) best = { K: K, c: c }; });
+  return { k: best.K, cons: best.c / ch.length };
+}
+function bartScore() { var B = ST.bartState; if (!B || !B.res || B.res.length < 15) return null; var safe = B.res.filter(function (r) { return !r.burst; }); return { adj: safe.length ? mean(safe.map(function (r) { return r.p; })) : 0, bursts: B.res.length - safe.length, total: B.total, n: B.res.length }; }
+function meqScore() { var t = 0, n = 0; RMEQ.forEach(function (q, i) { var a = ST.ans['MQ-' + (i + 1)]; if (a > 0) { t += q[1][a - 1][1]; n++; } }); return n === 5 ? t : null; }
+function marsScore() { var ok = 0, to = 0, n = 0; MARS.forEach(function (x, i) { var a = ST.ans['MR-T-' + (i + 1)]; if (a > 0) { n++; if (a === 1) ok++; if (a === 3) to++; } }); return n >= 10 ? { ok: ok, n: n, to: to } : null; }
+/* ---------- jeu du ballon (BART ; Lejuez et al., 2002), 20 ballons, éclatement aléatoire entre 1 et 64 pompes ---------- */
+var BART_N = 20, BART_MAX = 64;
+function bartInit() { var r = seeded(Date.now() % 233280), ex = []; for (var i = 0; i < BART_N; i++) ex.push(1 + Math.floor(r() * BART_MAX)); ST.bartState = { b: -1, pumps: 0, total: 0, res: [], ex: ex }; save(); }
+function bartScreen() {
+  if (!ST.bartState) bartInit(); var B = ST.bartState;
+  var top = '<div class="sess"><div class="qtop"><div class="row"><button class="x" data-stop="1" aria-label="Pause">✕</button><span>LE JEU DU BALLON' + (B.b >= 0 ? ' · ' + (B.b + 1) + ' / ' + BART_N : '') + '</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(Math.max(0, B.b) / BART_N * 100) + '%"></i></div></div>';
+  if (B.b < 0) return top + '<div class="q lk"><h2 class="d">Le jeu du ballon</h2><p class="txt muted" style="margin-top:12px;font-size:15px;text-align:left">Chaque fois que tu gonfles le ballon, tu gagnes 5 points. Tu peux encaisser quand tu veux. Mais chaque ballon finit par éclater, à un moment imprévisible : s’il éclate, tu perds les points de ce ballon. Il y a 20 ballons. Essaie de gagner le plus de points possible.</p></div><div class="opts"><button class="btn" data-bart="start">Commencer</button></div><div class="qfoot"></div></div>';
+  var sc = 0.45 + B.pumps * 0.012, r = 46 * sc;
+  var svg = '<svg viewBox="0 0 200 230" style="width:100%;max-width:240px;display:block;margin:0 auto" aria-hidden="true"><line x1="100" y1="' + (110 + r * 1.15) + '" x2="100" y2="226" stroke="#A9A08F" stroke-width="1.5"/><ellipse cx="100" cy="110" rx="' + r + '" ry="' + (r * 1.15) + '" fill="#14213D"/><ellipse cx="' + (100 - r * 0.35) + '" cy="' + (110 - r * 0.45) + '" rx="' + (r * 0.18) + '" ry="' + (r * 0.3) + '" fill="#F7F4EE" opacity=".25"/><path d="M' + (100 - 6) + ' ' + (110 + r * 1.15) + ' l6 8 l6 -8 z" fill="#B08D57"/></svg>';
+  return top + '<div class="q lk" style="justify-content:center">' + svg + '<div class="circ-lab" style="margin-top:6px">' + (B.pumps * 5) + ' points dans ce ballon</div><p class="muted" style="margin:4px 0 0;font-size:14px">Total encaissé : <b style="color:var(--ink)">' + B.total + ' points</b></p></div><div class="opts"><button class="btn" data-bart="pump">Gonfler (+5)</button><button class="btn ghost" data-bart="cash">Encaisser et passer au ballon suivant</button></div><div class="qfoot"></div></div>';
+}
+function bartAct(a) {
+  var B = ST.bartState; if (!B) return;
+  if (a === 'start') { B.b = 0; B.pumps = 0; save(); route(); return; }
+  if (a === 'pump') { B.pumps++; if (B.pumps >= B.ex[B.b]) { B.res.push({ p: B.pumps, burst: 1 }); toast('Le ballon a éclaté : 0 point'); return bartNext(); } save(); route(); return; }
+  if (a === 'cash') { B.total += B.pumps * 5; B.res.push({ p: B.pumps, burst: 0 }); toast('+' + (B.pumps * 5) + ' points'); return bartNext(); }
+}
+function bartNext() { var B = ST.bartState; B.b++; B.pumps = 0; if (B.b >= BART_N) { ST.ans['BART'] = 1; save(); ST.run.i = 0; busy = false; return advance(); } save(); route(); }
+/* ---------- matrices ---------- */
+var mrTimer = null, mrLeft = 30;
+function marsScreen(code) {
+  var M = marsItem(code), r = ST.run, list = SESS[r.s], ord = crtOrder(M.it[0] + (M.prac ? 100 : 0));
+  var h = '<div class="sess"><div class="qtop"><div class="row"><button class="x" data-stop="1" aria-label="Pause">✕</button><span>' + (M.prac ? 'ENTRAÎNEMENT · ' + code.split('-')[2] + ' / 3' : 'RAISONNEMENT · ' + code.split('-')[2] + ' / 12') + '</span><span id="mrt" style="min-width:34px;text-align:right">30 s</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(r.i / list.length * 100) + '%"></i></div></div>';
+  h += '<div class="q" style="padding:8px 16px;align-items:center"><div class="k" style="text-align:center">' + (M.prac ? 'Entraînement : quelle pièce complète la case vide en bas à droite ?' : 'Quelle pièce complète la case vide en bas à droite ?') + '</div><img src="' + M.m + '" alt="Grille de motifs à compléter" style="width:min(70vw, 38dvh, 300px);height:auto;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:#fff"></div>';
+  h += '<div class="opts" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">' + ord.map(function (k) { return '<button class="mrb" data-mr="' + (k + 1) + '" aria-label="Pièce ' + (ord.indexOf(k) + 1) + '" style="padding:4px;border:1px solid var(--line);border-radius:10px;background:#fff"><img src="' + M.t[k] + '" alt="" style="width:100%;display:block"></button>'; }).join('') + '</div><div class="qfoot"><span></span><span></span></div></div>';
+  return h;
+}
+function mrStart() { clearInterval(mrTimer); mrLeft = 30; mrTimer = setInterval(function () { mrLeft--; var el = document.getElementById('mrt'); if (el) el.textContent = mrLeft + ' s'; if (mrLeft <= 0) { clearInterval(mrTimer); mrAnswer(0); } }, 1000); }
+function mrAnswer(k) {
+  clearInterval(mrTimer); if (!ST.run) return; var code = SESS[ST.run.s][ST.run.i], M = marsItem(code), ok = k === 1;
+  ST.ans[code] = k === 0 ? 3 : ok ? 1 : 2; ST.times[code] = (30 - mrLeft) * 1000;
+  if (M.prac) toast(k === 0 ? 'Temps écoulé : regarde bien comment les motifs évoluent' : ok ? '✓ Bonne réponse' : 'Pas tout à fait : cherche la règle qui change d’une case à l’autre');
+  advance();
+}
+/* ---------- rapport : tests en situation, rythme, raisonnement ---------- */
+function testsHTML() {
+  var h = '', cz = function (f) { var x = facetScore(f); return x === null ? 0 : stat(f, x).z; };
+  var B = bartScore(), C = crtScore(), K = mcqK(), sit = [];
+  if (B) { var ratio = B.adj / (BART_MAX / 2), lv = ratio < 0.5 ? 'très prudent(e)' : ratio < 0.8 ? 'prudent(e)' : ratio < 1.15 ? 'proche du calcul optimal' : 'audacieux(se)';
+    var t = 'Au jeu du ballon, tu as gonflé en moyenne ' + B.adj.toFixed(1).replace('.', ',') + ' fois les ballons que tu as encaissés (' + B.bursts + ' éclatés sur ' + B.n + ', ' + B.total + ' points). Le gain moyen est maximal vers 32 : tu es ' + lv + '.' + (ratio >= 0.8 ? ' La plupart des gens s’arrêtent bien avant.' : ratio >= 0.5 ? ' C’est le cas de la plupart des gens.' : '');
+    if (cz('E5') >= HI && ratio < 0.8) t += ' Intéressant : tu te décris comme amateur(trice) de sensations fortes, mais en situation tu restes prudent(e).'; else if (cz('E5') >= HI && ratio >= 0.8) t += ' C’est cohérent avec ton goût déclaré pour les sensations fortes.';
+    sit.push(['Prise de risque', t]); }
+  if (C) { var t2 = 'Aux questions-pièges, tu as trouvé ' + C.ok + ' bonnes réponses sur ' + C.n + ', et choisi ' + C.lure + ' fois la réponse intuitive mais fausse. ' + (C.ok >= 5 ? 'Tu prends le temps de vérifier ta première idée.' : C.ok >= 3 ? 'Tu alternes intuition et vérification.' : 'Tu te fies volontiers à ta première impression.');
+    if (cz('C6') <= -HI) t2 += C.ok >= 5 ? ' Tu décides vite au quotidien, mais quand il faut réfléchir, tu ne tombes pas dans les pièges : ta rapidité n’est pas de la précipitation.' : ' C’est cohérent avec ta tendance à décider vite : ta vigilance porte sur les décisions qui engagent.';
+    if (C.seen) t2 += ' Tu connaissais déjà certaines de ces énigmes : résultat à relativiser.'; sit.push(['Réflexion', t2]); }
+  if (K) { var lk = Math.log10(K.k), t3 = lk < -2.3 ? 'très patient(e) : tu attends volontiers une meilleure récompense' : lk < -1.7 ? 'dans la moyenne : tu sais attendre quand l’écart en vaut la peine' : 'orienté(e) vers le présent : une récompense immédiate pèse lourd pour toi';
+    sit.push(['Patience', 'Face à des choix entre de l’argent maintenant ou plus tard, tu es ' + t3 + ' (taux d’impatience k = ' + K.k.toPrecision(2).replace('.', ',') + ', cohérence de tes choix : ' + Math.round(K.cons * 100) + ' %).' + (K.cons < 0.75 ? ' Tes choix sont peu cohérents entre eux : résultat à prendre avec prudence.' : '') + (cz('N5') <= -HI && lk >= -1.7 ? ' À noter : tu te dis maître de tes envies, mais l’immédiat t’attire dans les choix d’argent.' : '')]); }
+  var g1 = ST.ans['EG-1'], g2 = ST.ans['EG-2'], g3 = ST.ans['EG-3'];
+  if (g1 > 0 && g2 > 0 && g3 > 0) { var d = EGAME[0][1][g1 - 1], u = EGAME[1][1][g2 - 1], tr = EGAME[2][1][g3 - 1];
+    sit.push(['Partage et confiance', 'Avec un inconnu, tu donnerais ' + d + (d === 60 ? ' € ou plus' : ' €') + ' sur 100 (en moyenne, les gens donnent environ 28 €), tu refuserais toute offre en dessous de ' + u + ' € (beaucoup de gens refusent en dessous de 20 à 30 €), et tu confierais ' + tr + ' € sur 100 (en moyenne, environ la moitié). ' + (d >= 40 ? 'Ta générosité spontanée est nette. ' : d <= 10 ? 'Tu protèges d’abord tes intérêts face à un inconnu. ' : '') + (u >= 40 ? 'Ton sens de l’équité est exigeant : tu préfères ne rien avoir qu’accepter l’injustice. ' : '') + (tr >= 75 ? 'Tu fais largement confiance.' : tr <= 25 ? 'Ta confiance se mérite.' : '')]); }
+  if (sit.length) h += '<p class="lede">Ce que tu fais quand il faut choisir, et pas seulement ce que tu dis de toi. Mesures reconnues (Lejuez, 2002 ; Frederick, 2005 ; Kirby, 1999 ; jeux économiques), en version courte.</p>' + sit.map(function (s) { return '<div class="dm"><div class="dmh"><b>' + s[0] + '</b></div><p>' + esc(pr(s[1])) + '</p></div>'; }).join('');
+  var Q = meqScore(); if (Q !== null) { var cl = Q <= 7 ? 'nettement du soir' : Q <= 11 ? 'plutôt du soir' : Q <= 17 ? 'ni du matin ni du soir' : Q <= 21 ? 'plutôt du matin' : 'nettement du matin';
+    h += '<div class="dm"><div class="dmh"><b>Ton rythme</b> <span class="muted" style="font-size:13px">· ' + Q + ' / 25</span></div><p>' + esc(pr((cl.indexOf('ni ') === 0 ? 'Tu n\u2019es ' : 'Tu es ') + cl + '. ' + (Q <= 11 ? 'Les prises de poste très matinales te coûtent plus qu’à d’autres : protège ton sommeil avant ces postes.' : Q >= 18 ? 'Les postes de nuit et les fins de soirée te coûtent plus qu’à d’autres : prévois une vraie récupération après.' : 'Tu t’adaptes plus facilement que la moyenne aux horaires variables.'))) + '</p></div>'; }
+  var R = marsScore(); if (R) h += '<div class="dm"><div class="dmh"><b>Ton raisonnement abstrait</b> <span class="muted" style="font-size:13px">· ' + R.ok + ' / 12</span></div><p>' + esc(pr('Tu as complété correctement ' + R.ok + ' matrices sur 12' + (R.to ? ' (' + R.to + ' hors délai)' : '') + '. Ces matrices mesurent le raisonnement logique sur des formes nouvelles. C’est une aptitude, pas un trait de personnalité, et 12 matrices ne suffisent pas à mesurer une intelligence : vois-le comme un indice, sans repère français.')) + '</p></div>';
+  return h;
+}
+/* ================= CONSIGNES ET EXEMPLE AVANT CHAQUE SESSION ================= */
+function exCircles(sel, left, right, lab) { return '<div class="circles" aria-hidden="true" style="padding:0 6px">' + [0, 1, 2, 3, 4].map(function (k) { return '<span class="circ c' + k + (k === sel ? ' sel' : '') + '" style="display:inline-block"></span>'; }).join('') + '</div><div class="circ-ends" style="padding:8px 4px 0"><span>' + left + '</span><span>' + right + '</span></div><div class="circ-lab" style="font-size:18px;margin-top:8px">' + lab + '</div>'; }
+function exList(items, sel) { return items.map(function (t, i) { return '<div class="opt' + (i === sel ? ' sel' : '') + '" style="height:auto;min-height:44px;padding:8px 14px;margin-top:8px;font-size:15px">' + t + '</div>'; }).join(''); }
+function exBox(q, body) { return '<div style="margin-top:14px;border:1px dashed var(--gold);border-radius:14px;padding:14px"><div style="font-size:11px;letter-spacing:.16em;color:var(--acc2);font-weight:600">EXEMPLE</div>' + (q ? '<div class="d" style="font-size:22px;margin-top:6px;line-height:1.2">' + q + '</div>' : '') + '<div style="margin-top:10px">' + body + '</div></div>'; }
+var LIK = function (q, why) { return exBox(q, exCircles(3, 'Ne me ressemble pas du tout', 'Me ressemble tout à fait', 'Me ressemble assez') + '<p class="muted" style="font-size:13px;margin:8px 0 0">' + why + '</p>'); };
+function intro(s) {
+  var T = {
+    0: ['Des phrases qui décrivent des façons d’être. Pour chacune, indique à quel point elle te ressemble, <b>tel(le) que tu es en général aujourd’hui</b>, pas tel(le) que tu aimerais être. Réponds spontanément : ta première impression est souvent la plus juste. Tu peux passer une question si elle ne te parle pas.', LIK('« J’aime cuisiner pour les autres. »', 'Si c’est plutôt vrai pour toi, sans être une passion, touche le 4e cercle. Plus le cercle est proche d’un bord, plus ta réponse est nette.')],
+    14: ['Quelques phrases de plus, uniquement sur tes traits les plus marqués, pour rendre ton portrait plus précis. Même principe : à quel point chaque phrase te ressemble aujourd’hui.', LIK('« Je range mes affaires avant de partir. »', 'Choisis le cercle qui correspond à ce que tu fais d’habitude.')],
+    13: ['Des phrases sur la façon dont tu te considères. Indique si tu es d’accord, en pensant à ce que tu ressens en général.', exBox('« Je suis satisfait(e) de ma journée. »', exList(['Tout à fait en désaccord', 'Plutôt en désaccord', 'Plutôt en accord', 'Tout à fait en accord'], 2))],
+    3: ['Cette fois, réponds <b>comme tu aimerais être</b>, pas comme tu es. Chaque question propose deux façons d’être, toutes deux défendables. Place-toi entre les deux : plus tu choisis près d’une proposition, plus tu aimerais lui ressembler.', exBox('', '<div class="pole">Qui aime le calme</div>' + exList(['▲ Tout à fait', '▲ Plutôt', 'Entre les deux', '▼ Plutôt', '▼ Tout à fait'], 3) + '<div class="pole" style="margin-top:8px">Qui aime les sensations fortes</div><p class="muted" style="font-size:13px;margin:8px 0 0">Ici, la personne aimerait être plutôt attirée par les sensations fortes.</p>')],
+    4: ['Imagine ce que diraient de toi <b>ceux qui te connaissent bien</b> (famille, amis, collègues). Ce n’est pas ce que tu penses de toi : c’est l’image que tu crois renvoyer.', exBox('« Il/elle arrive toujours à l’heure. »', exCircles(4, 'Ils ne le diraient pas du tout', 'Ils le diraient tout à fait', 'Ils le diraient tout à fait'))],
+    5: ['Des faits, pas des opinions : combien de fois as-tu fait chaque chose <b>au cours des 30 derniers jours</b> ? Si la situation ne s’est pas présentée, choisis « Je n’en ai pas eu l’occasion ». Ensuite, quelques phrases selon le contexte et 6 scénarios.', exBox('« … as-tu oublié un rendez-vous ? »', exList(['0 fois', '1 à 2 fois', '3 à 5 fois', '6 fois ou plus', 'Je n’en ai pas eu l’occasion'], 1))],
+    7: ['À chaque fois, deux phrases. Choisis <b>celle qui te ressemble le plus</b>, même si les deux te ressemblent, ou si aucune ne te ressemble vraiment. Il n’y a pas de bonne réponse : les deux sont des qualités. Quelques phrases classiques sont glissées entre les paires.', exBox('Laquelle te ressemble le plus ?', exList(['J’aime les longues balades.', 'J’aime les bons repas entre amis.'], 1) + '<p class="muted" style="font-size:13px;margin:8px 0 0">Même si tu aimes les deux, tranche.</p>')],
+    8: ['De courts portraits de personnes. Pour chacun, indique à quel point <b>cette personne te ressemble</b>. Ensuite, 8 dilemmes : deux choix défendables, dis vers lequel tu pencherais vraiment.', exBox('« Pour cette personne, il est important d’avoir du temps pour sa famille. »', exList(['Pas du tout comme moi', 'Pas comme moi', 'Un peu comme moi', 'Assez comme moi', 'Comme moi', 'Tout à fait comme moi'], 4))],
+    9: ['Des phrases sur ce que tu vis <b>en ce moment</b>, dans ta vie actuelle. Indique à quel point chacune est vraie pour toi aujourd’hui.', LIK('« Je me sens bien entouré(e). »', 'Ici, les libellés vont de « Complètement faux » à « Complètement vrai ».')],
+    10: ['Des activités de travail. Pour chacune, dis si tu aimerais la faire. <b>Ne pense ni à la formation nécessaire, ni au salaire</b> : seulement à l’activité elle-même.', exBox('« Organiser un événement. »', exCircles(3, 'Je n’aimerais pas du tout', 'J’aimerais beaucoup', 'J’aimerais'))],
+    11: ['Suite des activités de travail. Même principe : aimerais-tu les faire, sans penser à la formation ni au salaire ?', exBox('« Réparer un vélo. »', exCircles(1, 'Je n’aimerais pas du tout', 'J’aimerais beaucoup', 'Je n’aimerais pas'))],
+    12: ['Deux conditions de travail à chaque fois. Place-toi entre les deux selon ce qui te conviendrait le mieux <b>dans un travail idéal</b>.', exBox('', '<div class="pole">Travailler en ville</div>' + exList(['▲ Tout à fait', '▲ Plutôt', 'Entre les deux', '▼ Plutôt', '▼ Tout à fait'], 1) + '<div class="pole" style="margin-top:8px">Travailler à la campagne</div>')],
+    16: ['D’abord <b>7 petits problèmes</b> : lis chacun attentivement, puis choisis la bonne réponse. Ensuite, <b>3 situations de partage d’argent</b> avec un inconnu : réponds comme tu ferais vraiment, il n’y a pas de bonne réponse.', ''],
+    17: ['27 choix entre une somme d’argent <b>tout de suite</b> et une somme plus grande <b>plus tard</b>. Imagine que l’argent est réel et choisis ce que tu préférerais vraiment. Il n’y a pas de bonne réponse.', exBox('Que préfères-tu ?', exList(['50 € aujourd’hui', '55 € dans 30 jours'], 0) + '<p class="muted" style="font-size:13px;margin:8px 0 0">Ici, la personne préfère les 50 € tout de suite.</p>')],
+    19: ['5 questions sur ton rythme <b>naturel</b> : réponds comme si tu étais libre de tes horaires (vacances, jours de repos), pas selon tes horaires de travail.', exBox('« À quelle heure te lèverais-tu si tu étais libre ? »', exList(['Entre 6 h 30 et 7 h 45', 'Entre 7 h 45 et 9 h 45'], 1))],
+    20: ['Chaque grille contient 8 motifs qui suivent une logique (forme, couleur, position…). <b>La case en bas à droite est vide</b> : choisis, parmi les 4 pièces proposées, celle qui la complète. Tu as <b>30 secondes</b> par grille. Tu commences par 3 grilles d’entraînement, avec correction.', exBox('Exemple : la grille, puis la bonne pièce', '<img src="mars/p1_M1.png" alt="Exemple de grille" style="width:100%;max-width:220px;display:block;margin:0 auto;border:1px solid var(--line);border-radius:8px"><img src="mars/p1_T1.png" alt="Pièce correcte" style="width:70px;display:block;margin:8px auto 0;border:2px solid var(--gold);border-radius:8px">')],
+    15: ['Des phrases sur des tendances que tout le monde a un peu : sens tactique, besoin d’admiration, dureté. Réponds honnêtement : <b>personne ne verra tes réponses</b>, et le rapport ne pose aucun diagnostic.', LIK('« J’aime avoir le dernier mot. »', 'Même échelle que pour la personnalité.')],
+    6: ['12 phrases que tu as déjà vues, posées à nouveau pour vérifier la stabilité de tes réponses. Ne cherche pas à te souvenir de ce que tu avais répondu : réponds comme tu es aujourd’hui.', '']
+  };
+  var t = T[s] || T[s === 1 || s === 2 ? 0 : -1] || ['Lis chaque question attentivement et réponds spontanément.', ''];
+  var h = '<div class="sess"><div class="qtop"><div class="row"><button class="x" data-stop="1" aria-label="Pause">✕</button><span>' + SMETA[s].t.toUpperCase() + '</span></div></div>';
+  h += '<div class="q" style="justify-content:flex-start;overflow:auto"><div class="k">' + esc(SMETA[s].d) + ' · ' + SESS[s].length + ' questions</div><h2 class="d" style="margin-top:6px">Consignes</h2><p class="txt" style="margin-top:8px;font-size:16px;line-height:1.55">' + pr(t[0]) + '</p>' + pr(t[1]) + '</div>';
+  return h + '<div class="opts" style="padding-bottom:10px"><button class="btn" data-introok="1">J’ai compris, commencer</button></div></div>';
+}
 var SKEW = {};
 function lc(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
 function fdesc(f, x) { if (SKEW[f] && x > 2.5 && x <= 3.25) return 'Sur l’' + FACETS[f][0].toLowerCase() + ', tu te notes plus modestement que ce qu’on observe d’habitude'; return g(stat(f, x).z > 0 ? FACETS[f][1] : FACETS[f][2]); }
@@ -1276,6 +1424,7 @@ function report() {
   h += ch('Pour bien travailler ou vivre avec toi') + '<p class="lede">À transmettre à ton entourage, ton manager ou ton équipe.</p><ul class="tips">' + C.map(function (o) { return '<li>' + esc(pr(FB[o.f][o.p][3])) + '</li>'; }).join('') + '</ul>';
   /* moteurs, regards */
   var m34 = lot34HTML(); if (m34) h += ch('Tes moteurs') + m34;
+  var ts0 = testsHTML(); if (ts0) h += ch('En situation') + ts0;
   var dk = darkHTML(); if (dk) h += ch('Ton côté sombre') + dk;
   var rg = proxHTML() + crossHTML(); if (rg) h += ch('Regards croisés') + '<p class="lede">Ce que tes autres réponses' + ((ST.prox || []).length >= 3 ? ' et tes proches' : '') + ' confirment ou nuancent.</p>' + rg;
   if (q.length) h += '<div class="warn"><b>À lire avec recul :</b> ' + esc(q.join(' ; ')) + '.</div>';
@@ -1293,6 +1442,7 @@ function settings() {
   var h = '<div class="hero"><small>RÉGLAGES</small><h1 class="d">Tes <span>réglages</span></h1></div><div class="sec">';
   h += '<div class="box"><b class="d" style="font-size:20px">Apparence</b><div class="sw" style="margin-top:10px">' + THEMES.map(function (t) { return '<button data-theme="' + t[0] + '" class="' + (ST.theme === t[0] ? 'on' : '') + '" aria-pressed="' + (ST.theme === t[0]) + '"><span class="pal">' + t[2].map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span><b>' + t[1] + '</b></button>'; }).join('') + '</div>';
   h += '<label class="f" style="margin-top:14px">Taille du texte</label><div class="seg"><button data-big="0" class="' + (!ST.big ? 'on' : '') + '">Normale</button><button data-big="1" class="' + (ST.big ? 'on' : '') + '">Grande</button></div></div>';
+  h += '<div class="box"><b class="d" style="font-size:20px">Formule</b><div style="margin-top:8px">' + ['ess', 'comp', 'int'].map(function (k) { var Fm = FORMULAS[k], on = (ST.formula || 'int') === k; return '<button class="lnk" data-formula="' + k + '" style="margin-top:8px;' + (on ? 'border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)' : '') + '"><span><span class="w">' + Fm[0] + '</span><small>' + Fm[1] + '</small></span><span class="tag">' + (on ? 'ACTIVE' : Fm[2].toUpperCase()) + '</span></button>'; }).join('') + '</div><p class="muted" style="font-size:13px;margin:8px 0 0">Changer de formule ne supprime aucune réponse.</p></div>';
   h += '<div class="box"><b class="d" style="font-size:20px">Mode</b><p class="txt muted" style="font-size:14px;margin-top:6px">Avec tes proches, le module « Regard de tes proches » s\u2019ajoute à ton parcours. Seul, tu réponds à tout et le rapport estime tes angles morts.</p><div class="seg" style="margin-top:10px"><button data-mode="seul" class="' + (ST.mode !== 'proches' ? 'on' : '') + '">' + g('Seul(e)') + '</button><button data-mode="proches" class="' + (ST.mode === 'proches' ? 'on' : '') + '">Avec mes proches</button></div></div>';
   h += '<div class="box"><b class="d" style="font-size:20px">Toi</b><label class="f" for="nm" style="margin-top:10px">Ton prénom (facultatif)</label><input class="in" id="nm" value="' + esc(ST.name) + '" maxlength="30" autocomplete="given-name">';
   h += '<label class="f" style="margin-top:12px">Comparer mes résultats aux</label><div class="seg" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button data-norm="m" class="' + (normGroup() === 'm' ? 'on' : '') + '">Hommes</button><button data-norm="f" class="' + (normGroup() === 'f' ? 'on' : '') + '">Femmes</button><button data-norm="all" class="' + (normGroup() === 'all' ? 'on' : '') + '">Tous</button></div><p class="muted" style="font-size:13px;margin-top:6px">Hommes et femmes ne répondent pas pareil en moyenne (anxiété, compassion…). Se comparer à son groupe donne des résultats plus justes.</p>';
@@ -1313,6 +1463,8 @@ function onboarding() {
   h += '<label class="f" style="margin-top:14px">Tu es</label><div class="seg" style="grid-template-columns:repeat(3,minmax(0,1fr))">' + [['m', 'Un homme'], ['f', 'Une femme'], ['x', 'Je préfère ne pas le dire']].map(function (x) { return '<button data-obs="' + x[0] + '" class="' + (o.s === x[0] ? 'on' : '') + '" style="font-size:14px;line-height:1.2;padding:6px">' + x[1] + '</button>'; }).join('') + '</div>';
   h += '<p class="muted" style="font-size:13px;margin:8px 0 0">Sert à accorder les textes et à te comparer aux personnes de ton sexe, plus juste qu’une comparaison mixte.</p>';
   if (o.s === 'x') h += '<label class="f" style="margin-top:14px">Accorder les textes au</label><div class="seg"><button data-obg="m" class="' + (o.g !== 'f' ? 'on' : '') + '">Masculin</button><button data-obg="f" class="' + (o.g === 'f' ? 'on' : '') + '">Féminin</button></div>';
+  h += '<label class="f" style="margin-top:18px">Comment veux-tu faire ton bilan ?</label>' + [['seul', 'Seul(e)', 'Tu es la seule personne à répondre.'], ['proches', 'Avec mes proches', 'En plus, 3 proches ou plus répondent sur toi, de façon anonyme.']].map(function (x) { return '<button class="lnk' + (o.m === x[0] ? ' on' : '') + '" data-obm="' + x[0] + '" style="margin-top:8px;' + (o.m === x[0] ? 'border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)' : '') + '"><span><span class="w">' + g(x[1]) + '</span><small>' + x[2] + '</small></span></button>'; }).join('');
+  h += '<label class="f" style="margin-top:18px">Quelle formule ?</label>' + ['ess', 'comp', 'int'].map(function (k) { var F = FORMULAS[k]; return '<button class="lnk" data-obf="' + k + '" style="margin-top:8px;' + (o.f === k ? 'border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)' : '') + '"><span><span class="w">' + F[0] + '</span><small>' + F[1] + '</small></span><span class="tag">' + F[2].toUpperCase() + '</span></button>'; }).join('') + '<p class="muted" style="font-size:13px;margin:8px 0 0">Tu pourras changer de formule plus tard dans Réglages, sans rien perdre.</p>';
   h += '<button class="btn" style="margin-top:18px" data-obgo="1">Commencer mon bilan</button></div>';
   h += '<div class="box"><b class="d" style="font-size:20px">Comment ça se passe</b><p class="txt muted" style="font-size:15px;margin-top:6px">Une quinzaine de sessions de 3 à 8 minutes, à ton rythme. Une question à la fois, sans bonne ni mauvaise réponse. À la fin, un rapport détaillé : ton tempérament, ton fonctionnement, tes valeurs, tes pistes de métiers. Ce bilan décrit, il ne pose aucun diagnostic.</p></div></div>';
   return h;
@@ -1322,7 +1474,9 @@ function route() {
   applyTheme(); nav();
   var a = document.getElementById('app');
   if (needsOnboarding()) { document.getElementById('nav').style.display = 'none'; a.innerHTML = onboarding(); return; }
+  clearInterval(mrTimer);
   a.innerHTML = ST.run ? session() : ST.tab === 'path' ? parcours() : ST.tab === 'rep' ? report() : ST.tab === 'set' ? settings() : home();
+  if (ST.run && !ST.run.intro && String(SESS[ST.run.s][ST.run.i]).indexOf('MR-') === 0) mrStart();
 }
 /* ================= ACTIONS ================= */
 var shownAt = Date.now(), busy = false;
@@ -1351,6 +1505,13 @@ function claudeText() {
   var dk0 = darkScores(); if (dk0) { out.cote_sombre_1_5_sans_repere = {}; Object.keys(DARK).forEach(function (d) { out.cote_sombre_1_5_sans_repere[DARK[d][0]] = dk0[d] === null ? null : Math.round(dk0[d] * 100) / 100; }); }
   var aq = acquiescence(); if (aq !== null) out.tendance_a_approuver = { valeur: Math.round(aq * 100) / 100, neutre: 3, corrigee: Math.abs(aq - 3) >= ACQ_T };
   out.comparaison = ({ m: 'normes hommes', f: 'normes femmes', all: 'normes mixtes' })[normGroup()];
+  var bs = bartScore(); if (bs) out.jeu_du_ballon = { pompes_moyennes_ballons_encaisses: Math.round(bs.adj * 10) / 10, optimum: 32, eclates: bs.bursts, sur: bs.n };
+  var cs = crtScore(); if (cs) out.reflexion_cognitive = { bonnes_reponses: cs.ok, sur: cs.n, reponses_intuitives_fausses: cs.lure, deja_vu: cs.seen };
+  var kk = mcqK(); if (kk) out.patience_kirby = { k: Number(kk.k.toPrecision(3)), coherence: Math.round(kk.cons * 100) / 100 };
+  if (ST.ans['EG-1'] > 0) out.jeux_de_partage = { dictateur_don_sur_100: EGAME[0][1][ST.ans['EG-1'] - 1], ultimatum_seuil_acceptation: ST.ans['EG-2'] > 0 ? EGAME[1][1][ST.ans['EG-2'] - 1] : null, confiance_envoi_sur_100: ST.ans['EG-3'] > 0 ? EGAME[2][1][ST.ans['EG-3'] - 1] : null };
+  var mq0 = meqScore(); if (mq0 !== null) out.chronotype_rMEQ_4_25 = mq0;
+  var ms = marsScore(); if (ms) out.matrices_MaRsIB = { bonnes_reponses: ms.ok, sur: 12, hors_delai: ms.to };
+  out.formule = ST.formula || 'int';
   if (ST.age) out.age = ST.age;
   out.mode = ST.mode || 'non choisi';
   return "Voici mes résultats à Qui suis-je ?, une appli de connaissance de soi (items IPIP-NEO-120 et IPIP-HEXACO, échelle de 1 à 5 ; centiles calculés par rapport à 320 128 répondants américains séparés par sexe (Kajonius & Johnson 2018) et, pour Honnêteté-Humilité, 411 adultes (IPIP-HEXACO), repère approximatif, pas de normes françaises). Rédige mon portrait en français, en me tutoyant, en 900 mots maximum : 1) une phrase « ta clé » ; 2) mes traits dominants et leurs nuances via les facettes ; 3) ce qui compte pour moi (valeurs) et mes besoins actuels ; 4) mes ressources et les situations qui me coûtent de l'énergie ; 5) mes pistes de métiers et d'activités, en croisant intérêts, valeurs, traits et conditions de travail, avec pour chacune pourquoi et les points de vigilance ; 6) un paragraphe final « Tu es… » ; 7) ce que tu ne peux pas conclure. Règles strictes : aucune phrase qui pourrait s'appliquer à n'importe qui (effet Barnum) ; chaque affirmation doit s'appuyer sur un score précis que tu cites entre parenthèses ; exploite surtout les contrastes entre facettes d'un même trait et les combinaisons de traits ; Équité (H2) est presque toujours notée haut et n'a pas de repère : ne l'interprète que si elle est moyenne ou basse ; ne jamais poser de diagnostic ; utilise les niveaux et centiles fournis (repère américain approximatif, à présenter comme tel) plutôt que les scores bruts ; si le profil est peu tranché, dis-le au lieu de broder. Si les autres regards sont fournis (idéal, image imaginée, comportements, contexte, scénarios, recontrôle), croise-les avec les scores : signale ce qui converge (« ce qui est sûr ») et ce qui diverge (« angles morts possibles »), en rappelant que ces questions sont exploratoires.\n\n" + JSON.stringify(out, null, 1);
@@ -1359,8 +1520,8 @@ function copy(t, ok) { if (navigator.clipboard && navigator.clipboard.writeText)
 document.addEventListener('click', function (ev) {
   var b = ev.target.closest('button'); if (!b) return; var d = b.dataset;
   if (d.tab) { ST.tab = d.tab; save(); route(); window.scrollTo(0, 0); return; }
-  if (d.go !== undefined) { var s = +d.go, list = SESS[s], i = 0; while (i < list.length - 1 && ST.ans[list[i]] !== undefined) i++; ST.run = { s: s, i: sessDone(s) ? 0 : i }; save(); route(); window.scrollTo(0, 0); shownAt = Date.now(); return; }
-  if (d.stop) { ST.run = null; ST.tab = 'home'; save(); route(); toast('Pause : tout est sauvegardé'); return; }
+  if (d.go !== undefined) { var s = +d.go, list = SESS[s], i = 0; while (i < list.length - 1 && ST.ans[list[i]] !== undefined) i++; ST.run = { s: s, i: sessDone(s) ? 0 : i, intro: !(ST.introSeen && ST.introSeen[s]) && i === 0 }; save(); route(); window.scrollTo(0, 0); shownAt = Date.now(); return; }
+  if (d.stop) { clearInterval(mrTimer); ST.run = null; ST.tab = 'home'; save(); route(); toast('Pause : tout est sauvegardé'); return; }
   if (d.ans) { if (busy) return; busy = true; var code = SESS[ST.run.s][ST.run.i]; ST.ans[code] = +d.ans; if (code.indexOf('RT-') === 0) ST.retestAt = Date.now(); if (code === 'CONS-2' && +d.ans === 2) { ST.ans['CONS-2'] = 2; ST.run = null; ST.tab = 'path'; save(); route(); toast('Module passé, tu pourras y revenir'); busy = false; return; } if (code === 'CONS-1') { if (+d.ans === 2) { ST.ans['V-02'] = -1; ST.run.i++; } else delete ST.ans['V-02']; } ST.times[code] = Date.now() - shownAt; b.classList.add('sel'); var lb = document.querySelector('.circ-lab'); if (lb && b.getAttribute('aria-label')) lb.textContent = b.getAttribute('aria-label'); setTimeout(advance, 260); return; }
   if (d.skip) { if (busy) return; var c2 = SESS[ST.run.s][ST.run.i]; ST.ans[c2] = 0; advance(); return; }
   if (d.prev) { if (busy) return; if (ST.run.i > 0) { ST.run.i--; save(); route(); shownAt = Date.now(); } return; }
@@ -1382,9 +1543,17 @@ document.addEventListener('click', function (ev) {
     if (!(agev > 0)) { toast('Indique ton âge'); return; }
     if (agev < 18) { toast('Ce bilan est conçu pour les adultes (18 ans et plus)'); return; }
     if (!o3.s) { toast('Choisis une réponse pour « Tu es »'); return; }
-    ST.name = nmv; ST.age = agev; ST.sex = o3.s; ST.g = o3.s === 'f' ? 'f' : o3.s === 'm' ? 'm' : (o3.g === 'f' ? 'f' : 'm'); ST.norm = o3.s === 'x' ? 'all' : o3.s; ST.onb = Date.now(); delete ST.onbDraft; save(); route(); window.scrollTo(0, 0); return;
+    if (!o3.m) { toast('Choisis : seul ou avec tes proches'); return; }
+    if (!o3.f) { toast('Choisis une formule'); return; }
+    ST.name = nmv; ST.age = agev; ST.sex = o3.s; ST.g = o3.s === 'f' ? 'f' : o3.s === 'm' ? 'm' : (o3.g === 'f' ? 'f' : 'm'); ST.norm = o3.s === 'x' ? 'all' : o3.s; ST.mode = o3.m; ST.formula = o3.f; ST.onb = Date.now(); delete ST.onbDraft; save(); route(); window.scrollTo(0, 0); return;
   }
   if (d.shareapp) { shareApp(); return; }
+  if (d.introok) { ST.introSeen = ST.introSeen || {}; ST.introSeen[ST.run.s] = 1; ST.run.intro = false; save(); route(); shownAt = Date.now(); return; }
+  if (d.bart) { bartAct(d.bart); return; }
+  if (d.mr) { if (busy) return; mrAnswer(+d.mr); return; }
+  if (d.formula) { ST.formula = d.formula; save(); route(); toast('Formule ' + FORMULAS[d.formula][0] + ' : ton parcours est à jour'); return; }
+  if (d.obm) { var o5 = ST.onbDraft = ST.onbDraft || {}; o5.n = (document.getElementById('ob-nm') || {}).value || o5.n; o5.a = (document.getElementById('ob-age') || {}).value || o5.a; o5.m = d.obm; route(); return; }
+  if (d.obf) { var o6 = ST.onbDraft = ST.onbDraft || {}; o6.n = (document.getElementById('ob-nm') || {}).value || o6.n; o6.a = (document.getElementById('ob-age') || {}).value || o6.a; o6.f = d.obf; route(); return; }
   if (d.norm) { ST.norm = d.norm; save(); route(); toast('Comparaison mise à jour'); return; }
   if (d.mode) { ST.mode = d.mode; save(); route(); toast(d.mode === 'proches' ? 'Mode : avec tes proches' : 'Mode : seul'); return; }
   if (d.print) { document.querySelectorAll('details').forEach(function (x) { x.open = true; }); setTimeout(function () { window.print(); }, 100); return; }
@@ -1404,6 +1573,7 @@ function checkUpdate() {
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 document.addEventListener('visibilitychange', function () { if (!document.hidden) checkUpdate(); });
 if (!ST.onb && (Object.keys(ST.ans).length || ST.name)) { ST.onb = Date.now(); save(); }
+if (ST.onb && !ST.formula) { ST.formula = 'int'; save(); }
 if ([0, 1, 2].every(sessDone) && !(ST.deep && ST.deep.length)) ST.deep = buildDeep(); SESS[14] = ST.deep || [];
 if (PX) pxRoute(); else { route(); setTimeout(checkUpdate, 1500); }
 </script>
