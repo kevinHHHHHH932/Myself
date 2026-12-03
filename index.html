@@ -100,7 +100,7 @@ input.in { width: 100%; min-height: 48px; border: 3px solid var(--ink); border-r
 <div class="wrap" id="app"></div>
 <nav class="nav" id="nav" aria-label="Sections"></nav>
 <script>
-var APPVER = '2026.12.03-2';
+var APPVER = '2026.12.03-3';
 /* ================= DONNÉES ================= */
 var TRAITS = {
   N: { name: 'Sensibilité émotionnelle', low: 'Calme', high: 'Réactif(ve)', hi: "Tu ressens les choses avec intensité : les tensions, les imprévus et les inquiétudes te touchent vite, et tu les vis pleinement.", mid: "Tes émotions réagissent aux événements sans te submerger la plupart du temps.", lo: "Tu gardes ton calme dans la plupart des situations : peu de choses te déstabilisent durablement." },
@@ -287,7 +287,7 @@ function report() {
   var kt = g(TRAITS[top.t][k]); if (nm) kt = kt.charAt(0).toLowerCase() + kt.slice(1);
   h += '<div class="key"><small>TA CLÉ</small><p>' + nm + esc(kt) + '</p><div style="font-size:13px;margin-top:8px;opacity:.85">Le trait le plus marqué de ton profil : ' + TRAITS[top.t].name + ' (' + word(top.x).toLowerCase() + ').</div></div>';
   var full = ts.length === 6;
-  h += '<div class="box" style="margin-top:14px"><b class="d" style="font-size:22px">EN RÉSUMÉ, TU ES…</b><p class="txt" style="margin-top:8px">' + ts.map(function (o) { return esc(g(TRAITS[o.t][lvl(o.x)])); }).join(' ') + '</p>';
+  h += '<div class="box" style="margin-top:14px"><b class="d" style="font-size:22px">EN RÉSUMÉ, TU ES…</b><p class="txt" style="margin-top:8px">' + ts.slice(1).map(function (o) { return esc(g(TRAITS[o.t][lvl(o.x)])); }).join(' ') + '</p>';
   if (!full) h += '<p class="muted" style="font-size:14px;margin:10px 0 0">Portrait partiel : termine les 3 sessions pour l’ensemble des traits.</p>';
   h += '</div>';
   var fs = Object.keys(FACETS).map(function (f) { return { f: f, x: facetScore(f) }; }).filter(function (o) { return o.x !== null && Math.abs(o.x - 3) >= 1; });
