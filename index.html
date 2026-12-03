@@ -117,7 +117,7 @@ body.insess .toast { bottom: auto; top: calc(env(safe-area-inset-top) + 74px); }
 <div class="wrap" id="app"></div>
 <nav class="nav" id="nav" aria-label="Sections"></nav>
 <script>
-var APPVER = '2026.12.03-14';
+var APPVER = '2026.12.03-16';
 /* ================= DONNÉES ================= */
 var TRAITS = {
   N: { name: 'Sensibilité émotionnelle', low: 'Calme', high: 'Réactif(ve)', hi: "Tu ressens les choses avec intensité : les tensions, les imprévus et les inquiétudes te touchent vite, et tu les vis pleinement.", mid: "Tes émotions réagissent aux événements sans te submerger la plupart du temps.", lo: "Tu gardes ton calme dans la plupart des situations : peu de choses te déstabilisent durablement." },
@@ -311,7 +311,7 @@ function qdef(code) {
 
 /* ================= ÉTAT ================= */
 var LKEY = 'myself-v1';
-var ST = { v: 1, ans: {}, times: {}, tab: 'home', run: null, theme: 'atelier', big: false, name: '', g: 'm', mode: null, doneAt: null };
+var ST = { v: 1, ans: {}, times: {}, tab: 'home', run: null, theme: 'atelier', big: false, name: '', g: 'm', mode: null, doneAt: null, prox: [], pid: null };
 try { var raw = localStorage.getItem(LKEY); if (raw) { var o = JSON.parse(raw); for (var k in o) ST[k] = o[k]; } } catch (e) {}
 function save() { try { localStorage.setItem(LKEY, JSON.stringify(ST)); } catch (e) {} }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -383,9 +383,9 @@ function parcours() {
   var h = '<div class="hero"><small>PARCOURS</small><h1 class="d">TES MODULES</h1><p>Mode : ' + (ST.mode === 'proches' ? 'avec tes proches' : ST.mode === 'seul' ? g('seul(e)') : 'pas encore choisi') + ' (modifiable dans Réglages).</p></div><div class="sec">';
   h += '<b class="d t" style="display:block">PERSONNALITÉ</b>' + [0, 1, 2].map(sessBtn).join('');
   h += '<b class="d t" style="display:block;margin-top:22px">TES AUTRES FACETTES</b><p class="muted" style="font-size:14px;margin:-4px 0 10px">Les mêmes traits, vus autrement : c’est le croisement de ces regards qui révèle tes angles morts.</p>' + [3, 4, 5, 7, 6].map(sessBtn).join('');
+  if (ST.mode === 'proches') h += proxCard();
   h += '<b class="d t" style="display:block;margin-top:22px">À VENIR</b>';
   var soon = [];
-  if (ST.mode === 'proches') soon.push(['Le regard de tes proches', '30 questions pour 3 proches ou plus, anonyme']);
   soon = soon.concat([['Ce qui compte pour toi', 'Valeurs, besoins, dilemmes'], ["Ce qui t'attire", 'Activités, métiers, travail idéal'], ['Tes émotions et tes relations', 'Ressentir, exprimer, aimer, décider'], ['Module complémentaire', 'Forces, estime de soi, sens de la vie']]);
   soon.forEach(function (m) { h += '<div class="lnk" style="opacity:.75"><span class="num">·</span><span><span class="w d">' + esc(m[0]) + '</span><small>' + esc(m[1]) + '</small></span><span class="tag">BIENTÔT</span></div>'; });
   return h + '</div>';
@@ -494,6 +494,8 @@ function cross() {
       else if (Math.abs(dm) >= 1) contra.push('Tu penses que ceux qui te connaissent te trouvent plus ' + (dm > 0 ? hiW : loW) + ' que tu ne te vois toi-même (' + T.name.toLowerCase() + ', écart de ' + Math.abs(dm).toFixed(1).replace('.', ',') + (Math.abs(dm) >= 2 ? ' points' : ' point') + ' sur 5).'); }
     /* P : description en deux pôles */
     var p = ST.ans['P-' + t]; if (p > 0) { R.any = true; var pd = p >= 4 ? 1 : p <= 2 ? -1 : 0; if (D && pd === D) agree++; else if (D && pd === -D) contra.push('Tu imagines qu’on te décrit plutôt comme « ' + g(BP['P-' + t][pd > 0 ? 1 : 0]).toLowerCase() + ' », alors que tes réponses disent l’inverse.'); }
+    /* proches (si au moins 3) */
+    var PRx = proxResults(); if (PRx && PRx.traits[t] && PRx.traits[t].toi !== null && D) { var dp = PRx.traits[t].proches - PRx.traits[t].toi; if (Math.abs(dp) < 0.5) agree++; }
     /* C : actes récents */
     var cv = []; Object.keys(CB).filter(function (k) { return k.indexOf('C-' + t) === 0; }).forEach(function (k) { var v = ST.ans[k]; if (!(v > 0)) return; var pts = k === 'C-H-1' ? ({ 3: 3, 2: 1.5, 1: 0 })[v] : v - 1; cv.push(CB[k][1] > 0 ? pts : 3 - pts); });
     if (cv.length >= 2) { R.any = true; var ci = 1 + 4 * mean(cv) / 3, cd = ci >= 3.67 ? 1 : ci <= 2.33 ? -1 : 0; if (D && cd === D) agree++; else if (D && cd === -D) contra.push('Tes actes des 30 derniers jours vont plutôt dans le sens « ' + (cd > 0 ? hiW : loW) + ' » sur ce trait (' + T.name.toLowerCase() + '), à l’inverse de tes réponses. À relativiser : ça dépend aussi des occasions que tu as eues.'); }
@@ -539,6 +541,97 @@ function crossReliability() {
   if (R.stab !== null) out.push('Recontrôle à 7 jours : ' + (R.stab <= 0.5 ? 'réponses très stables.' : R.stab <= 1 ? 'réponses assez stables.' : 'réponses peu stables : ton état du moment a pu peser sur tes résultats.'));
   return out;
 }
+/* ================= REGARD DES PROCHES (sans serveur) =================
+   1. La personne crée un lien d'invitation (?p=…) contenant son prénom, son accord et un identifiant.
+   2. Le proche répond aux 30 questions R (lot 2) dans Safari, sans installer l'appli.
+   3. Il renvoie un code (chiffres brouillés + somme de contrôle) que la personne colle dans Myself.
+   Anonymat : aucun résultat avant 3 réponses, uniquement des moyennes. */
+var RQ = ['stresse facilement.', 'se met facilement en colère.', 'a souvent le moral à zéro.', 'a du mal à aller vers les autres.', 'reste calme sous la pression.',
+  'se fait facilement des amis.', 'préfère être seul(e).', 'prend les choses en main.', "recherche l'aventure.", 'voit le bon côté des choses.',
+  'a une imagination très vive.', "voit de la beauté dans des choses que d'autres ne remarquent pas.", 'ressent les émotions des autres.', 'préfère la variété à la routine.', 'évite les discussions philosophiques.',
+  'fait confiance aux autres.', 'se sert des autres pour arriver à ses fins.', 'adore aider les autres.', 'crie sur les gens.', 'a de la compassion pour ceux qui sont moins bien lotis que {lui}.',
+  'sait comment arriver au résultat.', 'laisse traîner ses affaires.', 'tient ses promesses.', "a du mal à s'y mettre.", 'agit sans réfléchir.',
+  "ne fait pas semblant d'être plus que ce qu'{il} est.", "utilise la flatterie pour obtenir ce qu'{il} veut.", 'rend la monnaie quand on lui en rend trop à la caisse.', 'adore le luxe.', "aime attirer l'attention."];
+var LAB_R = ['Ne lui ressemble pas du tout', 'Lui ressemble peu', 'Entre les deux', 'Lui ressemble assez', 'Lui ressemble tout à fait'];
+function hashStr(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 233280; return h; }
+function keystream(seed, n) { var r = seeded(hashStr(seed)), k = []; for (var i = 0; i < n; i++) k.push(Math.floor(r() * 6)); return k; }
+function encodeProx(pid, ans) { /* ans : 30 valeurs 0..5 (0 = je ne sais pas) */
+  var nonce = Math.random().toString(36).slice(2, 5).toUpperCase(), ks = keystream(pid + nonce, 30), d = ans.map(function (a, i) { return (a + ks[i]) % 6; });
+  var sum = ans.reduce(function (x, y, i) { return x + y * (i + 1); }, 0) % 10;
+  return 'MYS-' + pid + '-' + nonce + '-' + d.join('') + sum;
+}
+function decodeProx(code) {
+  var m = String(code).toUpperCase().replace(/\s+/g, '').match(/MYS-([A-Z0-9]{4})-([A-Z0-9]{3})-([0-5]{30})([0-9])/);
+  if (!m) return { err: 'Code non reconnu. Vérifie qu’il est complet (il commence par MYS-).' };
+  if (ST.pid && m[1] !== ST.pid) return { err: 'Ce code a été créé pour quelqu’un d’autre.' };
+  var ks = keystream(m[1] + m[2], 30), ans = m[3].split('').map(function (c, i) { return (+c - ks[i] + 6) % 6; });
+  if (ans.reduce(function (x, y, i) { return x + y * (i + 1); }, 0) % 10 !== +m[4]) return { err: 'Code abîmé (somme de contrôle fausse). Demande-le à nouveau.' };
+  return { key: m[2], ans: ans };
+}
+function addProx(code) {
+  var r = decodeProx(code); if (r.err) { toast(r.err); return false; }
+  ST.prox = ST.prox || []; if (ST.prox.some(function (p) { return p.k === r.key; })) { toast('Cette réponse est déjà enregistrée'); return false; }
+  ST.prox.push({ k: r.key, a: r.ans, at: Date.now() }); save(); toast('✓ Réponse ajoutée (' + ST.prox.length + ')'); return true;
+}
+function inviteLink() {
+  if (!ST.pid) { var c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', p = ''; for (var i = 0; i < 4; i++) p += c[Math.floor(Math.random() * c.length)]; ST.pid = p; save(); }
+  var data = btoa(unescape(encodeURIComponent(JSON.stringify({ n: ST.name, g: ST.g, id: ST.pid }))));
+  return location.origin + location.pathname + '?p=' + encodeURIComponent(data);
+}
+/* résultats agrégés : par trait, moyenne des proches sur les 5 phrases, comparée à ta propre réponse aux mêmes phrases et à l'image imaginée */
+function proxResults() {
+  var P = ST.prox || []; if (P.length < 3) return null;
+  var out = { n: P.length, traits: {} };
+  TR.forEach(function (t) {
+    var idx = META.map(function (c, i) { return c[0] === t ? i : -1; }).filter(function (i) { return i >= 0; });
+    var per = P.map(function (p) { var v = idx.map(function (i) { return p.a[i] > 0 ? keyed(META[i], p.a[i]) : null; }).filter(function (x) { return x !== null; }); return v.length >= 3 ? mean(v) : null; }).filter(function (x) { return x !== null; });
+    if (per.length < 3) return;
+    var self = mean(idx.map(function (i) { var a = ST.ans[META[i]]; return a > 0 ? keyed(META[i], a) : null; }).filter(function (x) { return x !== null; }));
+    var meta = mean(idx.map(function (i) { var a = ST.ans['M-' + META[i]]; return a > 0 ? keyed(META[i], a) : null; }).filter(function (x) { return x !== null; }));
+    var pm = mean(per), sd = Math.sqrt(mean(per.map(function (x) { return (x - pm) * (x - pm); })));
+    out.traits[t] = { proches: pm, toi: self, image: meta, desaccord: sd, n: per.length };
+  });
+  return out;
+}
+function proxHTML() {
+  var R = proxResults(); if (!R) return '';
+  var lines = [], same = [];
+  TR.forEach(function (t) {
+    var o = R.traits[t]; if (!o || o.toi === null) return; var T = TRAITS[t], hiW = g(T.high).toLowerCase(), loW = g(T.low).toLowerCase(), d = o.proches - o.toi;
+    if (Math.abs(d) >= 0.8) lines.push('<b>' + T.name + '</b> : tes proches te voient nettement plus ' + (d > 0 ? hiW : loW) + ' que tu ne te vois (écart de ' + Math.abs(d).toFixed(1).replace('.', ',') + ' sur 5). C’est un angle mort confirmé.');
+    else same.push(T.name.toLowerCase());
+    if (o.image !== null && Math.abs(o.image - o.proches) >= 0.8) lines.push('<b>' + T.name + '</b> : tu crois qu’on te voit plus ' + (o.image > o.proches ? hiW : loW) + ' que ce n’est réellement le cas.');
+    if (o.desaccord >= 1) lines.push('<b>' + T.name + '</b> : tes proches ne sont pas d’accord entre eux. Tu te montres sans doute différemment selon les personnes.');
+  });
+  if (same.length) lines.push('Tes proches te voient comme tu te vois sur : ' + same.join(', ') + '.');
+  return '<div class="box"><b class="d" style="font-size:22px">LE REGARD DE TES PROCHES</b><p class="muted" style="font-size:13px;margin:4px 0 0">Moyenne de ' + R.n + ' proches, sur les mêmes phrases que toi. Aucune réponse individuelle n’est affichée.</p>' + lines.map(function (l) { return '<p class="txt" style="margin-top:10px">' + l + '</p>'; }).join('') + '</div>';
+}
+function proxCard() {
+  var n = (ST.prox || []).length;
+  return '<b class="d t" style="display:block;margin-top:22px">LE REGARD DE TES PROCHES</b><div class="box"><p class="txt" style="font-size:15px">' + (n ? '<b>' + n + ' réponse' + (n > 1 ? 's' : '') + ' reçue' + (n > 1 ? 's' : '') + '.</b> ' : '') + (n >= 3 ? 'Les résultats sont dans ton rapport.' : 'Il en faut au moins 3 pour voir les résultats (anonymat).') + '</p><p class="txt muted" style="font-size:14px;margin-top:6px">Choisis des personnes qui te connaissent bien et dans des contextes différents (famille, amis, travail). 30 questions, environ 4 minutes, sans rien installer.</p><button class="btn small" style="margin-top:12px" data-invite="1">INVITER UN PROCHE</button><button class="btn small ghost" style="margin-top:10px" data-addprox="1">AJOUTER UNE RÉPONSE REÇUE</button></div>';
+}
+/* ---------- écran du proche (ouvert via le lien) ---------- */
+var PX = null;
+(function () {
+  var q = new URLSearchParams(location.search).get('p'); if (!q) return;
+  try { var o = JSON.parse(decodeURIComponent(escape(atob(q)))); if (!o.id) return; PX = { n: o.n || 'cette personne', g: o.g === 'f' ? 'f' : 'm', id: o.id, i: -1, a: [] };
+    var sv = localStorage.getItem('myself-proche-' + o.id); if (sv) { var s0 = JSON.parse(sv); PX.a = s0.a || []; PX.i = s0.i; PX.code = s0.code; } } catch (e) { PX = null; }
+})();
+function pxSave() { try { localStorage.setItem('myself-proche-' + PX.id, JSON.stringify({ a: PX.a, i: PX.i, code: PX.code })); } catch (e) {} }
+function pxG(s) { var f = PX.g === 'f'; s = s.replace('{lui}', f ? 'elle' : 'lui').replace("qu'{il}", f ? "qu'elle" : "qu'il"); return f ? s.replace(/\(e\)/g, 'e') : s.replace(/\(e\)/g, ''); }
+function proche() {
+  var nm = esc(PX.n), f = PX.g === 'f';
+  if (PX.code) return '<div class="hero"><small>MYSELF</small><h1 class="d">MERCI<span>.</span></h1><p>Il reste une étape : envoyer ton code à ' + nm + '.</p></div><div class="sec"><div class="box"><b class="d" style="font-size:20px">TON CODE</b><p class="txt" style="margin-top:8px;word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:15px;background:var(--sand);border:2px solid var(--ink);border-radius:10px;padding:10px">' + esc(PX.code) + '</p><button class="btn" style="margin-top:12px" data-pxshare="1">ENVOYER À ' + nm.toUpperCase() + '</button><button class="btn small ghost" style="margin-top:10px" data-pxcopy="1">COPIER LE CODE</button><p class="txt muted" style="font-size:14px;margin-top:10px">' + nm + ' le collera dans son appli Myself. Tes réponses sont brouillées dans ce code, et ' + nm + ' ne verra qu’une moyenne d’au moins 3 proches.</p></div></div>';
+  if (PX.i < 0) return '<div class="hero"><small>MYSELF</small><h1 class="d">' + nm.toUpperCase() + ' TE DEMANDE<span> TON REGARD.</span></h1><p>' + nm + ' fait un travail pour mieux se connaître, et ton avis compte.</p></div><div class="sec"><div class="box"><p class="txt">30 phrases, environ 4 minutes, sans rien installer.</p><p class="txt" style="margin-top:8px">Pense à ' + nm + ' tel' + (f ? 'le' : '') + ' que tu ' + (f ? 'la' : 'le') + ' connais aujourd’hui, pas tel' + (f ? 'le' : '') + ' que tu aimerais qu’' + (f ? 'elle' : 'il') + ' soit. Sois honnête : c’est ce qui l’aidera vraiment.</p><p class="txt muted" style="margin-top:8px;font-size:14px">Anonyme : ' + nm + ' ne verra jamais tes réponses une par une, seulement une moyenne d’au moins 3 proches.</p><button class="btn" style="margin-top:14px" data-pxstart="1">COMMENCER</button></div></div>';
+  var i = PX.i, a = PX.a[i];
+  var h = '<div class="sess"><div class="qtop"><div class="row"><span style="font-weight:800">REGARD SUR ' + nm.toUpperCase() + '</span><span>' + (i + 1) + ' / 30</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(i / 30 * 100) + '%"></i></div></div>';
+  h += '<div class="q"><div class="k">À quel point cette phrase ressemble à ' + nm + ' ?</div><h2 class="d">' + nm + ' ' + esc(pxG(RQ[i])) + '</h2></div><div class="opts" role="radiogroup">';
+  LAB_R.forEach(function (l, k) { h += '<button class="opt' + (a === k + 1 ? ' sel' : '') + '" data-pxans="' + (k + 1) + '">' + (k + 1) + ' · ' + l + '</button>'; });
+  h += '<button class="opt' + (a === 0 ? ' sel' : '') + '" data-pxans="0">Je ne sais pas</button></div><div class="qfoot"><button data-pxprev="1">‹ Précédente</button><span></span></div></div>';
+  return h;
+}
+function pxRoute() { document.body.className = 'insess'; document.getElementById('nav').style.display = 'none'; document.getElementById('app').innerHTML = proche(); window.scrollTo(0, 0); }
+function share(text, ok) { if (navigator.share) navigator.share({ text: text }).catch(function () {}); else copy(text, ok); }
 function report() {
   var h = '<div class="hero"><small>TON RAPPORT</small><h1 class="d">TON <span>PORTRAIT</span></h1><p>Ce que tes réponses disent de toi. Une description, pas un diagnostic.</p></div><div class="sec">';
   var ts = Object.keys(TRAITS).filter(function (t) { return traitScore(t) !== null; });
@@ -554,6 +647,7 @@ function report() {
   var fs = A.facets.filter(function (o) { return o.inf; });
   fs.sort(function (a, b) { return Math.abs(b.z) - Math.abs(a.z); });
   if (fs.length) { h += '<div class="box"><b class="d" style="font-size:22px">CE QUI TE DISTINGUE LE PLUS</b>'; fs.slice(0, 5).forEach(function (o) { var F = FACETS[o.f], s = stat(o.f, o.x); h += '<div class="fct"><span><b>' + esc(F[0]) + '</b><br>' + esc(fdesc(o.f, o.x)) + (s.p !== null ? '<br><small class="muted">' + pctTxt(s) + '</small>' : '') + '</span><span class="muted" style="white-space:nowrap">' + label(o.f, o.x) + '</span></div>'; }); h += '</div>'; }
+  h += proxHTML();
   h += crossHTML();
   h += '<div class="box"><b class="d" style="font-size:22px">TES 6 GRANDS TRAITS</b><p class="muted" style="font-size:13px;margin:4px 0 0">Le point : ta position par rapport aux autres (au centre = la moyenne). La bande : la marge d’incertitude.</p>';
   Object.keys(TRAITS).forEach(function (t) {
@@ -614,6 +708,7 @@ function claudeText() {
   var fcs = fcScores(); out.choix_forces_part_des_victoires = {}; TR.forEach(function (t) { out.choix_forces_part_des_victoires[TRAITS[t].name] = fcs[t] === null ? null : Math.round(fcs[t] * 100) / 100; });
   var fr = franchise(); out.franchise = fr === null ? null : { moyenne_1_5: Math.round(fr * 100) / 100, embellissement_probable: fr >= 4 };
   var CR = cross(); out.analyse_croisee_app = { ce_qui_est_sur: CR.sure, angles_morts_possibles: CR.blind, ideal: CR.ideal.concat(CR.keep), contexte: CR.ctx, fiabilite: crossReliability() };
+  var PR = proxResults(); if (PR) { out.regard_des_proches = { nombre: PR.n, note: 'moyennes sur les 5 mêmes phrases par trait, échelle 1-5 (score élevé = pôle haut du trait)' }; TR.forEach(function (t) { var o = PR.traits[t]; if (o) out.regard_des_proches[TRAITS[t].name] = { proches: Math.round(o.proches * 100) / 100, moi: o.toi === null ? null : Math.round(o.toi * 100) / 100, ce_que_je_crois_quils_pensent: o.image === null ? null : Math.round(o.image * 100) / 100, desaccord_entre_proches: Math.round(o.desaccord * 100) / 100 }; }); }
   out.mode = ST.mode || 'non choisi';
   return "Voici mes résultats à Myself, une appli de connaissance de soi (items IPIP-NEO-120 et IPIP-HEXACO, échelle de 1 à 5 ; centiles calculés par rapport à 320 128 répondants américains, Kajonius & Johnson 2019, repère approximatif, pas de normes françaises ; Honnêteté-Humilité sans repère). Rédige mon portrait en français, en me tutoyant, en 600 mots maximum : 1) une phrase « ta clé » ; 2) mes traits dominants et leurs nuances via les facettes ; 3) mes ressources et les situations qui me coûtent de l'énergie ; 4) ce que tu ne peux pas conclure. Règles strictes : aucune phrase qui pourrait s'appliquer à n'importe qui (effet Barnum) ; chaque affirmation doit s'appuyer sur un score précis que tu cites entre parenthèses ; exploite surtout les contrastes entre facettes d'un même trait et les combinaisons de traits ; Équité (H2) est presque toujours notée haut et n'a pas de repère : ne l'interprète que si elle est moyenne ou basse ; ne jamais poser de diagnostic ; utilise les niveaux et centiles fournis (repère américain approximatif, à présenter comme tel) plutôt que les scores bruts ; si le profil est peu tranché, dis-le au lieu de broder. Si les autres regards sont fournis (idéal, image imaginée, comportements, contexte, scénarios, recontrôle), croise-les avec les scores : signale ce qui converge (« ce qui est sûr ») et ce qui diverge (« angles morts possibles »), en rappelant que ces questions sont exploratoires.\n\n" + JSON.stringify(out, null, 1);
 }
@@ -629,6 +724,13 @@ document.addEventListener('click', function (ev) {
   if (d.theme) { ST.theme = d.theme; save(); route(); return; }
   if (d.big !== undefined) { ST.big = d.big === '1'; save(); route(); return; }
   if (d.g) { ST.g = d.g; save(); route(); return; }
+  if (d.invite) { var nmq = ST.name || window.prompt('Ton prénom (il apparaîtra dans les questions) :', ''); if (!nmq) return; ST.name = nmq.trim(); save(); share((ST.name) + ' te demande ton regard pour mieux se connaître (4 min, anonyme) : ' + inviteLink(), '✓ Lien copié : envoie-le à ton proche'); route(); return; }
+  if (d.addprox) { var cd = window.prompt('Colle le code reçu de ton proche (MYS-…) :'); if (cd && addProx(cd)) route(); return; }
+  if (d.pxstart) { PX.i = 0; pxSave(); pxRoute(); return; }
+  if (d.pxans !== undefined) { if (busy) return; busy = true; PX.a[PX.i] = +d.pxans; b.classList.add('sel'); setTimeout(function () { busy = false; if (PX.i < 29) PX.i++; else PX.code = encodeProx(PX.id, PX.a.map(function (x) { return x || 0; })); pxSave(); pxRoute(); }, 180); return; }
+  if (d.pxprev) { if (PX.i > 0) { PX.i--; pxSave(); pxRoute(); } return; }
+  if (d.pxshare) { share('Mon code Myself pour toi : ' + PX.code + '\nColle-le dans Myself > Parcours > Ajouter une réponse reçue.', '✓ Code copié'); return; }
+  if (d.pxcopy) { copy(PX.code, '✓ Code copié'); return; }
   if (d.mode) { ST.mode = d.mode; save(); route(); toast(d.mode === 'proches' ? 'Mode : avec tes proches' : 'Mode : seul'); return; }
   if (d.claude) { copy(claudeText(), '✓ Copié : colle-le dans Claude'); return; }
   if (d['export']) { copy(JSON.stringify(ST), '✓ Sauvegarde copiée : garde-la dans une note'); return; }
@@ -645,7 +747,7 @@ function checkUpdate() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 document.addEventListener('visibilitychange', function () { if (!document.hidden) checkUpdate(); });
-route(); setTimeout(checkUpdate, 1500);
+if (PX) pxRoute(); else { route(); setTimeout(checkUpdate, 1500); }
 </script>
 </body>
 </html>
