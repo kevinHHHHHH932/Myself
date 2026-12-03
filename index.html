@@ -9,19 +9,19 @@
 <meta name="apple-mobile-web-app-title" content="Qui suis-je ?">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Qui suis-je ?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>
-:root { --ink:#14213D; --paper:#F7F4EE; --card:#FFFFFF; --sand:#EFE9DD; --line:#E3DBCC; --acc:#14213D; --accInk:#F7F4EE; --acc2:#A07C45; --gold:#B08D57; --muted:#5A6377; --hero:#F7F4EE; --heroInk:#14213D; --navBg:#F7F4EE; --fs:16px; --serif:'Cormorant Garamond', 'Iowan Old Style', Georgia, 'Times New Roman', serif; --sans:Inter, -apple-system, 'SF Pro Text', system-ui, sans-serif; }
+:root { --ink:#14213D; --paper:#F7F4EE; --card:#FFFFFF; --sand:#EFE9DD; --line:#E3DBCC; --acc:#14213D; --accInk:#F7F4EE; --acc2:#7E5E2C; --gold:#B08D57; --muted:#4A5266; --hero:#F7F4EE; --heroInk:#14213D; --navBg:#F7F4EE; --fs:16px; --serif:'Cormorant Garamond', 'Iowan Old Style', Georgia, 'Times New Roman', serif; --read:'Source Serif 4', 'Iowan Old Style', Georgia, serif; --sans:Inter, -apple-system, 'SF Pro Text', system-ui, sans-serif; }
 body.t-nuit { --ink:#EDE6D8; --paper:#0F1626; --card:#16203A; --sand:#1E2A47; --line:#2A3657; --acc:#C9A96E; --accInk:#0F1626; --acc2:#C9A96E; --gold:#C9A96E; --muted:#A3ABBE; --hero:#0F1626; --heroInk:#EDE6D8; --navBg:#0F1626; }
 body.big { --fs:18px; }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: var(--fs); -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
 body { padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 84px) env(safe-area-inset-left); }
 .wrap { max-width: 560px; margin: 0 auto; }
-.d { font-family: var(--serif); font-weight: 600; letter-spacing: 0; }
+.d { font-family: var(--serif); font-weight: 700; letter-spacing: 0; }
 button { font: inherit; color: inherit; cursor: pointer; }
 .hero { background: var(--hero); color: var(--heroInk); padding: 34px 22px 8px; }
 .hero small { display: block; color: var(--acc2); font-weight: 600; letter-spacing: .2em; font-size: 11px; }
@@ -225,6 +225,22 @@ input.in { border: 1px solid var(--line); border-radius: 10px; }
   .doc h2 { break-after:avoid; }
   .doc .mk, .doc .dm, .doc .box { break-inside:avoid; }
 }
+/* ===== lisibilité ===== */
+.q .k, .sess .q .k { font-size: 15px; color: var(--muted); font-weight: 500; }
+.q h2, .sess .q h2 { font-family: var(--read); font-weight: 600; font-size: clamp(25px, 7.2vw, 32px); line-height: 1.28; color: var(--ink); letter-spacing: -.005em; }
+.sess .q h2.sm { font-family: var(--read); font-weight: 600; font-size: clamp(21px, 6vw, 27px); line-height: 1.3; }
+body.big .q h2, body.big .sess .q h2 { font-size: clamp(28px, 8vw, 36px); }
+.duo .pa, .duo .pb { font-family: var(--read); font-weight: 600; font-size: clamp(16px, 4.6vw, 19px); line-height: 1.3; }
+.circ-lab { font-family: var(--read); font-weight: 600; color: var(--acc2); font-size: 19px; }
+.circ-ends { font-size: 13px; color: var(--muted); font-weight: 500; }
+.opt, .sess .opt { font-size: 17px; font-weight: 500; }
+.sess .opt.wrap { font-size: 16px; line-height: 1.35; }
+.lnk .w { font-weight: 700; font-size: 21px; }
+.hero h1 { font-weight: 700; }
+.txt { color: var(--ink); }
+.pole { font-family: var(--read); }
+.doc h2, .doc h3, .doc .mkh, .doc .cover h1 { font-weight: 700; }
+.doc .clef { font-family: var(--read) !important; font-size: 21px !important; font-style: normal !important; font-weight: 600 !important; }
 .foot { text-align: center; font-size: 12px; color: var(--muted); padding: 20px 16px 0; }
 </style>
 </head>
@@ -232,7 +248,7 @@ input.in { border: 1px solid var(--line); border-radius: 10px; }
 <div class="wrap" id="app"></div>
 <nav class="nav" id="nav" aria-label="Sections"></nav>
 <script>
-var APPVER = '2026.12.03-31';
+var APPVER = '2026.12.03-32';
 /* ================= DONNÉES ================= */
 var TRAITS = {
   N: { name: 'Sensibilité émotionnelle', low: 'Calme', high: 'Réactif(ve)', hi: "Tu ressens les choses avec intensité : les tensions, les imprévus et les inquiétudes te touchent vite, et tu les vis pleinement.", mid: "Tes émotions réagissent aux événements sans te submerger la plupart du temps.", lo: "Tu gardes ton calme dans la plupart des situations : peu de choses te déstabilisent durablement." },
@@ -1535,7 +1551,7 @@ document.addEventListener('click', function (ev) {
   if (d.tab) { ST.tab = d.tab; save(); route(); window.scrollTo(0, 0); return; }
   if (d.go !== undefined) { var s = +d.go, list = SESS[s], i = 0; while (i < list.length - 1 && ST.ans[list[i]] !== undefined) i++; ST.run = { s: s, i: sessDone(s) ? 0 : i, intro: !(ST.introSeen && ST.introSeen[s]) && i === 0 }; save(); route(); window.scrollTo(0, 0); shownAt = Date.now(); return; }
   if (d.stop) { clearInterval(mrTimer); ST.run = null; ST.tab = 'home'; save(); route(); toast('Pause : tout est sauvegardé'); return; }
-  if (d.ans) { if (busy) return; busy = true; var code = SESS[ST.run.s][ST.run.i]; ST.ans[code] = +d.ans; if (code.indexOf('RT-') === 0) ST.retestAt = Date.now(); if (code === 'CONS-2' && +d.ans === 2) { ST.ans['CONS-2'] = 2; ST.run = null; ST.tab = 'path'; save(); route(); toast('Module passé, tu pourras y revenir'); busy = false; return; } if (code === 'CONS-1') { if (+d.ans === 2) { ST.ans['V-02'] = -1; ST.run.i++; } else delete ST.ans['V-02']; } ST.times[code] = Date.now() - shownAt; b.classList.add('sel'); var lb = document.querySelector('.circ-lab'); if (lb && b.getAttribute('aria-label')) lb.textContent = b.getAttribute('aria-label'); setTimeout(advance, 260); return; }
+  if (d.ans) { if (busy) return; busy = true; var code = SESS[ST.run.s][ST.run.i]; ST.ans[code] = +d.ans; if (code.indexOf('RT-') === 0) ST.retestAt = Date.now(); if (code === 'CONS-2' && +d.ans === 2) { ST.ans['CONS-2'] = 2; ST.run = null; ST.tab = 'path'; save(); route(); toast('Module passé, tu pourras y revenir'); busy = false; return; } if (code === 'CONS-1') { if (+d.ans === 2) { ST.ans['V-02'] = -1; ST.run.i++; } else delete ST.ans['V-02']; } ST.times[code] = Date.now() - shownAt; if (b.parentNode) b.parentNode.querySelectorAll('.sel').forEach(function (x) { x.classList.remove('sel'); }); b.classList.add('sel'); var lb = document.querySelector('.circ-lab'); if (lb && b.getAttribute('aria-label')) lb.textContent = b.getAttribute('aria-label'); setTimeout(advance, 260); return; }
   if (d.skip) { if (busy) return; var c2 = SESS[ST.run.s][ST.run.i]; ST.ans[c2] = 0; advance(); return; }
   if (d.prev) { if (busy) return; if (ST.run.i > 0) { ST.run.i--; save(); route(); shownAt = Date.now(); } return; }
   if (d.theme) { ST.theme = d.theme; save(); route(); return; }
