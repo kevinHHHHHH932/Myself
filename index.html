@@ -117,7 +117,7 @@ body.insess .toast { bottom: auto; top: calc(env(safe-area-inset-top) + 74px); }
 <div class="wrap" id="app"></div>
 <nav class="nav" id="nav" aria-label="Sections"></nav>
 <script>
-var APPVER = '2026.12.03-16';
+var APPVER = '2026.12.03-17';
 /* ================= DONNÉES ================= */
 var TRAITS = {
   N: { name: 'Sensibilité émotionnelle', low: 'Calme', high: 'Réactif(ve)', hi: "Tu ressens les choses avec intensité : les tensions, les imprévus et les inquiétudes te touchent vite, et tu les vis pleinement.", mid: "Tes émotions réagissent aux événements sans te submerger la plupart du temps.", lo: "Tu gardes ton calme dans la plupart des situations : peu de choses te déstabilisent durablement." },
@@ -291,6 +291,164 @@ var KB = ["Je n'ai jamais été jaloux(se) de la réussite de quelqu'un.", "Il n
 function fcSwap(n) { return n % 2 === 0; } /* une paire sur deux : la 2e phrase est affichée en haut (équilibre de position) */
 function fcScores() { var w = {}, n = {}; TR.forEach(function (t) { w[t] = 0; n[t] = 0; }); FC.forEach(function (p, i) { var a = ST.ans['FC-' + (i + 1)]; if (!a || a < 1) return; n[p[0]]++; n[p[2]]++; w[a === 1 ? p[0] : p[2]]++; }); var o = {}; TR.forEach(function (t) { o[t] = n[t] >= 6 ? w[t] / n[t] : null; }); return o; }
 function franchise() { var v = KB.map(function (x, i) { return ST.ans['K-' + (i + 1)]; }).filter(function (x) { return x > 0; }); return v.length >= 6 ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : null; }
+
+/* ================= LOT 3 : VALEURS (TwIVI), BESOINS (BPNSFS FR), DILEMMES ================= */
+var VAL = { /* portrait, valeur */
+  'V-01': ["Cette personne pense qu'elle doit toujours témoigner du respect à ses parents et aux personnes plus âgées. Pour elle, il est important de faire preuve d'obéissance.", 'CON'],
+  'V-02': ["La foi religieuse est importante pour cette personne. Elle fait de son mieux pour respecter ce que demande sa religion.", 'TRA'],
+  'V-03': ["Pour cette personne, il est très important d'aider les gens autour d'elle. Elle veut prendre soin de leur bien-être.", 'BIE'],
+  'V-04': ["Cette personne pense qu'il est important que chacun, partout dans le monde, soit traité de façon égale. Elle pense que tout le monde devrait avoir les mêmes chances dans la vie.", 'UNI'],
+  'V-05': ["Cette personne pense qu'il est important de s'intéresser aux choses. Elle aime la curiosité et cherche à comprendre toutes sortes de choses.", 'IND'],
+  'V-06': ["Cette personne aime prendre des risques. Elle est toujours en quête d'aventures.", 'STI'],
+  'V-07': ["Cette personne saisit toutes les occasions de s'amuser. Pour elle, il est important de faire des choses qui lui font plaisir.", 'PLA'],
+  'V-08': ["S'élever dans la vie est important pour cette personne. Elle s'efforce de faire mieux que les autres.", 'REU'],
+  'V-09': ["Cette personne veut toujours être celle qui prend les décisions. Elle aime diriger.", 'POU'],
+  'V-10': ["Pour cette personne, il est important que les choses soient organisées et propres. Elle n'aime vraiment pas le désordre.", 'SEC'],
+  'V-11': ["Pour cette personne, il est important de toujours bien se comporter. Elle veut éviter de faire quoi que ce soit que les gens jugeraient mal.", 'CON'],
+  'V-12': ["Cette personne pense qu'il vaut mieux faire les choses de façon traditionnelle. Il est important pour elle de perpétuer les coutumes qu'elle a apprises.", 'TRA'],
+  'V-13': ["Pour cette personne, il est important de répondre aux besoins des autres. Elle essaie de soutenir les gens qu'elle connaît.", 'BIE'],
+  'V-14': ["Cette personne pense que tous les peuples du monde devraient vivre en harmonie. Promouvoir la paix entre tous les groupes du monde est important pour elle.", 'UNI'],
+  'V-15': ["Avoir des idées nouvelles et faire preuve de créativité est important pour cette personne. Elle aime faire les choses à sa façon, de manière originale.", 'IND'],
+  'V-16': ["Cette personne pense qu'il est important de faire beaucoup de choses différentes dans la vie. Elle cherche toujours de nouvelles choses à essayer.", 'STI'],
+  'V-17': ["Cette personne veut vraiment profiter de la vie. Passer du bon temps est très important pour elle.", 'PLA'],
+  'V-18': ["Réussir de façon éclatante est très important pour cette personne. Elle aime impressionner les autres.", 'REU'],
+  'V-19': ["Pour cette personne, il est important de diriger et de dire aux autres ce qu'ils doivent faire. Elle veut que les gens fassent ce qu'elle dit.", 'POU'],
+  'V-20': ["Avoir un gouvernement stable est important pour cette personne. Elle tient à ce que l'ordre social soit protégé.", 'SEC']
+};
+var VNAME = { CON: ['Conformité', 'respecter les règles et les attentes des autres'], TRA: ['Tradition', 'perpétuer les coutumes et ce qu’on t’a transmis'], BIE: ['Bienveillance', 'prendre soin des gens proches de toi'], UNI: ['Universalisme', 'l’égalité, la justice et la paix pour tous'], IND: ['Indépendance d’esprit', 'penser et agir par toi-même, créer, comprendre'], STI: ['Stimulation', 'la nouveauté, l’aventure, le défi'], PLA: ['Plaisir', 'profiter de la vie et te faire plaisir'], REU: ['Réussite', 'réussir et être reconnu(e) pour tes compétences'], POU: ['Pouvoir', 'diriger, avoir de l’influence et du contrôle'], SEC: ['Sécurité', 'l’ordre, la stabilité, la protection'] };
+var VORI = [['Ouverture au changement', ['STI', 'IND', 'PLA'], 'liberté, nouveauté, faire à ta façon'], ['Affirmation de soi', ['REU', 'POU'], 'réussir, peser, être reconnu(e)'], ['Dépassement de soi', ['BIE', 'UNI'], 'les autres et le bien commun avant toi'], ['Continuité', ['SEC', 'CON', 'TRA'], 'stabilité, règles, transmission']];
+var LAB_V = ['Pas du tout comme moi', 'Pas comme moi', 'Un peu comme moi', 'Assez comme moi', 'Comme moi', 'Tout à fait comme moi'];
+var NEED = {
+  'B-01': ["J'ai le sentiment d'avoir le choix et d'être libre dans ce que j'entreprends.", 'AS'], 'B-02': ["J'ai le sentiment que mes décisions reflètent ce que je veux vraiment.", 'AS'], 'B-03': ["J'ai le sentiment que mes choix expriment qui je suis vraiment.", 'AS'], 'B-04': ["J'ai le sentiment de faire et d'avoir toujours fait ce qui m'intéresse vraiment.", 'AS'],
+  'B-05': ["Pour la plupart des choses que je fais, j'ai l'impression que « je dois le faire ».", 'AF'], 'B-06': ["Je me sens forcé(e) de faire beaucoup de choses que je ne choisirais pas de faire.", 'AF'], 'B-07': ["Je me sens contraint(e) de faire beaucoup trop de choses.", 'AF'], 'B-08': ["Mes activités journalières me donnent le sentiment d'un enchaînement d'obligations.", 'AF'],
+  'B-09': ["J'ai le sentiment que les personnes dont je me soucie se soucient aussi de moi.", 'LS'], 'B-10': ["Je me sens lié(e) à des personnes sur qui je peux compter et qui peuvent compter sur moi.", 'LS'], 'B-11': ["Je me sens proche et lié(e) à des personnes qui sont importantes pour moi.", 'LS'], 'B-12': ["J'éprouve de l'affection pour les personnes avec lesquelles je passe du temps.", 'LS'],
+  'B-13': ["Je me sens exclu(e) du groupe auquel je veux appartenir.", 'LF'], 'B-14': ["J'ai le sentiment que les personnes qui sont importantes pour moi sont froides et distantes à mon égard.", 'LF'], 'B-15': ["J'ai l'impression que les personnes avec qui je passe du temps ne m'apprécient pas.", 'LF'], 'B-16': ["J'ai le sentiment que les relations que j'ai sont seulement superficielles.", 'LF'],
+  'B-17': ["Je me sens confiant(e) dans le fait que je peux bien faire les choses.", 'CS'], 'B-18': ["Je me sens capable dans ce que je fais.", 'CS'], 'B-19': ["Je me sens en capacité d'atteindre mes buts.", 'CS'], 'B-20': ["J'ai le sentiment de pouvoir réaliser des tâches difficiles avec succès.", 'CS'],
+  'B-21': ["J'ai de sérieux doutes sur ma capacité à bien faire les choses.", 'CF'], 'B-22': ["Je suis déçu(e) par beaucoup de mes performances.", 'CF'], 'B-23': ["Je ne suis pas certain(e) de mes capacités.", 'CF'], 'B-24': ["J'ai le sentiment d'être un(e) « raté(e) » à cause des erreurs que je commets.", 'CF']
+};
+var LAB_B = ['Complètement faux', 'Plutôt faux', 'Ni vrai ni faux', 'Plutôt vrai', 'Complètement vrai'];
+var DIL = {
+  'DV-1': ["Un emploi passionnant mais incertain", "Un emploi stable mais routinier", 'STI', 'SEC'],
+  'DV-2': ["Dire ouvertement ton désaccord en réunion", "Garder ton avis pour ne froisser personne", 'IND', 'CON'],
+  'DV-3': ["Une promotion qui t'oblige à partir souvent en déplacement", "Rester disponible pour ta famille", 'REU', 'BIE'],
+  'DV-4': ["Un poste sûr dans une grande structure", "Être ton propre patron, sans filet", 'SEC', 'IND'],
+  'DV-5': ["Un collègue proche falsifie ses heures : le signaler à ta hiérarchie", "Lui en parler seul à seul, sans rien dire de plus", 'CON', 'BIE'],
+  'DV-6': ["Accepter une soirée imprévue avec des amis perdus de vue", "Aller comme promis à la réunion de ton association", 'PLA', 'CON'],
+  'DV-7': ["Passer les fêtes de famille comme chaque année", "Les passer d'une façon totalement différente cette année", 'TRA', 'STI'],
+  'DV-8': ["Un poste payé 30 % de plus, correct mais sans passion", "Un poste qui te passionne, payé 30 % de moins, avec des fins de mois plus serrées", 'REU', 'STI']
+};
+/* ================= LOT 4 : INTÉRÊTS (O*NET Interest Profiler, 60) ET TRAVAIL IDÉAL ================= */
+var ACT = ["Fabriquer des meubles de cuisine", "Conduire un camion pour livrer des colis aux entreprises et aux particuliers", "Poser des briques ou du carrelage", "Contrôler la qualité de pièces avant leur expédition", "Réparer des appareils électroménagers", "Réparer et installer des serrures", "Élever des poissons dans une pisciculture", "Régler et faire fonctionner des machines de production", "Assembler des composants électroniques", "Combattre des feux de forêt",
+  "Mettre au point un nouveau médicament", "Enquêter sur la cause d'un incendie", "Étudier des moyens de réduire la pollution de l'eau", "Mettre au point une méthode pour mieux prévoir la météo", "Réaliser des expériences de chimie", "Travailler dans un laboratoire de biologie", "Étudier le mouvement des planètes", "Inventer un produit pour remplacer le sucre", "Examiner des échantillons de sang au microscope", "Faire des analyses en laboratoire pour identifier des maladies",
+  "Écrire des livres ou des pièces de théâtre", "Peindre des décors de théâtre", "Jouer d'un instrument de musique", "Écrire des scénarios pour le cinéma ou la télévision", "Composer ou arranger de la musique", "Danser sur scène (jazz, claquettes)", "Dessiner", "Chanter dans un groupe", "Créer des effets spéciaux pour le cinéma", "Faire le montage de films",
+  "Apprendre à une personne un programme d'exercices physiques", "Apprendre un sport à des enfants", "Aider des personnes qui ont des problèmes personnels ou affectifs", "Enseigner la langue des signes à des personnes sourdes ou malentendantes", "Conseiller des personnes sur leur orientation professionnelle", "Aider à animer une séance de thérapie de groupe", "Faire des séances de rééducation avec des patients", "S'occuper d'enfants dans une crèche", "Faire du bénévolat dans une association", "Enseigner dans un lycée",
+  "Acheter et vendre des actions et des obligations", "Négocier des contrats commerciaux", "Gérer un magasin", "Défendre un client devant un tribunal", "Tenir un salon de coiffure ou d'esthétique", "Assurer la promotion commerciale d'une nouvelle ligne de vêtements", "Diriger un service dans une grande entreprise", "Vendre des articles dans un grand magasin", "Créer ta propre entreprise", "Gérer une boutique de vêtements",
+  "Créer un tableau avec un tableur (type Excel)", "Calculer les salaires des employés", "Relire des documents administratifs ou des formulaires pour corriger les erreurs", "Compter les fournitures en stock avec un terminal portable", "Installer des logiciels sur tous les ordinateurs d'un grand réseau", "Enregistrer les paiements de loyers", "Faire des calculs avec une calculatrice", "Tenir à jour les fichiers de stock", "Tenir les registres des envois et des réceptions de marchandises", "Affranchir, trier et distribuer le courrier d'une entreprise"];
+var RIA = 'RIASEC';
+var RNAME = { R: ['Réaliste', 'le concret, le manuel, les machines, le terrain'], I: ['Investigateur', 'comprendre, analyser, chercher'], A: ['Artistique', 'créer, imaginer, t’exprimer'], S: ['Social', 'aider, soigner, transmettre'], E: ['Entreprenant', 'convaincre, diriger, entreprendre'], C: ['Conventionnel', 'organiser, gérer, être précis(e)'] };
+var LAB_I = ["Je n'aimerais pas du tout", "Je n'aimerais pas", 'Je ne sais pas', "J'aimerais", "J'aimerais beaucoup"];
+var WORK = { /* [gauche, droite, étiquette] */
+  'W-01': ['Travailler surtout seul(e)', 'Travailler surtout en équipe'], 'W-02': ['Surtout en extérieur ou en déplacement', 'Surtout à un poste en intérieur'], 'W-03': ['Des journées prévisibles', 'Des journées pleines d’imprévus'], 'W-04': ['Des horaires fixes', 'Des horaires qui changent (roulements)'],
+  'W-05': ['Suivre des consignes claires', 'Décider moi-même comment faire'], 'W-06': ['Être expert(e) dans un domaine précis', 'Toucher à beaucoup de domaines'], 'W-07': ['Ne pas avoir de personnes sous ma responsabilité', 'Encadrer une équipe'], 'W-08': ['Travailler sur site', 'Faire beaucoup de télétravail'],
+  'W-09': ['Un environnement calme', 'Un environnement intense, où ça bouge'], 'W-10': ['La sécurité de l’emploi', 'La possibilité de gagner beaucoup plus, avec plus de risque'], 'W-11': ['Travailler en journée', 'Travailler aussi la nuit ou le week-end'], 'W-12': ['Rester près de chez moi', 'Me déplacer souvent, quitte à dormir ailleurs'], 'W-13': ['Aucun risque physique', 'Accepter un risque physique (intervention, hauteur…)']
+};
+/* Répertoire de métiers (France). Code = 3 types RIASEC dominants, établi d'après les profils O*NET des métiers équivalents (approximation, à vérifier).
+   Conditions : x terrain/extérieur, n horaires décalés/nuit/week-end, r risque physique, m encadrement, e équipe, s travail plutôt seul, t télétravail possible, i imprévus/intensité, d déplacements fréquents, g revenus variables/indépendant, a grande autonomie */
+var JOBS = [
+ ['Électricien(ne)', 'RCI', 'Bâtiment et artisanat', 'xr'], ['Plombier(ère) chauffagiste', 'RCI', 'Bâtiment et artisanat', 'xrg'], ['Menuisier(ère) ébéniste', 'RAC', 'Bâtiment et artisanat', 'sg'], ['Maçon(ne)', 'RCE', 'Bâtiment et artisanat', 'xre'], ['Charpentier(ère)', 'RCI', 'Bâtiment et artisanat', 'xre'], ['Carreleur(se)', 'RCA', 'Bâtiment et artisanat', 'sg'], ['Serrurier(ère) métallier(ère)', 'RCI', 'Bâtiment et artisanat', 'ni'],
+ ['Mécanicien(ne) automobile', 'RIC', 'Mécanique et industrie', 'e'], ['Technicien(ne) de maintenance industrielle', 'RIC', 'Mécanique et industrie', 'ni'], ['Mécanicien(ne) aéronautique', 'RIC', 'Mécanique et industrie', 'ne'], ['Soudeur(se)', 'RCI', 'Mécanique et industrie', 'r'], ['Conducteur(trice) de ligne de production', 'RC', 'Mécanique et industrie', 'ne'], ['Technicien(ne) qualité', 'CRI', 'Mécanique et industrie', ''],
+ ['Chauffeur(se) poids lourd', 'RC', 'Transport et logistique', 'xnds'], ['Conducteur(trice) de train', 'RC', 'Transport et logistique', 'ns'], ['Pilote de ligne', 'RIE', 'Transport et logistique', 'ndi'], ['Contrôleur(se) aérien(ne)', 'ECR', 'Transport et logistique', 'ni'], ['Responsable logistique', 'ECR', 'Transport et logistique', 'me'], ['Gestionnaire de stocks', 'CRE', 'Transport et logistique', 'e'], ['Régulateur(trice) de transport (PC circulation)', 'ECR', 'Transport et logistique', 'nie'],
+ ['Agriculteur(trice)', 'REC', 'Nature et animaux', 'xgar'], ['Paysagiste', 'RAC', 'Nature et animaux', 'xe'], ['Technicien(ne) forestier(ère) (ONF)', 'RIC', 'Nature et animaux', 'xa'], ['Pisciculteur(trice)', 'RIC', 'Nature et animaux', 'x'], ['Soigneur(se) animalier(ère)', 'RSC', 'Nature et animaux', 'xn'], ['Vétérinaire', 'IRS', 'Nature et animaux', 'ni'], ['Maître-chien (sécurité ou secours)', 'RSE', 'Nature et animaux', 'xnr'],
+ ['Sapeur(se)-pompier(ère) professionnel(le)', 'RSE', 'Sécurité, secours et défense', 'xnrie'], ['Gendarme / policier(ère)', 'RES', 'Sécurité, secours et défense', 'xnrie'], ['Agent(e) de sécurité', 'RCE', 'Sécurité, secours et défense', 'nr'], ['Opérateur(trice) de vidéoprotection', 'CRE', 'Sécurité, secours et défense', 'ne'], ['Superviseur(e) de PC sécurité', 'ECR', 'Sécurité, secours et défense', 'nmie'], ['Responsable sûreté / sécurité', 'ECR', 'Sécurité, secours et défense', 'mi'], ['Militaire (forces armées)', 'RES', 'Sécurité, secours et défense', 'xnride'], ['Surveillant(e) pénitentiaire', 'RES', 'Sécurité, secours et défense', 'nri'], ['Garde du corps / protection rapprochée', 'REC', 'Sécurité, secours et défense', 'xnrid'], ['Enquêteur(trice) / OPJ', 'EIC', 'Sécurité, secours et défense', 'nia'], ['Gestionnaire de crise / coordinateur(trice) des secours', 'ECS', 'Sécurité, secours et défense', 'nime'], ['Formateur(trice) sécurité et secourisme', 'SER', 'Sécurité, secours et défense', 'd'], ['Douanier(ère)', 'CRE', 'Sécurité, secours et défense', 'nx'], ['Ambulancier(ère)', 'SRC', 'Santé', 'xnri'],
+ ['Infirmier(ère)', 'SIC', 'Santé', 'nie'], ['Aide-soignant(e)', 'SRC', 'Santé', 'ne'], ['Médecin', 'ISR', 'Santé', 'nia'], ['Kinésithérapeute', 'SIR', 'Santé', 'ga'], ['Pharmacien(ne)', 'ICS', 'Santé', ''], ['Psychologue', 'ISA', 'Santé', 'ga'], ['Orthophoniste', 'SIA', 'Santé', 'ga'], ['Ostéopathe', 'SIR', 'Santé', 'ga'], ['Technicien(ne) de laboratoire médical', 'RIC', 'Santé', 'n'], ['Sage-femme', 'SIR', 'Santé', 'ni'],
+ ['Professeur(e) des écoles', 'SAC', 'Éducation, formation, social', 'e'], ['Professeur(e) en lycée', 'SAI', 'Éducation, formation, social', 'a'], ['Formateur(trice) pour adultes', 'SEA', 'Éducation, formation, social', 'd'], ['Éducateur(trice) spécialisé(e)', 'SAE', 'Éducation, formation, social', 'nie'], ['Assistant(e) de service social', 'SEC', 'Éducation, formation, social', 'e'], ['Conseiller(ère) en insertion / orientation', 'SEA', 'Éducation, formation, social', ''], ['Animateur(trice) socioculturel(le)', 'SEA', 'Éducation, formation, social', 'ne'], ['Auxiliaire de puériculture', 'SRC', 'Éducation, formation, social', 'e'], ['Médiateur(trice) social(e)', 'SEA', 'Éducation, formation, social', 'xni'],
+ ['Coach sportif(ve)', 'SRE', 'Sport et loisirs', 'gna'], ['Éducateur(trice) sportif(ve)', 'SRE', 'Sport et loisirs', 'xn'], ['Moniteur(trice) d’escalade / guide', 'RSE', 'Sport et loisirs', 'xrg'], ['Maître-nageur(se) sauveteur(se)', 'SRE', 'Sport et loisirs', 'n'],
+ ['Ingénieur(e)', 'IRC', 'Sciences et techniques', 'et'], ['Chercheur(se) en biologie', 'IRA', 'Sciences et techniques', 'a'], ['Chimiste', 'IRC', 'Sciences et techniques', ''], ['Météorologue / prévisionniste', 'IRC', 'Sciences et techniques', 'n'], ['Technicien(ne) en environnement', 'IRC', 'Sciences et techniques', 'x'], ['Développeur(se) informatique', 'ICR', 'Numérique', 'ta'], ['Administrateur(trice) systèmes et réseaux', 'ICR', 'Numérique', 'nt'], ['Analyste de données', 'ICE', 'Numérique', 't'], ['Expert(e) en cybersécurité', 'ICR', 'Numérique', 'nit'], ['Technicien(ne) support informatique', 'RCI', 'Numérique', 'e'],
+ ['Architecte', 'AIR', 'Art, design, communication', 'ga'], ['Graphiste', 'AER', 'Art, design, communication', 'tga'], ['Designer UX / UI', 'AIE', 'Art, design, communication', 't'], ['Photographe', 'ARE', 'Art, design, communication', 'gdxa'], ['Journaliste', 'AEI', 'Art, design, communication', 'nida'], ['Écrivain(e) / scénariste', 'AIE', 'Art, design, communication', 'stga'], ['Musicien(ne)', 'AES', 'Art, design, communication', 'ngd'], ['Comédien(ne)', 'AES', 'Art, design, communication', 'ngd'], ['Monteur(se) vidéo', 'ARE', 'Art, design, communication', 'ts'], ['Décorateur(trice) d’intérieur', 'AER', 'Art, design, communication', 'ga'], ['Chargé(e) de communication', 'AEC', 'Art, design, communication', 'te'],
+ ['Commercial(e)', 'ECS', 'Commerce, gestion, entreprise', 'dgi'], ['Chef(fe) d’entreprise', 'ECI', 'Commerce, gestion, entreprise', 'mgia'], ['Manager / responsable d’équipe', 'ECS', 'Commerce, gestion, entreprise', 'me'], ['Agent(e) immobilier(ère)', 'ECS', 'Commerce, gestion, entreprise', 'dga'], ['Responsable des ressources humaines', 'ESC', 'Commerce, gestion, entreprise', 'me'], ['Chef(fe) de projet', 'ECI', 'Commerce, gestion, entreprise', 'met'], ['Responsable marketing', 'EAC', 'Commerce, gestion, entreprise', 't'], ['Restaurateur(trice)', 'ECR', 'Commerce, gestion, entreprise', 'nmgi'], ['Commerçant(e)', 'ECR', 'Commerce, gestion, entreprise', 'ng'], ['Conseiller(ère) bancaire', 'CES', 'Commerce, gestion, entreprise', ''], ['Trader / gestionnaire de patrimoine', 'ECI', 'Commerce, gestion, entreprise', 'gi'], ['Directeur(trice) de magasin', 'ECR', 'Commerce, gestion, entreprise', 'nm'], ['Avocat(e)', 'EIS', 'Droit et administration', 'gia'], ['Juriste', 'ECI', 'Droit et administration', 't'],
+ ['Comptable', 'CEI', 'Droit et administration', 't'], ['Gestionnaire de paie', 'CES', 'Droit et administration', 't'], ['Assistant(e) de direction', 'CES', 'Droit et administration', 'e'], ['Contrôleur(se) de gestion', 'CEI', 'Droit et administration', 't'], ['Agent(e) administratif(ve)', 'CES', 'Droit et administration', ''], ['Secrétaire médical(e)', 'CSE', 'Droit et administration', ''], ['Cuisinier(ère)', 'RAE', 'Hôtellerie et restauration', 'nie'], ['Boulanger(ère) pâtissier(ère)', 'RAC', 'Hôtellerie et restauration', 'ng'], ['Coiffeur(se) / esthéticien(ne)', 'ASE', 'Hôtellerie et restauration', 'g']
+];
+var CONDS = { x: ['W-02', -1, 'souvent sur le terrain ou en extérieur'], n: ['W-11', 1, 'horaires décalés, nuits ou week-ends'], r: ['W-13', 1, 'une part de risque physique'], m: ['W-07', 1, 'de l’encadrement'], e: ['W-01', 1, 'beaucoup de travail en équipe'], s: ['W-01', -1, 'beaucoup de travail seul(e)'], t: ['W-08', 1, 'du télétravail possible'], i: ['W-09', 1, 'un rythme intense, des imprévus'], d: ['W-12', 1, 'des déplacements fréquents'], g: ['W-10', 1, 'des revenus variables ou un statut d’indépendant'], a: ['W-05', 1, 'une grande autonomie'] };
+(function () { /* sessions 8 à 12 */
+  var v = Object.keys(VAL).filter(function (k) { return k !== 'V-02'; }).concat(['CONS-1', 'V-02']).concat(Object.keys(DIL));
+  var groups = {}; Object.keys(NEED).forEach(function (k) { (groups[NEED[k][1]] = groups[NEED[k][1]] || []).push(k); });
+  var b = rr(['AS', 'LS', 'CS', 'AF', 'LF', 'CF'].map(function (x) { return groups[x]; }));
+  var ia = []; for (var r = 0; r < 10; r++) for (var t = 0; t < 6; t++) ia.push('I-' + ('0' + (t * 10 + r + 1)).slice(-2));
+  SESS.push(v, b, ia.slice(0, 30), ia.slice(30), Object.keys(WORK));
+  SMETA.push({ t: 'Tes valeurs', d: 'Ce qui compte pour toi, et tes arbitrages' }, { t: 'Tes besoins', d: 'Ce que tu vis en ce moment' }, { t: 'Ce qui t’attire · 1 / 2', d: 'Des activités de travail' }, { t: 'Ce qui t’attire · 2 / 2', d: 'Des activités de travail' }, { t: 'Ton travail idéal', d: 'Tes conditions de travail préférées' });
+})();
+function jn(s) { /* accord des noms de métiers */
+  if (ST.g !== 'f') return s.replace(/\((e|se|ne|le|fe|ve|ère|trice|ète)\)/g, '');
+  return s.replace(/eur\(trice\)/g, 'rice').replace(/Sapeur\(se\)/g, 'Sapeuse').replace(/ier\(ère\)/g, 'ière').replace(/er\(ère\)/g, 'ère').replace(/eur\(se\)/g, 'euse').replace(/f\(ve\)/g, 've').replace(/\((ne|le|fe|e)\)/g, '$1').replace(/x\(se\)/g, 'se');
+}
+function valueScores() {
+  var all = [], by = {};
+  Object.keys(VAL).forEach(function (k) { var a = ST.ans[k]; if (a > 0) { all.push(a); (by[VAL[k][1]] = by[VAL[k][1]] || []).push(a); } });
+  if (all.length < 16) return null; var m = mean(all), o = {};
+  Object.keys(VNAME).forEach(function (v) { o[v] = by[v] ? mean(by[v]) - m : null; });
+  return o;
+}
+function needScores() { var by = {}; Object.keys(NEED).forEach(function (k) { var a = ST.ans[k]; if (a > 0) (by[NEED[k][1]] = by[NEED[k][1]] || []).push(a); }); var o = {}, ok = false; ['AS', 'AF', 'LS', 'LF', 'CS', 'CF'].forEach(function (s) { o[s] = by[s] && by[s].length >= 3 ? mean(by[s]) : null; if (o[s] !== null) ok = true; }); return ok ? o : null; }
+function riasec() { var o = {}, ok = 0; RIA.split('').forEach(function (t, i) { var v = []; for (var n = 1; n <= 10; n++) { var a = ST.ans['I-' + ('0' + (i * 10 + n)).slice(-2)]; if (a > 0) v.push(a); } o[t] = v.length >= 7 ? mean(v) : null; if (o[t] !== null) ok++; }); return ok === 6 ? o : null; }
+function riaCode(R) {
+  var s = RIA.split('').sort(function (a, b) { return R[b] - R[a]; }), mx = R[s[0]], mn = R[s[5]];
+  if (mx - mn < 0.5 || mx <= 2) return { flat: true, order: s };
+  var out = s[0]; for (var i = 1; i < 3; i++) out += (R[s[i - 1]] - R[s[i]] < 0.3 ? '/' : '') + s[i];
+  return { flat: false, code: out, order: s };
+}
+function jobMatches() {
+  var R = riasec(); if (!R) return null; var C = riaCode(R); if (C.flat) return { flat: true };
+  var m = mean(RIA.split('').map(function (t) { return R[t]; })), pv = RIA.split('').map(function (t) { return R[t] - m; });
+  var pref = function (w) { var a = ST.ans[w]; return a >= 4 ? 1 : a > 0 && a <= 2 ? -1 : 0; };
+  var res = JOBS.map(function (j) {
+    var jv = RIA.split('').map(function (t) { var k = j[1].indexOf(t); return k < 0 ? 0 : [3, 2, 1][k]; }), jm = mean(jv); jv = jv.map(function (x) { return x - jm; });
+    var dot = 0, a = 0, b = 0; for (var i = 0; i < 6; i++) { dot += pv[i] * jv[i]; a += pv[i] * pv[i]; b += jv[i] * jv[i]; }
+    var fit = a && b ? dot / Math.sqrt(a * b) : 0, warn = [], plus = [];
+    j[3].split('').forEach(function (L) { var c = CONDS[L]; if (!c) return; var p = pref(c[0]); if (L === 'n' && pref('W-04') === -1) p = -1; if (p === -c[1]) warn.push(g(c[2])); else if (p === c[1]) plus.push(g(c[2])); });
+    if (pref('W-13') === -1 && j[3].indexOf('r') < 0) { } 
+    return { j: j, fit: fit, warn: warn, plus: plus, score: fit - 0.12 * warn.length + 0.04 * plus.length };
+  });
+  res.sort(function (x, y) { return y.score - x.score; });
+  return { flat: false, code: C, list: res, R: R };
+}
+function lot34HTML() {
+  var h = '', box = function (t, sub, body) { return '<div class="box"><b class="d" style="font-size:22px">' + t + '</b>' + (sub ? '<p class="muted" style="font-size:13px;margin:4px 0 0">' + sub + '</p>' : '') + body + '</div>'; };
+  var V = valueScores();
+  if (V) {
+    var ori = VORI.map(function (o) { var xs = o[1].map(function (v) { return V[v]; }).filter(function (x) { return x !== null; }); return { n: o[0], d: o[2], x: mean(xs) }; }).sort(function (a, b) { return b.x - a.x; });
+    var body = ori.map(function (o) { var p = Math.max(0, Math.min(100, (o.x + 2) / 4 * 100)); return '<div class="tr"><div class="h"><span>' + o.n + '</span><span class="muted">' + (o.x >= 0.5 ? 'Très important' : o.x >= -0.2 ? 'Important' : 'Secondaire') + '</span></div><div class="bar"><i style="width:' + p + '%"></i></div><div class="muted" style="font-size:12px;margin-top:3px">' + esc(g(o.d)) + '</div></div>'; }).join('');
+    var tiers = [['Très importantes pour toi', function (x) { return x >= 0.5; }], ['Importantes', function (x) { return x > -0.5 && x < 0.5; }], ['Secondaires', function (x) { return x <= -0.5; }]];
+    body += tiers.map(function (t) { var vs = Object.keys(VNAME).filter(function (v) { return V[v] !== null && t[1](V[v]); }).sort(function (a, b) { return V[b] - V[a]; }); return vs.length ? '<p class="txt" style="margin-top:12px;font-size:15px"><b>' + t[0] + ' :</b> ' + vs.map(function (v) { return VNAME[v][0].toLowerCase() + ' (' + g(VNAME[v][1]) + ')'; }).join(' ; ') + '.</p>' : ''; }).join('');
+    var conf = 0, tot = 0, tens = [];
+    Object.keys(DIL).forEach(function (k) { var a = ST.ans[k]; if (!(a > 0)) return; var D = DIL[k], ch = a <= 2 ? 0 : 1, cv = D[2 + ch], ov = D[3 - ch]; if (V[cv] === null || V[ov] === null) return; tot++; if (V[cv] >= V[ov] - 0.5) conf++; else tens.push('Face à « ' + D[0] + ' » ou « ' + D[1] + ' », tu choisis ' + (ch ? 'la 2e option' : 'la 1re option') + ' : dans le concret, ' + VNAME[cv][0].toLowerCase() + ' l’emporte sur ' + VNAME[ov][0].toLowerCase() + ', alors que tu places ' + VNAME[ov][0].toLowerCase() + ' plus haut dans tes valeurs.'); });
+    if (tot) body += '<p class="txt" style="margin-top:12px;font-size:15px"><b>Tes dilemmes :</b> ils confirment tes valeurs dans ' + conf + ' cas sur ' + tot + '.</p>' + tens.map(function (t) { return '<p class="txt" style="margin-top:8px;font-size:15px">' + esc(t) + '</p>'; }).join('');
+    h += box('CE QUI COMPTE POUR TOI', 'Tes valeurs, comparées entre elles (ce qui compte plus ou moins pour toi, pas par rapport aux autres).', body);
+  }
+  var N = needScores();
+  if (N) {
+    var nn = [['A', 'Autonomie', 'te sentir libre de tes choix'], ['L', 'Lien', 'te sentir relié(e) et apprécié(e)'], ['C', 'Compétence', 'te sentir capable']], heavy = false;
+    var body2 = nn.map(function (x) { var s = N[x[0] + 'S'], f = N[x[0] + 'F']; if (s === null || f === null) return ''; var st = f >= 3.5 ? 'ce besoin semble malmené en ce moment' : s >= 4 && f <= 2.5 ? 'ce besoin est plutôt comblé en ce moment' : 'ce besoin est en partie comblé'; if (f >= 3.5) heavy = true; return '<p class="txt" style="margin-top:10px"><b>' + x[1] + '</b> (' + g(x[2]) + ') : ' + st + '.</p>'; }).join('');
+    if (heavy) body2 += '<p class="txt muted" style="margin-top:10px;font-size:14px">Si cette période est lourde, la section « Prendre soin de soi » en bas du rapport peut t’aider.</p>';
+    h += box('TES BESOINS EN CE MOMENT', 'Ce n’est pas un trait de personnalité : ça décrit ta période actuelle, et ça peut changer.', body2);
+  }
+  var J = jobMatches();
+  if (J) {
+    if (J.flat) h += box('CE QUI T’ATTIRE', '', '<p class="txt" style="margin-top:10px">Tes intérêts sont très homogènes : aucun type d’activité ne ressort nettement. Plutôt que de forcer un code, mieux vaut explorer en testant (stages, immersions, rencontres de professionnels).</p>');
+    else {
+      var R = J.R, body3 = '<p class="txt" style="margin-top:8px">Ton code : <b class="d" style="font-size:24px">' + J.code.code + '</b></p>';
+      body3 += J.code.order.map(function (t) { return '<div class="tr"><div class="h"><span>' + RNAME[t][0] + '</span><span class="muted">' + R[t].toFixed(1).replace('.', ',') + ' / 5</span></div><div class="bar"><i style="width:' + ((R[t] - 1) / 4 * 100) + '%"></i></div><div class="muted" style="font-size:12px;margin-top:3px">' + esc(g(RNAME[t][1])) + '</div></div>'; }).join('');
+      h += box('CE QUI T’ATTIRE', 'Tes intérêts pour 60 activités de travail, regroupés en 6 types (modèle RIASEC de Holland).', body3);
+      var top = J.list.slice(0, 10), dom = {}; J.list.slice(0, 20).forEach(function (r) { dom[r.j[2]] = (dom[r.j[2]] || 0) + 1; });
+      var doms = Object.keys(dom).sort(function (a, b) { return dom[b] - dom[a]; }).slice(0, 3);
+      var body4 = '<p class="txt" style="margin-top:8px;font-size:15px"><b>Domaines qui ressortent :</b> ' + doms.join(', ') + '.</p>';
+      body4 += top.map(function (r) { var common = r.j[1].split('').filter(function (t) { return J.code.order.slice(0, 3).indexOf(t) >= 0; }).map(function (t) { return RNAME[t][0].toLowerCase(); }); return '<div class="fct" style="display:block"><b>' + esc(jn(r.j[0])) + '</b> <span class="muted" style="font-size:13px">· ' + r.j[1] + ' · ' + esc(r.j[2]) + '</span><br><span style="font-size:14px">Pourquoi : ' + (common.length ? 'tes intérêts ' + common.join(', ') : 'proximité d’ensemble avec ton profil') + (r.plus.length ? ' ; tu recherches ' + r.plus.join(', ') : '') + '.</span>' + (r.warn.length ? '<br><span style="font-size:14px;color:var(--acc2);font-weight:700">Vigilance : ' + r.warn.join(', ') + ', que tu dis ne pas rechercher.</span>' : '') + '</div>'; }).join('');
+      if (!Object.keys(WORK).some(function (w) { return ST.ans[w] > 0; })) body4 += '<p class="muted" style="font-size:13px;margin-top:8px">Fais la session « Ton travail idéal » pour trier ces métiers selon tes conditions de travail.</p>';
+      body4 += '<p class="muted" style="font-size:12px;margin-top:10px">Des pistes à explorer, pas une liste de métiers « faits pour toi ». Les intérêts ne disent rien de tes aptitudes ni du marché de l’emploi. Codes des métiers établis d’après les profils O*NET équivalents (approximation).</p>';
+      h += box('MÉTIERS À EXPLORER', 'Classés selon la proximité avec tes intérêts, puis triés selon ton travail idéal.', body4);
+    }
+  }
+  return h;
+}
 var LAB_M = ['Ils ne le diraient pas du tout', 'Ils le diraient peu', 'Entre les deux', 'Ils le diraient assez', 'Ils le diraient tout à fait'];
 var LAB_F = [[1, '0 fois'], [2, '1 à 2 fois'], [3, '3 à 5 fois'], [4, '6 fois ou plus'], [-1, "Je n'en ai pas eu l'occasion"]];
 var LAB_FH = [[3, 'Toujours'], [2, 'Parfois'], [1, 'Jamais'], [-1, "Je n'en ai pas eu l'occasion"]];
@@ -305,6 +463,12 @@ function qdef(code) {
   if (p === 'X') return { k: 'À quel point cette phrase te ressemble ?', text: XB[code], opts: L5(LABELS).concat([[-1, 'Ne s’applique pas à moi']]), small: 1 };
   if (p === 'FC') { var pr = FC[+code.slice(3) - 1]; return { k: 'Laquelle te ressemble le plus ?', text: 'Choisis, même si les deux te ressemblent.', opts: fcSwap(+code.slice(3)) ? [[2, pr[3]], [1, pr[1]]] : [[1, pr[1]], [2, pr[3]]], small: 1, wrap: 1, fc: 1 }; }
   if (p === 'K') return { k: 'À quel point cette phrase te ressemble ?', text: KB[+code.slice(2) - 1], opts: L5(LABELS) };
+  if (code === 'CONS-1') return { k: 'Question facultative', text: 'La question suivante porte sur la religion (donnée sensible). Ta réponse reste uniquement sur ce téléphone. Veux-tu y répondre ?', opts: [[1, 'Oui, je veux répondre'], [2, 'Non, passer cette question']], small: 1, wrap: 1 };
+  if (p === 'V') return { k: 'À quel point cette personne te ressemble ?', text: VAL[code][0], opts: L5(LAB_V).concat([[6, LAB_V[5]]]).filter(function (o, i) { return i < 6; }).concat(code === 'V-02' ? [[-1, 'Je préfère ne pas répondre']] : []), small: 1, wrap: 1 };
+  if (p === 'DV') { var dv = DIL[code]; return { k: 'Les deux se défendent. Vers quoi pencherais-tu vraiment ?', ab: [dv[0], dv[1]], opts: [[1, 'Clairement A'], [2, 'Plutôt A'], [3, 'Plutôt B'], [4, 'Clairement B'], [-1, 'Je n\u2019arrive pas à me projeter']] }; }
+  if (p === 'B') return { k: 'À ce moment de ta vie, est-ce vrai pour toi ?', text: NEED[code][0], opts: L5(LAB_B), small: 1 };
+  if (p === 'I') return { k: 'Aimerais-tu faire cette activité ? (sans penser à la formation ni au salaire)', text: ACT[+code.slice(2) - 1], opts: L5(LAB_I), small: 1 };
+  if (p === 'W') return { k: 'Dans un travail idéal, plutôt…', ab: WORK[code], opts: [[1, 'Tout à fait A'], [2, 'Plutôt A'], [3, 'Entre les deux'], [4, 'Plutôt B'], [5, 'Tout à fait B']] };
   if (p === 'T') return { k: 'Choisis la réaction qui te ressemble le plus (pas la meilleure).', text: TB[code][0], opts: TB[code][1].map(function (l, k) { return [k + 1, l]; }), small: 1, wrap: 1 };
   return { k: 'À quel point cette phrase te ressemble ?', text: ITEM[code].text, opts: L5(LABELS) };
 }
@@ -360,7 +524,7 @@ function nav() {
   n.innerHTML = tabs.map(function (t) { return '<button type="button" data-tab="' + t[0] + '" class="' + (ST.tab === t[0] ? 'on' : '') + '"' + (ST.tab === t[0] ? ' aria-current="page"' : '') + '>' + ICON[t[0]] + t[1] + '</button>'; }).join('');
 }
 function retestOpen() { return ST.doneAt && Date.now() - ST.doneAt >= 7 * 864e5; }
-var CORE = [0, 1, 2, 3, 4, 5, 7];
+var CORE = [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12];
 function nextSess() { for (var j = 0; j < CORE.length; j++) if (!sessDone(CORE[j])) return CORE[j]; if (retestOpen() && !sessDone(6)) return 6; return -1; }
 function home() {
   var all = CORE, done = all.filter(sessDone).length, nx = nextSess(), hello = ST.name ? 'Salut ' + esc(ST.name) : 'Salut';
@@ -649,6 +813,7 @@ function report() {
   if (fs.length) { h += '<div class="box"><b class="d" style="font-size:22px">CE QUI TE DISTINGUE LE PLUS</b>'; fs.slice(0, 5).forEach(function (o) { var F = FACETS[o.f], s = stat(o.f, o.x); h += '<div class="fct"><span><b>' + esc(F[0]) + '</b><br>' + esc(fdesc(o.f, o.x)) + (s.p !== null ? '<br><small class="muted">' + pctTxt(s) + '</small>' : '') + '</span><span class="muted" style="white-space:nowrap">' + label(o.f, o.x) + '</span></div>'; }); h += '</div>'; }
   h += proxHTML();
   h += crossHTML();
+  h += lot34HTML();
   h += '<div class="box"><b class="d" style="font-size:22px">TES 6 GRANDS TRAITS</b><p class="muted" style="font-size:13px;margin:4px 0 0">Le point : ta position par rapport aux autres (au centre = la moyenne). La bande : la marge d’incertitude.</p>';
   Object.keys(TRAITS).forEach(function (t) {
     var x = traitScore(t), T = TRAITS[t];
@@ -682,7 +847,7 @@ function settings() {
   h += '<div class="box"><b class="d" style="font-size:20px">TOI</b><label class="f" for="nm" style="margin-top:10px">Ton prénom (facultatif)</label><input class="in" id="nm" value="' + esc(ST.name) + '" maxlength="30" autocomplete="given-name">';
   h += '<label class="f" style="margin-top:12px">Accorder les textes au</label><div class="seg"><button data-g="m" class="' + (ST.g === 'm' ? 'on' : '') + '">Masculin</button><button data-g="f" class="' + (ST.g === 'f' ? 'on' : '') + '">Féminin</button></div></div>';
   h += '<div class="box"><b class="d" style="font-size:20px">TES DONNÉES</b><p class="txt muted" style="font-size:14px;margin-top:6px">Tout reste sur ce téléphone. Aucune donnée n’est envoyée.</p><button class="btn small ghost" style="margin-top:10px" data-export="1">COPIER UNE SAUVEGARDE</button><button class="btn small ghost" style="margin-top:10px" data-import="1">RESTAURER UNE SAUVEGARDE</button><button class="btn small ghost" style="margin-top:10px;color:#B91C1C" data-wipe="1">TOUT EFFACER</button></div>';
-  h += '<div class="box"><b class="d" style="font-size:20px">À PROPOS</b><p class="txt muted" style="font-size:14px;margin-top:6px">Questions de personnalité : IPIP-NEO-120 (Johnson, 2014) et IPIP-HEXACO (Ashton, Lee &amp; Goldberg, 2007), domaine public, traduites pour Myself. Version française non validée scientifiquement : résultats indicatifs. Police Anton (licence OFL).</p></div>';
+  h += '<div class="box"><b class="d" style="font-size:20px">À PROPOS</b><p class="txt muted" style="font-size:14px;margin-top:6px">Questions de personnalité : IPIP-NEO-120 (Johnson, 2014) et IPIP-HEXACO (Ashton, Lee &amp; Goldberg, 2007), domaine public, traduites pour Myself. Version française non validée scientifiquement : résultats indicatifs. Valeurs : TwIVI (Sandy, Gosling, Schwartz &amp; Koelkebeck, 2016). Besoins : BPNSFS, version française de Chevrier &amp; Lannegrand. Cette application contient des informations issues des O*NET Career Exploration Tools (O*NET® Interest Profiler) de l\u2019U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), utilisées sous la licence O*NET Tools Developer License. O*NET® est une marque de l\u2019USDOL/ETA. Myself a traduit et modifié tout ou partie de ces informations. L\u2019USDOL/ETA n\u2019a ni approuvé, ni cautionné, ni testé ces modifications. Police Anton (licence OFL).</p></div>';
   return h + '<div class="foot">Myself · version ' + APPVER + '</div></div>';
 }
 function route() {
@@ -709,8 +874,12 @@ function claudeText() {
   var fr = franchise(); out.franchise = fr === null ? null : { moyenne_1_5: Math.round(fr * 100) / 100, embellissement_probable: fr >= 4 };
   var CR = cross(); out.analyse_croisee_app = { ce_qui_est_sur: CR.sure, angles_morts_possibles: CR.blind, ideal: CR.ideal.concat(CR.keep), contexte: CR.ctx, fiabilite: crossReliability() };
   var PR = proxResults(); if (PR) { out.regard_des_proches = { nombre: PR.n, note: 'moyennes sur les 5 mêmes phrases par trait, échelle 1-5 (score élevé = pôle haut du trait)' }; TR.forEach(function (t) { var o = PR.traits[t]; if (o) out.regard_des_proches[TRAITS[t].name] = { proches: Math.round(o.proches * 100) / 100, moi: o.toi === null ? null : Math.round(o.toi * 100) / 100, ce_que_je_crois_quils_pensent: o.image === null ? null : Math.round(o.image * 100) / 100, desaccord_entre_proches: Math.round(o.desaccord * 100) / 100 }; }); }
+  var VV = valueScores(); if (VV) { out.valeurs_centrees = {}; Object.keys(VNAME).forEach(function (v) { out.valeurs_centrees[VNAME[v][0]] = VV[v] === null ? null : Math.round(VV[v] * 100) / 100; }); out.dilemmes = {}; Object.keys(DIL).forEach(function (k) { var a = ST.ans[k]; if (a) out.dilemmes[DIL[k][0] + ' OU ' + DIL[k][1]] = a === -1 ? 'ne se projette pas' : ['Clairement A', 'Plutôt A', 'Plutôt B', 'Clairement B'][a - 1]; }); }
+  var NN = needScores(); if (NN) out.besoins_actuels_1_5 = { autonomie_satisfaction: NN.AS, autonomie_frustration: NN.AF, lien_satisfaction: NN.LS, lien_frustration: NN.LF, competence_satisfaction: NN.CS, competence_frustration: NN.CF };
+  var JJ = jobMatches(); if (JJ) { out.interets_RIASEC_1_5 = JJ.R || 'profil plat'; if (!JJ.flat) { out.code_RIASEC = JJ.code.code; out.metiers_a_explorer = JJ.list.slice(0, 15).map(function (r) { return jn(r.j[0]) + ' (' + r.j[1] + ')' + (r.warn.length ? ' – vigilance : ' + r.warn.join(', ') : ''); }); } }
+  out.travail_ideal = {}; Object.keys(WORK).forEach(function (w) { var a = ST.ans[w]; if (a > 0) out.travail_ideal[g(WORK[w][0]) + ' (1) / ' + g(WORK[w][1]) + ' (5)'] = a; });
   out.mode = ST.mode || 'non choisi';
-  return "Voici mes résultats à Myself, une appli de connaissance de soi (items IPIP-NEO-120 et IPIP-HEXACO, échelle de 1 à 5 ; centiles calculés par rapport à 320 128 répondants américains, Kajonius & Johnson 2019, repère approximatif, pas de normes françaises ; Honnêteté-Humilité sans repère). Rédige mon portrait en français, en me tutoyant, en 600 mots maximum : 1) une phrase « ta clé » ; 2) mes traits dominants et leurs nuances via les facettes ; 3) mes ressources et les situations qui me coûtent de l'énergie ; 4) ce que tu ne peux pas conclure. Règles strictes : aucune phrase qui pourrait s'appliquer à n'importe qui (effet Barnum) ; chaque affirmation doit s'appuyer sur un score précis que tu cites entre parenthèses ; exploite surtout les contrastes entre facettes d'un même trait et les combinaisons de traits ; Équité (H2) est presque toujours notée haut et n'a pas de repère : ne l'interprète que si elle est moyenne ou basse ; ne jamais poser de diagnostic ; utilise les niveaux et centiles fournis (repère américain approximatif, à présenter comme tel) plutôt que les scores bruts ; si le profil est peu tranché, dis-le au lieu de broder. Si les autres regards sont fournis (idéal, image imaginée, comportements, contexte, scénarios, recontrôle), croise-les avec les scores : signale ce qui converge (« ce qui est sûr ») et ce qui diverge (« angles morts possibles »), en rappelant que ces questions sont exploratoires.\n\n" + JSON.stringify(out, null, 1);
+  return "Voici mes résultats à Myself, une appli de connaissance de soi (items IPIP-NEO-120 et IPIP-HEXACO, échelle de 1 à 5 ; centiles calculés par rapport à 320 128 répondants américains, Kajonius & Johnson 2019, repère approximatif, pas de normes françaises ; Honnêteté-Humilité sans repère). Rédige mon portrait en français, en me tutoyant, en 900 mots maximum : 1) une phrase « ta clé » ; 2) mes traits dominants et leurs nuances via les facettes ; 3) ce qui compte pour moi (valeurs) et mes besoins actuels ; 4) mes ressources et les situations qui me coûtent de l'énergie ; 5) mes pistes de métiers et d'activités, en croisant intérêts, valeurs, traits et conditions de travail, avec pour chacune pourquoi et les points de vigilance ; 6) un paragraphe final « Tu es… » ; 7) ce que tu ne peux pas conclure. Règles strictes : aucune phrase qui pourrait s'appliquer à n'importe qui (effet Barnum) ; chaque affirmation doit s'appuyer sur un score précis que tu cites entre parenthèses ; exploite surtout les contrastes entre facettes d'un même trait et les combinaisons de traits ; Équité (H2) est presque toujours notée haut et n'a pas de repère : ne l'interprète que si elle est moyenne ou basse ; ne jamais poser de diagnostic ; utilise les niveaux et centiles fournis (repère américain approximatif, à présenter comme tel) plutôt que les scores bruts ; si le profil est peu tranché, dis-le au lieu de broder. Si les autres regards sont fournis (idéal, image imaginée, comportements, contexte, scénarios, recontrôle), croise-les avec les scores : signale ce qui converge (« ce qui est sûr ») et ce qui diverge (« angles morts possibles »), en rappelant que ces questions sont exploratoires.\n\n" + JSON.stringify(out, null, 1);
 }
 function copy(t, ok) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { toast(ok); }, function () { window.prompt('Copie ce texte :', t); }); else window.prompt('Copie ce texte :', t); }
 document.addEventListener('click', function (ev) {
@@ -718,7 +887,7 @@ document.addEventListener('click', function (ev) {
   if (d.tab) { ST.tab = d.tab; save(); route(); window.scrollTo(0, 0); return; }
   if (d.go !== undefined) { var s = +d.go, list = SESS[s], i = 0; while (i < list.length - 1 && ST.ans[list[i]] !== undefined) i++; ST.run = { s: s, i: sessDone(s) ? 0 : i }; save(); route(); window.scrollTo(0, 0); shownAt = Date.now(); return; }
   if (d.stop) { ST.run = null; ST.tab = 'home'; save(); route(); toast('Pause : tout est sauvegardé'); return; }
-  if (d.ans) { if (busy) return; busy = true; var code = SESS[ST.run.s][ST.run.i]; ST.ans[code] = +d.ans; if (code.indexOf('RT-') === 0) ST.retestAt = Date.now(); ST.times[code] = Date.now() - shownAt; b.classList.add('sel'); setTimeout(advance, 180); return; }
+  if (d.ans) { if (busy) return; busy = true; var code = SESS[ST.run.s][ST.run.i]; ST.ans[code] = +d.ans; if (code.indexOf('RT-') === 0) ST.retestAt = Date.now(); if (code === 'CONS-1') { if (+d.ans === 2) { ST.ans['V-02'] = -1; ST.run.i++; } else delete ST.ans['V-02']; } ST.times[code] = Date.now() - shownAt; b.classList.add('sel'); setTimeout(advance, 180); return; }
   if (d.skip) { if (busy) return; var c2 = SESS[ST.run.s][ST.run.i]; ST.ans[c2] = 0; advance(); return; }
   if (d.prev) { if (busy) return; if (ST.run.i > 0) { ST.run.i--; save(); route(); shownAt = Date.now(); } return; }
   if (d.theme) { ST.theme = d.theme; save(); route(); return; }
