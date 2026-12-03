@@ -122,6 +122,63 @@ details.det { margin-top: 18px; }
 details.det > summary { font-size: 22px; border: 3px solid var(--ink); border-radius: 14px; padding: 12px 16px; background: var(--card); color: var(--ink); list-style: none; }
 details.det > summary::after { content: ' ▾'; }
 details.det[open] > summary::after { content: ' ▴'; }
+/* ===== rapport : format document ===== */
+.doc { --ink:#1d2330; --acc:#f6d7ae; --acc2:#b45309; --card:#ffffff; --sand:#f4f5f7; --muted:#6b7280; background:#fff; color:#1d2330; margin:12px 10px 0; padding:24px 20px 26px; border-radius:16px; box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.06); font-size:16px; line-height:1.6; }
+.doc .cover { border-bottom:1px solid #e5e7eb; padding-bottom:16px; }
+.doc .eyebrow { font-size:11px; letter-spacing:.16em; font-weight:700; color:#b45309; }
+.doc .cover h1 { font-family:Georgia,'Iowan Old Style','Times New Roman',serif; font-size:34px; line-height:1.1; margin:8px 0 6px; font-weight:700; color:#111827; }
+.doc .meta { font-size:13px; color:#6b7280; }
+.doc .clef { margin:20px 0 4px; padding:14px 16px; border-left:4px solid #b45309; background:#fbf6ef; font-family:Georgia,serif; font-size:20px; line-height:1.35; font-style:italic; color:#111827; }
+.doc h2 { font-family:Georgia,'Iowan Old Style',serif; font-size:23px; margin:34px 0 10px; padding-bottom:6px; border-bottom:1px solid #e5e7eb; color:#111827; font-weight:700; }
+.doc h2 .n { font-family:-apple-system,system-ui,sans-serif; font-size:13px; color:#b45309; margin-right:10px; letter-spacing:.08em; vertical-align:3px; }
+.doc h3 { font-family:Georgia,serif; font-size:17px; margin:18px 0 4px; color:#111827; }
+.doc p { margin:6px 0 0; }
+.doc .lede { color:#6b7280; font-size:14px; margin-top:-2px; }
+.doc .tt { width:100%; border-collapse:collapse; margin-top:8px; }
+.doc .tt td { padding:12px 0; border-bottom:1px solid #f0f1f3; vertical-align:top; }
+.doc .tt td.tl { text-align:right; white-space:nowrap; padding-left:10px; font-weight:700; font-size:14px; }
+.doc .tt small { color:#6b7280; font-weight:500; }
+.doc .tline { margin-top:6px; }
+.doc .tbar, .doc .dl { position:relative; display:block; height:6px; background:linear-gradient(90deg,#eef0f3 0,#eef0f3 30%,#e4e7eb 30%,#e4e7eb 70%,#eef0f3 70%); border-radius:3px; }
+.doc .tbar i, .doc .dl i { position:absolute; top:-4px; width:14px; height:14px; margin-left:-7px; border-radius:7px; background:#b45309; box-shadow:0 0 0 3px #fff; }
+.doc .ends { display:flex; justify-content:space-between; font-size:12px; color:#9ca3af; margin-top:3px; }
+.doc .tdesc { font-size:14px; color:#374151; margin-top:4px; }
+.doc .mk { border:1px solid #e5e7eb; border-radius:12px; padding:14px 16px; margin-top:12px; }
+.doc .mkh { font-family:Georgia,serif; font-size:19px; font-weight:700; color:#111827; display:flex; gap:10px; align-items:baseline; }
+.doc .mkh span { font-family:-apple-system,system-ui,sans-serif; font-size:13px; color:#b45309; }
+.doc dl { margin:10px 0 0; }
+.doc dt { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#b45309; font-weight:700; margin-top:8px; }
+.doc dd { margin:2px 0 0; font-size:15px; }
+.doc .src { font-size:12px; color:#9ca3af; margin-top:10px; }
+.doc .dm { padding:14px 0; border-bottom:1px solid #f0f1f3; }
+.doc .dmh { font-size:16px; }
+.doc .dsc { display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:center; font-size:12px; color:#6b7280; margin:8px 0 4px; }
+.doc .dm p { font-size:15px; color:#374151; }
+.doc .two ul, .doc .tips { padding-left:18px; margin:6px 0 0; }
+.doc li { margin-top:8px; font-size:15px; }
+.doc .warn { margin-top:20px; padding:12px 14px; border-radius:10px; background:#fff7ed; border:1px solid #fed7aa; font-size:14px; }
+.doc details.ax { margin-top:10px; border:1px solid #e5e7eb; border-radius:10px; padding:10px 14px; }
+.doc details.ax > summary { font-weight:700; cursor:pointer; }
+.doc details.ax p { font-size:14px; color:#374151; }
+.doc .fr { display:grid; grid-template-columns:1.4fr 1fr auto; gap:10px; align-items:center; font-size:14px; padding:6px 0; }
+.doc .fl { font-size:12px; color:#6b7280; white-space:nowrap; }
+.doc .acts { display:grid; gap:10px; margin-top:24px; }
+.doc .btn { background:#111827; color:#fff; border:0; box-shadow:none; font-family:-apple-system,system-ui,sans-serif; font-weight:700; font-size:16px; letter-spacing:0; border-radius:12px; }
+.doc .btn.ghost { background:#fff; color:#111827; border:1px solid #d1d5db; }
+.doc .care { margin-top:20px; background:#f4f5f7; border:0; border-radius:10px; font-size:14px; padding:12px 14px; }
+.doc .box { background:#fafafa; border:1px solid #e5e7eb; box-shadow:none; border-radius:12px; color:#1d2330; }
+.doc .box .d, .doc b.d { font-family:Georgia,serif; font-weight:700; letter-spacing:0; font-size:18px !important; }
+.doc .bar { border:0; background:#eef0f3; height:8px; }
+.doc .bar > i { background:#b45309; }
+.doc .fct { border-top:1px solid #eef0f3; }
+.doc svg { color:#1d2330; }
+@media print {
+  body { padding:0 !important; background:#fff; }
+  .nav, .acts, .toast { display:none !important; }
+  .doc { box-shadow:none; margin:0; padding:0; }
+  .doc h2 { break-after:avoid; }
+  .doc .mk, .doc .dm, .doc .box { break-inside:avoid; }
+}
 .foot { text-align: center; font-size: 12px; color: var(--muted); padding: 20px 16px 0; }
 </style>
 </head>
@@ -129,7 +186,7 @@ details.det[open] > summary::after { content: ' ▴'; }
 <div class="wrap" id="app"></div>
 <nav class="nav" id="nav" aria-label="Sections"></nav>
 <script>
-var APPVER = '2026.12.03-20';
+var APPVER = '2026.12.03-22';
 /* ================= DONNÉES ================= */
 var TRAITS = {
   N: { name: 'Sensibilité émotionnelle', low: 'Calme', high: 'Réactif(ve)', hi: "Tu ressens les choses avec intensité : les tensions, les imprévus et les inquiétudes te touchent vite, et tu les vis pleinement.", mid: "Tes émotions réagissent aux événements sans te submerger la plupart du temps.", lo: "Tu gardes ton calme dans la plupart des situations : peu de choses te déstabilisent durablement." },
@@ -492,8 +549,8 @@ try { var raw = localStorage.getItem(LKEY); if (raw) { var o = JSON.parse(raw); 
 function save() { try { localStorage.setItem(LKEY, JSON.stringify(ST)); } catch (e) {} }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function g(s) {
-  if (ST.g !== 'f') return s.replace(/\((e|se|ne|ve|ète)\)/g, '');
-  return s.replace(/x\(se\)/g, 'se').replace(/r\(se\)/g, 'se').replace(/f\(ve\)/g, 've').replace(/et\(ète\)/g, 'ète').replace(/\(e\)/g, 'e').replace(/\(se\)/g, 'se').replace(/\(ne\)/g, 'ne');
+  if (ST.g !== 'f') return s.replace(/\((e|se|ne|ve|ète|trice)\)/g, '');
+  return s.replace(/eur\(trice\)/g, 'rice').replace(/x\(se\)/g, 'se').replace(/r\(se\)/g, 'se').replace(/f\(ve\)/g, 've').replace(/et\(ète\)/g, 'ète').replace(/\(e\)/g, 'e').replace(/\(se\)/g, 'se').replace(/\(ne\)/g, 'ne');
 }
 function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2200); }
 function applyTheme() { document.body.className = (ST.theme !== 'atelier' ? 't-' + ST.theme : '') + (ST.big ? ' big' : '') + (ST.run ? ' insess' : ''); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = getComputedStyle(document.body).getPropertyValue('--hero').trim() || '#111111'; }
@@ -892,49 +949,173 @@ function portraitHTML() {
   h += M.map(function (x, i) { var m = x.m; return '<div class="box mq"><div class="row"><span class="num ' + (i === 0 ? 'now' : 'ok') + '">' + (i + 1) + '</span><b class="d" style="font-size:21px;line-height:1.1">' + esc(g(m[2])) + '</b></div><p class="txt" style="margin-top:10px">' + esc(g(m[5])) + '</p><div class="mqk"><p><b>Au quotidien.</b> ' + esc(g(m[6])) + '</p><p><b>Ta force.</b> ' + esc(g(m[7])) + '</p><p><b>Ta vigilance.</b> ' + esc(g(m[8])) + '</p></div><p class="muted" style="font-size:12px;margin:8px 0 0">' + m[1].map(function (c) { return esc(cite(c[0])); }).join(' · ') + '</p></div>'; }).join('');
   return h;
 }
-function report() {
-  var h = '<div class="hero"><small>TON RAPPORT</small><h1 class="d">TON <span>PORTRAIT</span></h1><p>Ce que tes réponses disent de toi. Une description, pas un diagnostic.</p></div><div class="sec">';
-  var ts = Object.keys(TRAITS).filter(function (t) { return traitScore(t) !== null; });
-  if (!ts.length) return h + '<div class="box"><p class="txt">Ton portrait se débloque quand les 3 sessions de personnalité sont terminées (' + [0, 1, 2].filter(sessDone).length + ' / 3 pour l’instant). Chaque trait a besoin de toutes ses questions pour être fiable.</p><button class="btn" style="margin-top:12px" data-tab="home">CONTINUER</button></div></div>';
-  var nm = ST.name ? esc(ST.name) + ', ' : '';
-  var A = analyse(), full = ts.length === 6;
-  var PH = full ? portraitHTML() : null;
-  var kt = A.key.text; if (nm) kt = kt.charAt(0).toLowerCase() + kt.slice(1);
-  var resume = '<div class="box" style="margin-top:14px"><b class="d" style="font-size:22px">' + (PH ? 'TRAIT PAR TRAIT' : 'EN RÉSUMÉ, TU ES…') + '</b>' + A.lines.map(function (l) { return '<p class="txt" style="margin-top:8px">' + esc(l) + '</p>'; }).join('') + (A.flat ? '<p class="muted" style="font-size:14px;margin:10px 0 0">' + g('Tes scores sortent peu de la moyenne. Soit tu es réellement nuancé(e) sur ces points, soit tu as souvent hésité : dans ce cas, le portrait est moins tranché qu’il pourrait l’être.') + '</p>' : '') + (!full ? '<p class="muted" style="font-size:14px;margin:10px 0 0">Portrait partiel : termine les 3 sessions pour l’ensemble des traits.</p>' : '') + '</div>';
-  if (PH) h += PH; else {
-  h += '<div class="key"><small>TA CLÉ</small><p>' + nm + esc(kt) + '</p><div style="font-size:13px;margin-top:8px;opacity:.85">' + esc(A.key.why) + '</div></div>';
-  h += resume; }
-  var fs = A.facets.filter(function (o) { return o.inf; }), dist = '';
-  fs.sort(function (a, b) { return Math.abs(b.z) - Math.abs(a.z); });
-  if (fs.length) { var h0 = h; h = ''; h += '<div class="box"><b class="d" style="font-size:22px">CE QUI TE DISTINGUE LE PLUS</b>'; fs.slice(0, 5).forEach(function (o) { var F = FACETS[o.f], s = stat(o.f, o.x); h += '<div class="fct"><span><b>' + esc(F[0]) + '</b><br>' + esc(fdesc(o.f, o.x)) + (s.p !== null ? '<br><small class="muted">' + pctTxt(s) + '</small>' : '') + '</span><span class="muted" style="white-space:nowrap">' + label(o.f, o.x) + '</span></div>'; }); h += '</div>'; dist = h; h = h0; }
-  h += proxHTML();
-  h += crossHTML();
-  h += lot34HTML();
-  var q0 = quality(); if (q0.length) h += '<div class="box" style="border-color:var(--acc2)"><b class="d" style="font-size:20px">À LIRE AVEC RECUL</b><p class="txt" style="margin-top:6px;font-size:15px">' + esc(q0.join(' ; ')) + '.</p></div>';
-  h += '<details class="det"><summary class="d">TES CHIFFRES EN DÉTAIL</summary>' + (PH ? resume : '') + dist;
-  h += '<div class="box"><b class="d" style="font-size:22px">TES 6 GRANDS TRAITS</b><p class="muted" style="font-size:13px;margin:4px 0 0">Le point : ta position par rapport aux autres (au centre = la moyenne). La bande : la marge d’incertitude.</p>';
-  Object.keys(TRAITS).forEach(function (t) {
-    var x = traitScore(t), T = TRAITS[t];
-    h += '<div class="tr"><div class="h"><span>' + T.name + '</span><span class="muted">' + (x === null ? 'Pas encore mesuré' : label(t, x)) + '</span></div>';
-    if (x !== null) {
-      var s = stat(t, x), p, lo, hi;
-      if (s.p !== null) { p = s.p; lo = s.plo; hi = s.phi; } else { p = (x - 1) / 4 * 100; lo = p - 7; hi = p + 7; }
-      lo = Math.max(0, lo); hi = Math.min(100, hi);
-      h += '<div class="scale"><span class="band" style="left:' + lo + '%;width:' + (hi - lo) + '%"></span><span class="dot" style="left:calc(' + p + '% - 8px)"></span></div><div class="ends"><span>' + g(T.low) + '</span><span>' + g(T.high) + '</span></div>';
-      h += '<div class="muted" style="font-size:12px;margin-top:2px">' + (s.p !== null ? 'Repère : ' + pctTxt(s) + '.' : 'Pas de repère publié : position sur l’échelle de 1 à 5.') + '</div>';
-      h += '<details><summary>Voir les facettes</summary>';
-      Object.keys(FACETS).filter(function (f) { return f[0] === t; }).forEach(function (f) { var y = facetScore(f); h += '<div class="fct"><span>' + esc(FACETS[f][0]) + '</span><span class="muted">' + (y === null ? '—' : label(f, y)) + '</span></div>'; });
-      h += '</details>';
-    }
-    h += '</div>';
+/* ================= BANQUE D'INTERPRÉTATION PAR FACETTE =================
+   Pour chaque facette et chaque pôle (haut / bas, au-delà du 70e ou en deçà du 30e centile) :
+   [comportement observable, force (ou ''), point de vigilance (ou ''), conseil pour ceux qui travaillent ou vivent avec toi] */
+var FB = {
+ N1: { hi: ["Tu anticipes ce qui peut mal tourner et tu y penses souvent.", "Une vigilance qui repère les risques avant les autres.", "Des inquiétudes qui peuvent tourner en boucle et te fatiguer.", "Donnez-lui de la visibilité sur ce qui l’attend : l’incertitude lui coûte."], lo: ["Tu te projettes sans t’inquiéter : l’avenir ne t’empêche pas de dormir.", "Une sérénité qui te laisse disponible pour agir.", "Sous-estimer certains risques, faute de s’en inquiéter.", "Pointez-lui clairement les risques : il/elle ne les cherchera pas spontanément."] },
+ N2: { hi: ["Tu réagis vite et fort quand quelque chose te contrarie.", "Tu dis clairement quand ça ne va pas.", "Des réactions à chaud que tu peux regretter.", "Laissez retomber la pression avant de discuter d’un désaccord."], lo: ["Il en faut beaucoup pour t’agacer : tu restes égal(e) d’humeur.", "Une patience qui apaise les situations tendues.", "Laisser passer des choses qui mériteraient d’être dites.", "Ne prenez pas son calme pour de l’indifférence : demandez-lui ce qu’il/elle pense."] },
+ N3: { hi: ["Les revers pèsent sur ton moral, parfois longtemps.", "Une lucidité sur ce qui ne va pas.", "Le découragement qui freine l’élan.", "Valorisez ses progrès : les encouragements comptent pour lui/elle."], lo: ["Ton moral est stable : les coups durs glissent sans t’abattre.", "Une capacité à rebondir vite.", "Minimiser tes propres coups de mou.", "Pensez à lui demander comment il/elle va : il/elle ne le dira pas toujours."] },
+ N4: { hi: ["Le regard des autres te met mal à l’aise, surtout avec des inconnus.", "Une attention fine à l’image que tu donnes.", "Éviter des situations utiles par gêne.", "Intégrez-le/la progressivement plutôt que de le/la mettre en avant d’emblée."], lo: ["Tu es à l’aise face à des inconnus ou devant un groupe.", "Une aisance sociale qui ouvre les portes.", "Négliger la gêne que d’autres peuvent ressentir.", "Vous pouvez lui confier les prises de parole et les premiers contacts."] },
+ N5: { hi: ["Tu cèdes facilement aux envies du moment.", "Une vraie capacité à profiter.", "Les excès et les décisions sur un coup de tête.", "Évitez de le/la mettre face à des tentations au mauvais moment."], lo: ["Tes envies ne te gouvernent pas : tu tiens tes résolutions.", "Une maîtrise de soi solide.", "Te priver par excès de contrôle.", "Vous pouvez compter sur sa constance."] },
+ N6: { hi: ["Sous forte pression, tu peux te sentir débordé(e).", "Une conscience nette de tes limites.", "Perdre tes moyens dans l’urgence.", "Prévenez tôt, découpez les urgences en étapes claires."], lo: ["Sous pression, tu gardes tes moyens et ta lucidité.", "Le sang-froid dans l’urgence et la crise.", "Ne pas voir que d’autres, autour de toi, saturent.", "Confiez-lui les situations de crise : c’est là qu’il/elle est à son meilleur."] },
+ E1: { hi: ["Tu crées du lien très vite, avec chaleur.", "Tu mets les gens à l’aise et tu fédères.", "Donner ta confiance et ton temps à tout le monde.", "Prenez le temps du lien humain avec lui/elle : il/elle y est sensible."], lo: ["Tu prends ton temps avant de te lier.", "Des relations choisies et solides.", "Paraître distant(e) au premier abord.", "Ne forcez pas la proximité : laissez la relation se construire."] },
+ E2: { hi: ["Tu aimes être entouré(e), et les groupes te stimulent.", "L’énergie du collectif.", "Supporter mal la solitude ou le travail isolé.", "Associez-le/la aux moments collectifs."], lo: ["Tu préfères le petit comité aux grands groupes.", "Des échanges de qualité.", "T’épuiser dans les grands événements.", "Privilégiez les échanges en petit groupe ou en tête-à-tête."] },
+ E3: { hi: ["Tu prends naturellement la main et tu orientes le groupe.", "Le leadership et la capacité à faire avancer.", "Prendre trop de place, décider pour les autres.", "Laissez-lui de la marge de décision ; cadrez par les objectifs, pas par les détails."], lo: ["Tu laisses volontiers les autres mener.", "Un excellent équipier, sans lutte d’ego.", "Ne pas faire entendre tes idées.", "Sollicitez son avis directement : il/elle ne s’imposera pas."] },
+ E4: { hi: ["Tu vis à un rythme soutenu, toujours en mouvement.", "Une énergie qui abat beaucoup de travail.", "Oublier de récupérer.", "Donnez-lui du rythme et de la variété ; l’inaction l’use."], lo: ["Tu vis à un rythme posé.", "La régularité et le calme.", "Paraître lent(e) dans les environnements pressés.", "Évitez de multiplier les urgences inutiles."] },
+ E5: { hi: ["Tu recherches l’intensité, l’adrénaline, les défis.", "Le goût du défi et de l’action.", "Prendre des risques inutiles pour l’adrénaline.", "Proposez-lui des défis : la routine le/la démotive."], lo: ["Tu préfères le calme aux sensations fortes.", "La prudence physique.", "Fuir des expériences enrichissantes.", "Ne lui imposez pas l’intensité pour le plaisir."] },
+ E6: { hi: ["Tu es enthousiaste et ta bonne humeur se voit.", "Une énergie positive communicative.", "Ne pas laisser voir tes moments difficiles.", "Partagez ses enthousiasmes : c’est son carburant."], lo: ["Tu es sobre dans l’expression de ta joie.", "La retenue et le sérieux.", "Paraître moins impliqué(e) que tu ne l’es.", "Ne confondez pas sa sobriété avec un manque d’intérêt."] },
+ O1: { hi: ["Tu as un monde intérieur riche et tu imagines beaucoup.", "La créativité.", "Décrocher du concret.", "Laissez-lui de l’espace pour proposer des idées."], lo: ["Tu restes dans le concret ; la rêverie t’attire peu.", "Le réalisme et le pragmatisme.", "Passer à côté d’idées qui demandent de l’imagination.", "Parlez-lui concret : faits, exemples, résultats."] },
+ O2: { hi: ["L’art et la beauté te touchent profondément.", "La sensibilité esthétique.", "Les environnements froids te pèsent.", "Soignez le cadre et la forme : il/elle y est sensible."], lo: ["L’esthétique compte peu pour toi : c’est l’utile qui prime.", "Le pragmatisme.", "Négliger la forme quand elle compte pour les autres.", "Mettez en avant l’utilité plutôt que l’apparence."] },
+ O3: { hi: ["Tu ressens et identifies finement tes émotions.", "Une intelligence émotionnelle.", "Être très affecté(e) par l’ambiance.", "Parlez aussi du ressenti, pas seulement des faits."], lo: ["Tu t’attardes peu sur tes émotions.", "La stabilité et le recul.", "Passer à côté de signaux émotionnels.", "Dites clairement les choses : il/elle ne lira pas forcément entre les lignes."] },
+ O4: { hi: ["Tu as un fort besoin de nouveauté et de changement.", "L’adaptabilité et le goût d’apprendre.", "La routine t’use vite.", "Renouvelez ses missions régulièrement."], lo: ["Tu préfères le connu et les habitudes éprouvées.", "La constance et la fiabilité.", "Les changements imposés te coûtent.", "Annoncez les changements tôt et expliquez-les."] },
+ O5: { hi: ["Tu aimes réfléchir aux idées et aux concepts.", "La profondeur d’analyse.", "Trop théoriser avant d’agir.", "Argumentez : il/elle apprécie les raisonnements de fond."], lo: ["Tu préfères le pratique au théorique.", "L’efficacité concrète.", "Fermer trop vite des débats utiles.", "Allez droit au but, avec du concret."] },
+ A1: { hi: ["Tu fais confiance d’emblée aux gens.", "Une ouverture qui crée des liens.", "La naïveté face à ceux qui en profitent.", "Soyez fiable : sa confiance se gagne vite et se perd mal."], lo: ["Tu ne fais pas confiance d’emblée : tu observes et tu vérifies.", "La lucidité sur les intentions des autres.", "Freiner des relations qui mériteraient ta confiance.", "Prouvez par les actes plutôt que par les mots."] },
+ A2: { hi: ["Tu ne manipules pas et tu ne triches pas.", "L’intégrité.", "", "Soyez franc avec lui/elle : il/elle l’est avec vous."], lo: ["Tu reconnais pouvoir utiliser les autres ou contourner les règles à ton avantage.", "Le sens tactique.", "Une réputation qui peut en souffrir.", "Fixez des règles claires et des contrôles."] },
+ A3: { hi: ["Tu te rends disponible pour aider.", "La générosité.", "T’oublier au profit des autres.", "Remerciez-le/la, et veillez à ce qu’il/elle ne s’épuise pas pour les autres."], lo: ["Tu protèges ton temps et tes priorités.", "Savoir dire non.", "Paraître peu disponible.", "Demandez clairement : il/elle aide quand c’est explicite."] },
+ A4: { hi: ["Tu cherches l’apaisement et tu évites l’affrontement.", "La diplomatie.", "Éviter des conflits nécessaires.", "Créez un cadre où le désaccord est bienvenu : il/elle ne l’exprimera pas sinon."], lo: ["Tu n’as pas peur de l’affrontement.", "La fermeté.", "Blesser sans le vouloir.", "Acceptez qu’il/elle conteste : c’est rarement personnel."] },
+ A5: { hi: ["Tu restes discret(ète) sur tes réussites.", "L’humilité.", "Que ta valeur passe inaperçue.", "Mettez en avant ses réussites à sa place."], lo: ["Tu connais ta valeur et tu ne joues pas les modestes.", "La confiance en soi.", "Être perçu(e) comme orgueilleux(se).", "Reconnaissez ses réussites : la reconnaissance le/la motive."] },
+ A6: { hi: ["La détresse des autres te touche beaucoup.", "La compassion.", "Absorber la peine des autres.", "Ne lui confiez pas seul(e) les situations humaines lourdes."], lo: ["Tu gardes la tête froide face aux malheurs des autres.", "Le recul dans les situations humaines difficiles.", "Paraître dur(e).", "Expliquez-lui l’impact humain d’une décision."] },
+ C1: { hi: ["Tu te sens capable et tu sais comment arriver au résultat.", "La confiance dans l’action.", "Surestimer ce que tu peux absorber.", "Confiez-lui des responsabilités réelles."], lo: ["Tu doutes parfois de tes capacités.", "Une humilité qui pousse à apprendre.", "Te sous-estimer.", "Encouragez-le/la sur des objectifs atteignables."] },
+ C2: { hi: ["Tout a sa place : tu es très ordonné(e).", "L’organisation.", "L’agacement face au désordre des autres.", "Respectez son organisation."], lo: ["Tu es à l’aise dans un certain désordre.", "La souplesse.", "Perdre du temps à chercher.", "Donnez-lui des outils simples, pas des procédures lourdes."] },
+ C3: { hi: ["Tu tiens tes engagements, coûte que coûte.", "La fiabilité.", "Te sentir obligé(e) même quand ce n’est plus raisonnable.", "Comptez sur sa parole ; évitez de lui faire porter des promesses intenables."], lo: ["Tu t’autorises à revoir tes engagements.", "La flexibilité.", "Une fiabilité perçue comme variable.", "Formalisez les engagements importants."] },
+ C4: { hi: ["Tu vises haut et tu travailles dur pour y arriver.", "L’ambition et l’exigence.", "L’impatience envers ceux qui vont moins vite.", "Fixez-lui des objectifs ambitieux."], lo: ["Tu te contentes de ce qui suffit.", "L’équilibre de vie.", "Paraître peu impliqué(e).", "Expliquez pourquoi un effort supplémentaire compte."] },
+ C5: { hi: ["Tu termines ce que tu commences, même sans envie.", "L’autodiscipline.", "Te forcer au-delà du raisonnable.", "Donnez-lui un objectif et laissez-le/la dérouler."], lo: ["Tu as du mal à t’y mettre sans envie.", "Tu suis ton énergie.", "La procrastination.", "Aidez-le/la avec des échéances courtes."] },
+ C6: { hi: ["Tu réfléchis longuement avant d’agir.", "La prudence et la qualité de décision.", "La lenteur face à l’urgence.", "Laissez-lui le temps de peser."], lo: ["Tu décides vite et tu agis.", "La réactivité.", "Les décisions prises trop vite.", "Proposez-lui un temps de vérification pour les décisions qui engagent."] },
+ H1: { hi: ["Tu restes authentique, sans flatterie calculée.", "La sincérité.", "Manquer parfois de diplomatie.", "Attendez de lui/d’elle de la franchise."], lo: ["Tu sais flatter et dire ce que l’autre veut entendre.", "L’habileté relationnelle.", "Un manque de sincérité perçu.", "Fiez-vous aux actes plus qu’aux compliments."] },
+ H2: { hi: ["Tu joues réglo, même sans témoin.", "L’intégrité.", "", "Vous pouvez lui confier des responsabilités sensibles."], lo: ["Tu reconnais tenter ta chance si c’est sans risque.", "Le sens de l’opportunité.", "Des choix que d’autres jugeraient limites.", "Posez des règles claires."] },
+ H3: { hi: ["Le luxe et le statut te laissent indifférent(e).", "Des motivations profondes, pas matérielles.", "", "Motivez-le/la par le sens, pas par les avantages."], lo: ["L’argent, le confort et le statut te motivent.", "Un moteur clair.", "Faire passer la rémunération avant le sens.", "Soyez clair sur la rémunération et l’évolution."] },
+ H4: { hi: ["Tu te vois comme quelqu’un d’ordinaire.", "La simplicité.", "", "Valorisez-le/la : il/elle ne le fera pas."], lo: ["Tu te sais plus capable que la moyenne et tu aimes être remarqué(e).", "L’assurance.", "Agacer ceux qui y voient de la vanité.", "Donnez-lui de la visibilité."] }
+};
+/* domaines de fonctionnement : [titre, facettes [code, sens vers le pôle de droite], pôle gauche, pôle droit, phrases d'ouverture bas / milieu / haut] */
+var DOM = [
+ ['Face à la pression', [['N6', -1], ['N1', -1], ['N3', -1], ['N2', -1]], 'Sensible', 'Résistant', ['La pression te touche plus que la moyenne : elle mérite d’être gérée activement.', 'Tu gères la pression comme la plupart des gens, avec des hauts et des bas.', 'Tu résistes nettement mieux que la moyenne à la pression et aux coups durs.']],
+ ['Relations et contact', [['E1', 1], ['E2', 1], ['N4', -1], ['A1', 1]], 'Réservé', 'Ouvert', ['Tu es plutôt réservé(e) : tu choisis tes relations et tu prends ton temps.', 'Tu alternes facilement ouverture et réserve selon les personnes.', 'Tu vas vers les autres avec une aisance nettement au-dessus de la moyenne.']],
+ ['Leadership et influence', [['E3', 1], ['C1', 1], ['N6', -1], ['E4', 1]], 'Contributeur', 'Meneur', ['Tu es plus à l’aise en contributeur qu’en meneur.', 'Tu peux mener quand la situation l’exige, sans le rechercher.', 'Tu as un profil de meneur : tu prends la main et les autres te suivent.']],
+ ['Style de relation au conflit', [['A4', 1], ['A1', 1], ['A6', 1], ['H1', 1]], 'Direct', 'Conciliant', ['Ton style est direct : tu préfères dire les choses quitte à créer des frictions.', 'Tu sais être conciliant(e) ou ferme selon l’enjeu.', 'Ton style est conciliant : tu cherches l’accord et tu ménages les autres.']],
+ ['Prise de décision', [['C6', 1], ['N5', -1], ['O5', 1]], 'Rapide', 'Réfléchie', ['Tu décides vite et à l’instinct.', 'Tu alternes décisions rapides et décisions pesées selon l’enjeu.', 'Tu pèses tes décisions et tu prends le temps de réfléchir.']],
+ ['Organisation et exécution', [['C2', 1], ['C5', 1], ['C3', 1], ['C4', 1]], 'Souple', 'Structuré', ['Tu fonctionnes plutôt à l’envie et à l’improvisation.', 'Tu sais t’organiser quand c’est nécessaire.', 'Tu es nettement plus structuré(e) et discipliné(e) que la moyenne.']],
+ ['Changement et nouveauté', [['O4', 1], ['E5', 1], ['O1', 1], ['O2', 1]], 'Stabilité', 'Nouveauté', ['Tu préfères la stabilité et ce qui a fait ses preuves.', 'Tu acceptes le changement quand il a du sens.', 'Tu recherches activement le changement et la nouveauté.']],
+ ['Ambition et reconnaissance', [['C4', 1], ['H3', -1], ['H4', -1], ['A5', -1]], 'Discrétion', 'Reconnaissance', ['La réussite visible et le statut comptent peu pour toi.', 'Tu concilies ambition et discrétion.', 'Tu as une ambition assumée et tu tiens à ce que ta valeur soit reconnue.']]
+];
+function poleOf(f) { var x = facetScore(f); if (x === null) return null; var z = stat(f, x).z; if (f === 'H2' && x > 3.25) z = Math.min(z, 0); return z >= HI ? 'hi' : z <= -HI ? 'lo' : null; }
+/* ================= SYNTHÈSE RÉDIGÉE (tempérament, façon d'agir, rapport aux autres, moteurs, au fond) ================= */
+function tLv(t) { var x = traitScore(t); if (x === null) return null; if (t === 'H') return x >= 3.6 ? 'hi' : x <= 2.4 ? 'lo' : 'mid'; var z = stat(t, x).z; return z >= HI ? 'hi' : z <= -HI ? 'lo' : 'mid'; }
+function pr(s) { var f = ST.g === 'f'; return g(s).replace(/il\/elle/g, f ? 'elle' : 'il').replace(/le\/la/g, f ? 'la' : 'le').replace(/lui\/d’elle/g, f ? 'd’elle' : 'de lui').replace(/lui\/elle/g, f ? 'elle' : 'lui'); }
+function noDot(s) { return s.replace(/[.\s]+$/, ''); }
+function facetPoles(t) { return Object.keys(FACETS).filter(function (f) { return f[0] === t; }).map(function (f) { var x = facetScore(f); if (x === null) return null; var z = stat(f, x).z; if (f === 'H2' && x > 3.25) z = Math.min(z, 0); var p = z >= HI ? 'hi' : z <= -HI ? 'lo' : null; return p ? { f: f, p: p, z: z } : null; }).filter(Boolean).sort(function (a, b) { return Math.abs(b.z) - Math.abs(a.z); }); }
+function nuance(traits, used) {
+  var out = [];
+  traits.forEach(function (t) {
+    var P = facetPoles(t), hi = P.filter(function (o) { return o.p === 'hi'; })[0], lo = P.filter(function (o) { return o.p === 'lo'; })[0];
+    if (hi && lo && !used[hi.f] && !used[lo.f]) { used[hi.f] = used[lo.f] = 1; out.push((out.length ? 'Autre nuance : ' : 'Avec une nuance de taille : ') + lc(noDot(FB[hi.f].hi[0])) + ', mais ' + lc(noDot(FB[lo.f].lo[0])) + '.'); }
   });
-  h += '</div>';
-  var q = quality();
-  h += '<div class="box"><b class="d" style="font-size:22px">FIABILITÉ</b><p class="txt" style="margin-top:6px;font-size:15px">' + (q.length ? 'Confiance réduite : ' + q.join(', ') + '. Tu peux refaire une session à tête reposée.' : 'Aucun signal d’alerte dans tes réponses.') + '</p>' + crossReliability().map(function (x) { return '<p class="txt" style="margin-top:8px;font-size:15px">' + esc(x) + '</p>'; }).join('') + '<p class="txt muted" style="margin-top:8px;font-size:14px">Comparaison : 320 000 personnes ayant répondu aux mêmes questions en anglais (États-Unis, Kajonius &amp; Johnson, 2019). Repère solide mais approximatif : pas de normes françaises, ni séparées par sexe ou par âge. Honnêteté-Humilité : pas de repère, position brute.</p></div>';
-  h += '</details>';
-  h += '<div class="box"><b class="d" style="font-size:22px">ALLER PLUS LOIN AVEC CLAUDE</b><p class="txt muted" style="margin-top:6px;font-size:15px">Copie tes résultats, puis colle-les dans Claude : il rédigera un portrait détaillé à partir de tes scores, selon les règles de Myself.</p><button class="btn small" style="margin-top:10px" data-claude="1">COPIER POUR CLAUDE</button></div>';
-  h += '<div class="box"><b class="d" style="font-size:22px">CE QU’ON NE SAIT PAS ENCORE</b><p class="txt muted" style="margin-top:6px;font-size:15px">Tes émotions, tes relations, tes forces et ton sens de la vie' + (ST.mode === 'proches' && (ST.prox || []).length < 3 ? ', ainsi que le regard réel de tes proches (dès 3 réponses)' : '') + ' : ces modules arrivent.</p></div>';
-  h += '<div class="care" style="margin-top:14px"><b>Prendre soin de soi.</b> Ce rapport décrit, il ne diagnostique rien. Si tu traverses une période difficile, parles-en à un proche ou à un professionnel. En cas de détresse : 3114, 24 h/24, gratuit.</div></div>';
+  var rest = [];
+  traits.forEach(function (t) { facetPoles(t).forEach(function (o) { if (!used[o.f]) rest.push(o); }); });
+  rest.sort(function (a, b) { return Math.abs(b.z) - Math.abs(a.z); });
+  var pick = rest.slice(0, 2); pick.forEach(function (o) { used[o.f] = 1; });
+  if (pick.length) { var cs = (out.length ? 'Par ailleurs, ' : 'Concrètement, ') + pick.map(function (o) { return lc(noDot(FB[o.f][o.p][0])); }).join(', et ') + '.'; if (out.length) out.push(cs); else out.unshift(cs); }
+  return out.join(' ');
+}
+var TEMP = {
+ 'hi-lo': "Ton tempérament est celui d’un(e) extraverti(e) stable : ton énergie est tournée vers l’extérieur, et ton humeur encaisse les secousses sans vaciller. Tu vas vers les gens et vers l’action avec une assurance tranquille ; là où d’autres hésitent ou s’inquiètent, toi, tu avances. C’est un tempérament qui rassure et qui entraîne.",
+ 'hi-mid': "Ton énergie est tournée vers l’extérieur : les gens, l’action et le mouvement te nourrissent. Ton humeur suit le cours des choses, sans excès ni dans un sens ni dans l’autre.",
+ 'hi-hi': "Ton tempérament est intense et expressif : tu vis tout fort, les bons moments comme les contrariétés, et ça se voit. Tu as besoin des autres et de l’action, et tes émotions sont autant un moteur qu’une source de fatigue.",
+ 'mid-lo': "Ton tempérament est stable et équilibré : tu peux aller vers les autres comme te mettre en retrait, et ton humeur reste égale. Peu de choses te font perdre ton équilibre.",
+ 'mid-mid': "Ton tempérament est équilibré, sans dominante tranchée : tu t’adaptes au contexte, plus ouvert(e) ici, plus réservé(e) là, avec des émotions dans la norme.",
+ 'mid-hi': "Ton tempérament est sensible : tu ressens les choses plus intensément que la moyenne, même si tu ne le montres pas toujours. Ton énergie sociale varie selon les contextes.",
+ 'lo-lo': "Ton tempérament est calme et intérieur : tu n’as besoin ni de beaucoup de monde ni d’agitation, et peu de choses te déstabilisent. Ta force est une stabilité tranquille.",
+ 'lo-mid': "Ton énergie est plutôt tournée vers l’intérieur : tu recharges tes batteries au calme et tu choisis tes moments sociaux. Tes émotions restent dans la norme.",
+ 'lo-hi': "Ton tempérament est réservé et sensible : tu vis beaucoup de choses à l’intérieur, tu ressens fort, et le monde extérieur peut te coûter de l’énergie. Le calme et les relations choisies te protègent."
+};
+var ACTI = {
+ 'hi-hi': "Dans ta façon d’agir, tu réunis deux qualités qui vont rarement ensemble : l’ouverture au neuf et la rigueur pour le concrétiser. Tu imagines, tu testes, puis tu structures.",
+ 'hi-mid': "Dans ta façon d’agir, tu es fiable et structuré(e) : quand tu t’engages, tu vas au bout, avec méthode. La nouveauté t’intéresse quand elle sert un but.",
+ 'hi-lo': "Dans ta façon d’agir, tu es un(e) réalisateur(trice) : concret(ète), organisé(e), discipliné(e). Tu fais confiance à ce qui marche, et tu l’exécutes bien.",
+ 'mid-hi': "Dans ta façon d’agir, tu es curieux(se) et ouvert(e) au neuf, avec juste assez d’organisation pour mener tes projets sans t’y enfermer.",
+ 'mid-mid': "Dans ta façon d’agir, tu trouves un équilibre entre organisation et souplesse, entre habitudes et nouveauté.",
+ 'mid-lo': "Dans ta façon d’agir, tu es pragmatique : tu privilégies le concret et ce qui a fait ses preuves, avec une organisation adaptée aux besoins.",
+ 'lo-hi': "Dans ta façon d’agir, tu es un esprit libre : les idées et la nouveauté t’attirent bien plus que les plans et les procédures.",
+ 'lo-mid': "Dans ta façon d’agir, tu fonctionnes à l’énergie et à l’envie plus qu’au planning.",
+ 'lo-lo': "Dans ta façon d’agir, tu vis au présent, sans chercher à tout planifier ni à tout réinventer."
+};
+var RELA = {
+ 'hi-hi': "Avec les autres, tu es bienveillant(e) et sincère : tu cherches l’accord, tu aides, et tu ne joues pas de rôle.",
+ 'hi-mid': "Avec les autres, tu es plutôt conciliant(e) : tu cherches l’accord et tu prends soin des relations.",
+ 'hi-lo': "Avec les autres, tu es arrangeant(e) et attentionné(e), tout en assumant ton ambition et ton goût de la reconnaissance.",
+ 'mid-hi': "Avec les autres, tu es juste et authentique : ni complaisant(e), ni dur(e).",
+ 'mid-mid': "Avec les autres, tu sais être conciliant(e) ou ferme selon l’enjeu.",
+ 'mid-lo': "Avec les autres, tu sais défendre tes intérêts, et tu assumes ton envie de réussir et d’être reconnu(e).",
+ 'lo-hi': "Avec les autres, tu es direct(e) et franc(he) : tu dis ce que tu penses, sans calcul.",
+ 'lo-mid': "Avec les autres, tu es direct(e) et tu défends tes positions.",
+ 'lo-lo': "Avec les autres, tu es affirmé(e) et compétitif(ve) : tu joues pour gagner."
+};
+function synthesis() {
+  var L = {}; TR.forEach(function (t) { L[t] = tLv(t); }); if (TR.some(function (t) { return L[t] === null; })) return null;
+  var used = {}, P = [];
+  P.push(['Ton tempérament', pr(TEMP[L.E + '-' + L.N]) + ' ' + pr(nuance(['E', 'N'], used))]);
+  P.push(['Ta façon d’agir', pr(ACTI[L.C + '-' + L.O]) + ' ' + pr(nuance(['C', 'O'], used))]);
+  P.push(['Ton rapport aux autres', pr(RELA[L.A + '-' + L.H]) + ' ' + pr(nuance(['A', 'H'], used))]);
+  var mv = [], V = valueScores(), N = needScores(), J = jobMatches();
+  if (V) { var tv = Object.keys(VNAME).filter(function (v) { return V[v] !== null; }).sort(function (a, b) { return V[b] - V[a]; }); mv.push('Ce qui compte le plus pour toi, c’est ' + g(VNAME[tv[0]][1]) + ', puis ' + g(VNAME[tv[1]][1]) + ' ; ' + g(VNAME[tv[tv.length - 1]][1]) + ' passe nettement après.'); }
+  if (J && !J.flat) mv.push('Dans le travail, tu es attiré(e) par ' + J.code.order.slice(0, 2).map(function (t) { return g(RNAME[t][1]); }).join(', et par ') + '.');
+  if (N) { var low = [['A', 'ta liberté de choix'], ['L', 'tes liens avec les autres'], ['C', 'ton sentiment de compétence']].filter(function (x) { return N[x[0] + 'F'] !== null && N[x[0] + 'F'] >= 3.5; }); if (low.length) mv.push('En ce moment, ' + low.map(function (x) { return x[1]; }).join(' et ') + (low.length > 1 ? ' semblent' : ' semble') + ' mis(es) à l’épreuve.'); }
+  var gaps = []; Object.keys(FACETS).forEach(function (f) { var s = ST.ans['S-' + f], y = facetScore(f); if (s > 0 && y !== null && Math.abs(s - y) >= 2) gaps.push({ f: f, d: s - y }); });
+  if (gaps.length >= 2) { gaps.sort(function (a, b) { return Math.abs(b.d) - Math.abs(a.d); }); mv.push('Tu aimerais surtout tendre davantage vers « ' + gaps.slice(0, 2).map(function (o) { return lc(g(BP['S-' + o.f][o.d > 0 ? 1 : 0])); }).join(' » et « ') + ' » : c’est là que se trouve ton chantier personnel.'); }
+  if (mv.length) P.push(['Ce qui te met en mouvement', pr(mv.join(' '))]);
+  var M = markers(); if (M.length) { var m = M[0].m; P.push(['Au fond', pr(m[3] + ' C’est ce qui fait ta force : ' + lc(noDot(m[7])) + '. Et c’est aussi ce qui demande de la vigilance : ' + lc(noDot(m[8])).replace(/ : /g, ', ') + '.')]); }
+  return P;
+}
+/* ================= RAPPORT : FORMAT DOCUMENT PROFESSIONNEL ================= */
+function domains() {
+  var usedF = {};
+  return DOM.map(function (d) {
+    var zs = [], poles = [];
+    d[1].forEach(function (c) { var x = facetScore(c[0]); if (x === null) return; var z = stat(c[0], x).z; zs.push(z * c[1]); var p = poleOf(c[0]); if (p) poles.push({ f: c[0], p: p, z: z }); });
+    if (zs.length < 3) return null; var cz = mean(zs), lv = cz >= 0.45 ? 2 : cz <= -0.45 ? 0 : 1;
+    poles.sort(function (a, b) { return Math.abs(b.z) - Math.abs(a.z); });
+    var sg = {}; d[1].forEach(function (c) { sg[c[0]] = c[1]; }); var dirs = poles.map(function (o) { return o.z * sg[o.f] > 0 ? 1 : -1; });
+    var mixed = lv === 1 && dirs.indexOf(1) >= 0 && dirs.indexOf(-1) >= 0;
+    var fresh = poles.filter(function (o) { return !usedF[o.f]; }); if (fresh.length < 2) fresh = poles; fresh = fresh.slice(0, 3); fresh.forEach(function (o) { usedF[o.f] = 1; });
+    var open = mixed ? 'Sur ce plan, ton profil est contrasté : deux tendances opposées coexistent.' : d[4][lv];
+    return { t: d[0], left: d[2], right: d[3], pos: Phi(cz) * 100, txt: pr(open) + ' ' + fresh.map(function (o) { return pr(FB[o.f][o.p][0]); }).join(' ') };
+  }).filter(Boolean);
+}
+function allPoles() { var o = []; Object.keys(FB).forEach(function (f) { var p = poleOf(f); if (p) o.push({ f: f, p: p, z: Math.abs(stat(f, facetScore(f)).z) }); }); return o.sort(function (a, b) { return b.z - a.z; }); }
+function report() {
+  var ts = TR.filter(function (t) { return traitScore(t) !== null; });
+  if (ts.length < 6) return '<div class="hero"><small>TON RAPPORT</small><h1 class="d">TON <span>PORTRAIT</span></h1></div><div class="sec"><div class="box"><p class="txt">Ton rapport se débloque quand les 3 sessions de personnalité sont terminées (' + [0, 1, 2].filter(sessDone).length + ' / 3 pour l’instant). Chaque trait a besoin de toutes ses questions pour être fiable.</p><button class="btn" style="margin-top:12px" data-tab="home">CONTINUER</button></div></div>';
+  var nmRaw = ST.name || '', q = quality(), nAns = Object.keys(ST.ans).filter(function (k) { return ST.ans[k] > 0; }).length;
+  var dt = new Date(ST.doneAt || Date.now()).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  var h = '<div class="doc"><div class="cover"><div class="eyebrow">MYSELF · RAPPORT DE PERSONNALITÉ</div><h1>' + (nmRaw ? esc(nmRaw) : 'Ton portrait') + '</h1><div class="meta">' + dt + ' · ' + nAns + ' réponses · ' + (q.length ? 'fiabilité à nuancer' : 'fiabilité bonne') + (ST.mode === 'proches' ? ' · ' + (ST.prox || []).length + ' proche(s)' : '') + '</div></div>';
+  var n = 0, ch = function (title) { n++; return '<h2><span class="n">' + (n < 10 ? '0' + n : n) + '</span>' + title + '</h2>'; };
+  /* synthèse */
+  var S = synthesis(), M = markers();
+  if (M.length) h += '<blockquote class="clef">' + esc((nmRaw ? nmRaw + ', ' + lc(pr(M[0].m[3])) : pr(M[0].m[3]))) + '</blockquote>';
+  h += ch('Synthèse');
+  if (S) h += S.map(function (p) { return '<h3>' + p[0] + '</h3><p>' + esc(p[1]) + '</p>'; }).join('');
+  /* profil */
+  h += ch('Ton profil') + '<p class="lede">Tes six grands traits, comparés à 320 000 personnes. Le centre correspond à la moyenne.</p>' + radar();
+  h += '<table class="tt">' + TR.map(function (t) { var x = traitScore(t), s = stat(t, x), p = s.p === null ? (x - 1) / 4 * 100 : s.p, L = tLv(t), T = TRAITS[t]; return '<tr><td><b>' + T.name + '</b><div class="tline"><span class="tbar"><i style="left:' + p + '%"></i></span></div><div class="ends"><span>' + g(T.low) + '</span><span>' + g(T.high) + '</span></div><div class="tdesc">' + esc(pr(T[L])) + '</div></td><td class="tl">' + label(t, x) + (s.p !== null ? '<br><small>' + Math.round(s.p) + 'e centile</small>' : '<br><small>sans repère</small>') + '</td></tr>'; }).join('') + '</table>';
+  /* marqueurs */
+  if (M.length) { h += ch('Ce qui te distingue') + '<p class="lede">Les combinaisons de traits les plus nettes de ton profil, celles qu’on retrouve rarement ensemble.</p>'; h += M.map(function (x, i) { var m = x.m; return '<div class="mk"><div class="mkh"><span>' + (i + 1) + '</span>' + esc(pr(m[2])) + '</div><p>' + esc(pr(m[5])) + '</p><dl><dt>Au quotidien</dt><dd>' + esc(pr(m[6])) + '</dd><dt>Ta force</dt><dd>' + esc(pr(m[7])) + '</dd><dt>Ta vigilance</dt><dd>' + esc(pr(m[8])) + '</dd></dl><div class="src">' + m[1].map(function (c) { return esc(cite(c[0])); }).join(' · ') + '</div></div>'; }).join(''); }
+  /* fonctionnement */
+  h += ch('Ton fonctionnement') + '<p class="lede">Huit domaines de la vie quotidienne et professionnelle, analysés à partir de tes facettes.</p>' + domains().map(function (d) { return '<div class="dm"><div class="dmh"><b>' + d.t + '</b></div><div class="dsc"><span>' + d.left + '</span><span class="dl"><i style="left:' + d.pos + '%"></i></span><span>' + d.right + '</span></div><p>' + esc(d.txt) + '</p></div>'; }).join('');
+  /* forces / vigilances / conseils */
+  var AP = allPoles(), F = AP.filter(function (o) { return FB[o.f][o.p][1]; }).slice(0, 6), V = AP.filter(function (o) { return FB[o.f][o.p][2]; }).slice(0, 5), C = AP.filter(function (o) { return FB[o.f][o.p][3]; }).slice(0, 6);
+  h += ch('Forces et points de vigilance') + '<div class="two"><div><h3>Tes forces</h3><ul>' + F.map(function (o) { return '<li><b>' + esc(pr(noDot(FB[o.f][o.p][1]))) + '.</b> ' + esc(pr(FB[o.f][o.p][0])) + '</li>'; }).join('') + '</ul></div><div><h3>Tes points de vigilance</h3><ul>' + V.map(function (o) { return '<li>' + esc(pr(FB[o.f][o.p][2])) + '</li>'; }).join('') + '</ul></div></div>';
+  h += ch('Pour bien travailler ou vivre avec toi') + '<p class="lede">À transmettre à ton entourage, ton manager ou ton équipe.</p><ul class="tips">' + C.map(function (o) { return '<li>' + esc(pr(FB[o.f][o.p][3])) + '</li>'; }).join('') + '</ul>';
+  /* moteurs, regards */
+  var m34 = lot34HTML(); if (m34) h += ch('Tes moteurs') + m34;
+  var rg = proxHTML() + crossHTML(); if (rg) h += ch('Regards croisés') + '<p class="lede">Ce que tes autres réponses' + ((ST.prox || []).length >= 3 ? ' et tes proches' : '') + ' confirment ou nuancent.</p>' + rg;
+  if (q.length) h += '<div class="warn"><b>À lire avec recul :</b> ' + esc(q.join(' ; ')) + '.</div>';
+  /* annexes */
+  var A = analyse();
+  h += ch('Annexes') + '<details class="ax"><summary>Tes 33 facettes</summary>' + TR.map(function (t) { return '<h3>' + TRAITS[t].name + '</h3>' + Object.keys(FACETS).filter(function (f) { return f[0] === t; }).map(function (f) { var y = facetScore(f), s = y === null ? null : stat(f, y); return '<div class="fr"><span>' + esc(FACETS[f][0]) + '</span><span class="dl sm"><i style="left:' + (s === null ? 50 : s.p === null ? (y - 1) / 4 * 100 : s.p) + '%"></i></span><span class="fl">' + (y === null ? '—' : label(f, y)) + '</span></div>'; }).join(''); }).join('') + '</details>';
+  h += '<details class="ax"><summary>Méthode et fiabilité</summary><p>Questions de personnalité : IPIP-NEO-120 (Johnson, 2014) et IPIP-HEXACO (Ashton, Lee &amp; Goldberg, 2007), domaine public, traduites pour Myself. Comparaison : 320 128 personnes ayant répondu aux mêmes questions en anglais (États-Unis ; Kajonius &amp; Johnson, 2019). Repère solide mais approximatif : pas de normes françaises, ni séparées par sexe ou par âge. Honnêteté-Humilité : pas de repère, position sur l’échelle. Les marqueurs et domaines sont des règles d’interprétation propres à Myself, construites sur ces scores.</p>' + (q.length ? '<p><b>Signaux :</b> ' + esc(q.join(' ; ')) + '.</p>' : '<p>Aucun signal d’alerte dans tes réponses.</p>') + crossReliability().map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</details>';
+  h += '<details class="ax"><summary>Lecture trait par trait</summary>' + A.lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</details>';
+  h += '<div class="acts"><button class="btn" data-print="1">EXPORTER EN PDF</button><button class="btn ghost" data-claude="1">COPIER POUR CLAUDE</button></div>';
+  h += '<div class="care"><b>Prendre soin de soi.</b> Ce rapport décrit une personnalité, il ne pose aucun diagnostic. Si tu traverses une période difficile, parles-en à un proche ou à un professionnel. En cas de détresse : 3114, 24 h/24, gratuit.</div></div>';
   return h;
 }
 var THEMES = [['atelier', 'Atelier', ['#FFFDF8', '#111111', '#FDE68A', '#FF7A1A']], ['nuit', 'Nuit', ['#0B0E13', '#E9EDF3', '#D4F53C', '#7DD3FC']], ['ocean', 'Océan', ['#F2F7FA', '#0F2A3D', '#9FD8E8', '#1F7A99']], ['rose', 'Corail', ['#FFF7F5', '#2A1420', '#FFC4B8', '#D9486B']]];
@@ -1000,6 +1181,7 @@ document.addEventListener('click', function (ev) {
   if (d.pxshare) { share('Mon code Myself pour toi : ' + PX.code + '\nColle-le dans Myself > Parcours > Ajouter une réponse reçue.', '✓ Code copié'); return; }
   if (d.pxcopy) { copy(PX.code, '✓ Code copié'); return; }
   if (d.mode) { ST.mode = d.mode; save(); route(); toast(d.mode === 'proches' ? 'Mode : avec tes proches' : 'Mode : seul'); return; }
+  if (d.print) { document.querySelectorAll('details').forEach(function (x) { x.open = true; }); setTimeout(function () { window.print(); }, 100); return; }
   if (d.claude) { copy(claudeText(), '✓ Copié : colle-le dans Claude'); return; }
   if (d['export']) { copy(JSON.stringify(ST), '✓ Sauvegarde copiée : garde-la dans une note'); return; }
   if (d['import']) { var t = window.prompt('Colle ta sauvegarde Myself :'); if (!t) return; try { var o = JSON.parse(t); if (!o || !o.ans) throw 0; var base = { v: 1, ans: {}, times: {}, tab: 'home', run: null, theme: 'atelier', big: false, name: '', g: 'm' }; for (var k2 in o) base[k2] = o[k2]; ST = base; ST.run = null; save(); route(); toast('✓ Sauvegarde restaurée'); } catch (e) { toast('Sauvegarde non reconnue'); } return; }
