@@ -117,7 +117,7 @@ body.insess .toast { bottom: auto; top: calc(env(safe-area-inset-top) + 74px); }
 <div class="wrap" id="app"></div>
 <nav class="nav" id="nav" aria-label="Sections"></nav>
 <script>
-var APPVER = '2026.12.03-12';
+var APPVER = '2026.12.03-14';
 /* ================= DONNÉES ================= */
 var TRAITS = {
   N: { name: 'Sensibilité émotionnelle', low: 'Calme', high: 'Réactif(ve)', hi: "Tu ressens les choses avec intensité : les tensions, les imprévus et les inquiétudes te touchent vite, et tu les vis pleinement.", mid: "Tes émotions réagissent aux événements sans te submerger la plupart du temps.", lo: "Tu gardes ton calme dans la plupart des situations : peu de choses te déstabilisent durablement." },
@@ -470,6 +470,75 @@ function analyse() {
   var sd = Math.sqrt(zs.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / (zs.length || 1));
   return { key: key, lines: lines, facets: facets, flat: zs.length > 20 && sd < 0.45, sd: sd };
 }
+/* ================= RAPPORT CROISÉ =================
+   Compare, trait par trait, la base (ce que tu es, avec repère) aux autres regards :
+   M image imaginée (mêmes 5 phrases que la base → comparaison directe), P description imaginée (pôles),
+   C actes des 30 derniers jours, F choix forcés (classement ipsatif), S idéal (par facette), X contexte, recontrôle, franchise.
+   Questions exploratoires : on ne signale que les écarts nets, formulés comme des pistes. */
+function mean(a) { return a.length ? a.reduce(function (x, y) { return x + y; }, 0) / a.length : null; }
+function keyed(c, a) { return ITEM[c].key > 0 ? a : 6 - a; }
+function cross() {
+  var R = { sure: [], blind: [], ideal: [], keep: [], ctx: [], refl: [], stab: null, fcRho: null, fr: franchise(), any: false };
+  var fcs = fcScores(), fcOrder = TR.filter(function (t) { return fcs[t] !== null; }).sort(function (a, b) { return fcs[b] - fcs[a]; });
+  var dz = {}; TR.forEach(function (t) { var x = traitScore(t); dz[t] = x === null ? null : stat(t, x).z; });
+  var dOrder = TR.filter(function (t) { return dz[t] !== null; }).sort(function (a, b) { return dz[b] - dz[a]; });
+  if (fcOrder.length === 6 && dOrder.length === 6) { var d2 = 0; TR.forEach(function (t) { var r1 = fcOrder.indexOf(t), r2 = dOrder.indexOf(t); d2 += (r1 - r2) * (r1 - r2); }); R.fcRho = 1 - 6 * d2 / (6 * 35); }
+  TR.forEach(function (t) {
+    if (dz[t] === null) return;
+    var T = TRAITS[t], hiW = g(T.high).toLowerCase(), loW = g(T.low).toLowerCase(), D = dz[t] >= HI ? 1 : dz[t] <= -HI ? -1 : 0, agree = 0, contra = [];
+    /* M : mêmes phrases, vues « par les autres » selon toi */
+    var mc = META.filter(function (c) { return c[0] === t; }), mv = [], dv = [];
+    mc.forEach(function (c) { var a = ST.ans['M-' + c], b = ST.ans[c]; if (a > 0 && b > 0) { mv.push(keyed(c, a)); dv.push(keyed(c, b)); } });
+    if (mv.length >= 4) { R.any = true; var dm = mean(mv) - mean(dv);
+      if (Math.abs(dm) < 0.6) { if (D) agree++; }
+      else if (Math.abs(dm) >= 1) contra.push('Tu penses que ceux qui te connaissent te trouvent plus ' + (dm > 0 ? hiW : loW) + ' que tu ne te vois toi-même (' + T.name.toLowerCase() + ', écart de ' + Math.abs(dm).toFixed(1).replace('.', ',') + (Math.abs(dm) >= 2 ? ' points' : ' point') + ' sur 5).'); }
+    /* P : description en deux pôles */
+    var p = ST.ans['P-' + t]; if (p > 0) { R.any = true; var pd = p >= 4 ? 1 : p <= 2 ? -1 : 0; if (D && pd === D) agree++; else if (D && pd === -D) contra.push('Tu imagines qu’on te décrit plutôt comme « ' + g(BP['P-' + t][pd > 0 ? 1 : 0]).toLowerCase() + ' », alors que tes réponses disent l’inverse.'); }
+    /* C : actes récents */
+    var cv = []; Object.keys(CB).filter(function (k) { return k.indexOf('C-' + t) === 0; }).forEach(function (k) { var v = ST.ans[k]; if (!(v > 0)) return; var pts = k === 'C-H-1' ? ({ 3: 3, 2: 1.5, 1: 0 })[v] : v - 1; cv.push(CB[k][1] > 0 ? pts : 3 - pts); });
+    if (cv.length >= 2) { R.any = true; var ci = 1 + 4 * mean(cv) / 3, cd = ci >= 3.67 ? 1 : ci <= 2.33 ? -1 : 0; if (D && cd === D) agree++; else if (D && cd === -D) contra.push('Tes actes des 30 derniers jours vont plutôt dans le sens « ' + (cd > 0 ? hiW : loW) + ' » sur ce trait (' + T.name.toLowerCase() + '), à l’inverse de tes réponses. À relativiser : ça dépend aussi des occasions que tu as eues.'); }
+    /* F : choix forcés (classement) */
+    if (fcOrder.length === 6) { R.any = true; var fr = fcOrder.indexOf(t), fd = fr <= 1 ? 1 : fr >= 4 ? -1 : 0, dr = dOrder.indexOf(t), dd = dr <= 1 ? 1 : dr >= 4 ? -1 : 0;
+      if (dd && fd === dd && D === dd) agree++; else if (dd && fd === -dd) contra.push('Quand tu dois choisir entre deux qualités, ' + T.name.toLowerCase() + ' arrive ' + (fd > 0 ? 'parmi tes premiers choix' : 'parmi tes derniers choix') + ', alors que dans tes réponses classiques ce trait est ' + (dd > 0 ? 'parmi tes plus forts' : 'parmi tes plus faibles') + '.'); }
+    if (D && agree >= 2 && !contra.length) R.sure.push(g(T[D > 0 ? 'hi' : 'lo']) + ' (' + T.name + ' : confirmé par ' + agree + ' autres regards.)');
+    contra.forEach(function (c) { R.blind.push(c); });
+  });
+  /* idéal : écart par facette */
+  var gaps = [];
+  Object.keys(FACETS).forEach(function (f) { var s = ST.ans['S-' + f], y = facetScore(f); if (!(s > 0) || y === null) return; R.any = true; gaps.push({ f: f, gap: s - y, y: y }); });
+  gaps.filter(function (o) { return Math.abs(o.gap) >= 1.5; }).sort(function (a, b) { return Math.abs(b.gap) - Math.abs(a.gap); }).slice(0, 4).forEach(function (o) { R.ideal.push(FACETS[o.f][0] + ' : tu aimerais tendre nettement plus vers « ' + g(BP['S-' + o.f][o.gap > 0 ? 1 : 0]) + ' » que tu ne le fais aujourd’hui.'); });
+  gaps.filter(function (o) { return Math.abs(o.gap) < 0.5 && Math.abs(stat(o.f, o.y).z) >= VHI && !({ A2: 1, C3: 1, H1: 1, H2: 1 })[o.f]; }).slice(0, 3).forEach(function (o) { R.keep.push(FACETS[o.f][0] + ' : ' + lc(fdesc(o.f, o.y)) + ', et tu ne voudrais pas que ça change.'); });
+  /* contexte */
+  [['E3', 'tu prends les choses en main'], ['N2', 'tu t’agaces facilement']].forEach(function (x) {
+    var c = { T: 'au travail', F: 'en famille', A: 'entre amis' }, v = {}; Object.keys(c).forEach(function (k) { var a = ST.ans['X-' + x[0] + '-' + k]; if (a > 0) v[k] = a; });
+    var ks = Object.keys(v); if (ks.length < 2) return; R.any = true; ks.sort(function (a, b) { return v[b] - v[a]; }); var hi = ks[0], lo = ks[ks.length - 1];
+    if (v[hi] - v[lo] >= 2) R.ctx.push(x[1].charAt(0).toUpperCase() + x[1].slice(1) + ' surtout ' + c[hi] + ' (' + v[hi] + '/5), beaucoup moins ' + c[lo] + ' (' + v[lo] + '/5).');
+  });
+  /* réflexes */
+  Object.keys(TB).forEach(function (k) { var a = ST.ans[k]; if (a > 0) { R.any = true; R.refl.push([TB[k][0], TB[k][1][a - 1]]); } });
+  /* recontrôle */
+  var rd = []; RETEST.forEach(function (c) { var a = ST.ans['RT-' + c], b = ST.ans[c]; if (a > 0 && b > 0) rd.push(Math.abs(a - b)); }); if (rd.length >= 8) R.stab = mean(rd);
+  return R;
+}
+function crossHTML() {
+  var R = cross(); if (!R.any) return '';
+  var box = function (title, sub, items) { return items.length ? '<div class="box"><b class="d" style="font-size:22px">' + title + '</b>' + (sub ? '<p class="muted" style="font-size:13px;margin:4px 0 0">' + sub + '</p>' : '') + items.map(function (x) { return '<p class="txt" style="margin-top:10px">' + x + '</p>'; }).join('') + '</div>' : ''; };
+  var h = '';
+  h += box('CE QUI EST SÛR', 'Ce que tes différents regards confirment ensemble.', R.sure.map(esc));
+  h += box('TES ANGLES MORTS POSSIBLES', ST.mode === 'proches' ? 'Des pistes, pas des verdicts : le regard de tes proches pourra les confirmer.' : 'Des pistes, pas des verdicts : là où tes regards se contredisent.', R.blind.map(esc));
+  if (!R.blind.length && R.sure.length) h += box('TES ANGLES MORTS POSSIBLES', '', ['Aucune contradiction nette entre tes regards : ton image de toi semble cohérente.']);
+  h += box('TOI ET TON IDÉAL', 'Les plus grands écarts entre ce que tu es et ce que tu aimerais être.', R.ideal.map(esc).concat(R.keep.map(esc)));
+  h += box('SELON LE CONTEXTE', '', R.ctx.map(esc));
+  if (R.refl.length) h += '<div class="box"><b class="d" style="font-size:22px">TES RÉFLEXES</b><p class="muted" style="font-size:13px;margin:4px 0 0">Tes choix dans les scénarios (aucun n’est meilleur qu’un autre).</p>' + R.refl.map(function (r) { return '<div class="fct"><span>' + esc(r[0]) + '<br><b>' + esc(r[1]) + '</b></span></div>'; }).join('') + '</div>';
+  return h;
+}
+function crossReliability() {
+  var R = cross(), out = [];
+  if (R.fr !== null) out.push('Franchise : ' + (R.fr >= 4 ? 'tu as souvent approuvé des phrases quasiment fausses pour tout le monde. Tes réponses sont peut-être un peu embellies : lis ce portrait avec recul.' : R.fr >= 3.25 ? 'légère tendance à te présenter sous un bon jour, dans la normale.' : 'tu ne t’embellis pas : bon signe pour la fiabilité.'));
+  if (R.fcRho !== null) out.push('Choix forcés : ' + (R.fcRho >= 0.6 ? 'ils confirment l’ordre de tes traits.' : R.fcRho >= 0.2 ? 'ils confirment en partie l’ordre de tes traits.' : 'ils donnent un ordre de tes traits assez différent de tes réponses classiques (voir angles morts).'));
+  if (R.stab !== null) out.push('Recontrôle à 7 jours : ' + (R.stab <= 0.5 ? 'réponses très stables.' : R.stab <= 1 ? 'réponses assez stables.' : 'réponses peu stables : ton état du moment a pu peser sur tes résultats.'));
+  return out;
+}
 function report() {
   var h = '<div class="hero"><small>TON RAPPORT</small><h1 class="d">TON <span>PORTRAIT</span></h1><p>Ce que tes réponses disent de toi. Une description, pas un diagnostic.</p></div><div class="sec">';
   var ts = Object.keys(TRAITS).filter(function (t) { return traitScore(t) !== null; });
@@ -485,6 +554,7 @@ function report() {
   var fs = A.facets.filter(function (o) { return o.inf; });
   fs.sort(function (a, b) { return Math.abs(b.z) - Math.abs(a.z); });
   if (fs.length) { h += '<div class="box"><b class="d" style="font-size:22px">CE QUI TE DISTINGUE LE PLUS</b>'; fs.slice(0, 5).forEach(function (o) { var F = FACETS[o.f], s = stat(o.f, o.x); h += '<div class="fct"><span><b>' + esc(F[0]) + '</b><br>' + esc(fdesc(o.f, o.x)) + (s.p !== null ? '<br><small class="muted">' + pctTxt(s) + '</small>' : '') + '</span><span class="muted" style="white-space:nowrap">' + label(o.f, o.x) + '</span></div>'; }); h += '</div>'; }
+  h += crossHTML();
   h += '<div class="box"><b class="d" style="font-size:22px">TES 6 GRANDS TRAITS</b><p class="muted" style="font-size:13px;margin:4px 0 0">Le point : ta position par rapport aux autres (au centre = la moyenne). La bande : la marge d’incertitude.</p>';
   Object.keys(TRAITS).forEach(function (t) {
     var x = traitScore(t), T = TRAITS[t];
@@ -503,9 +573,9 @@ function report() {
   });
   h += '</div>';
   var q = quality();
-  h += '<div class="box"><b class="d" style="font-size:22px">FIABILITÉ</b><p class="txt" style="margin-top:6px;font-size:15px">' + (q.length ? 'Confiance réduite : ' + q.join(', ') + '. Tu peux refaire une session à tête reposée.' : 'Aucun signal d’alerte dans tes réponses.') + '</p><p class="txt muted" style="margin-top:8px;font-size:14px">Comparaison : 320 000 personnes ayant répondu aux mêmes questions en anglais (États-Unis, Kajonius &amp; Johnson, 2019). Repère solide mais approximatif : pas de normes françaises, ni séparées par sexe ou par âge. Honnêteté-Humilité : pas de repère, position brute.</p></div>';
+  h += '<div class="box"><b class="d" style="font-size:22px">FIABILITÉ</b><p class="txt" style="margin-top:6px;font-size:15px">' + (q.length ? 'Confiance réduite : ' + q.join(', ') + '. Tu peux refaire une session à tête reposée.' : 'Aucun signal d’alerte dans tes réponses.') + '</p>' + crossReliability().map(function (x) { return '<p class="txt" style="margin-top:8px;font-size:15px">' + esc(x) + '</p>'; }).join('') + '<p class="txt muted" style="margin-top:8px;font-size:14px">Comparaison : 320 000 personnes ayant répondu aux mêmes questions en anglais (États-Unis, Kajonius &amp; Johnson, 2019). Repère solide mais approximatif : pas de normes françaises, ni séparées par sexe ou par âge. Honnêteté-Humilité : pas de repère, position brute.</p></div>';
   h += '<div class="box"><b class="d" style="font-size:22px">ALLER PLUS LOIN AVEC CLAUDE</b><p class="txt muted" style="margin-top:6px;font-size:15px">Copie tes résultats, puis colle-les dans Claude : il rédigera un portrait détaillé à partir de tes scores, selon les règles de Myself.</p><button class="btn small" style="margin-top:10px" data-claude="1">COPIER POUR CLAUDE</button></div>';
-  h += '<div class="box"><b class="d" style="font-size:22px">CE QU’ON NE SAIT PAS ENCORE</b><p class="txt muted" style="margin-top:6px;font-size:15px">Tes valeurs, tes intérêts, tes émotions, tes relations, et le regard de tes proches : ces modules arrivent. Pour l’instant, ce portrait repose uniquement sur ce que tu déclares.</p></div>';
+  h += '<div class="box"><b class="d" style="font-size:22px">CE QU’ON NE SAIT PAS ENCORE</b><p class="txt muted" style="margin-top:6px;font-size:15px">Tes valeurs, tes intérêts, tes émotions et tes relations' + (ST.mode === 'proches' ? ', ainsi que le regard réel de tes proches' : '') + ' : ces modules arrivent.</p></div>';
   h += '<div class="care" style="margin-top:14px"><b>Prendre soin de soi.</b> Ce rapport décrit, il ne diagnostique rien. Si tu traverses une période difficile, parles-en à un proche ou à un professionnel. En cas de détresse : 3114, 24 h/24, gratuit.</div></div>';
   return h;
 }
@@ -543,6 +613,7 @@ function claudeText() {
   out.recontrole = {}; RETEST.forEach(function (c) { if (ans('RT-' + c)) out.recontrole[ITEM[c].text] = { premiere_fois: ans(c), sept_jours_apres: ans('RT-' + c) }; });
   var fcs = fcScores(); out.choix_forces_part_des_victoires = {}; TR.forEach(function (t) { out.choix_forces_part_des_victoires[TRAITS[t].name] = fcs[t] === null ? null : Math.round(fcs[t] * 100) / 100; });
   var fr = franchise(); out.franchise = fr === null ? null : { moyenne_1_5: Math.round(fr * 100) / 100, embellissement_probable: fr >= 4 };
+  var CR = cross(); out.analyse_croisee_app = { ce_qui_est_sur: CR.sure, angles_morts_possibles: CR.blind, ideal: CR.ideal.concat(CR.keep), contexte: CR.ctx, fiabilite: crossReliability() };
   out.mode = ST.mode || 'non choisi';
   return "Voici mes résultats à Myself, une appli de connaissance de soi (items IPIP-NEO-120 et IPIP-HEXACO, échelle de 1 à 5 ; centiles calculés par rapport à 320 128 répondants américains, Kajonius & Johnson 2019, repère approximatif, pas de normes françaises ; Honnêteté-Humilité sans repère). Rédige mon portrait en français, en me tutoyant, en 600 mots maximum : 1) une phrase « ta clé » ; 2) mes traits dominants et leurs nuances via les facettes ; 3) mes ressources et les situations qui me coûtent de l'énergie ; 4) ce que tu ne peux pas conclure. Règles strictes : aucune phrase qui pourrait s'appliquer à n'importe qui (effet Barnum) ; chaque affirmation doit s'appuyer sur un score précis que tu cites entre parenthèses ; exploite surtout les contrastes entre facettes d'un même trait et les combinaisons de traits ; Équité (H2) est presque toujours notée haut et n'a pas de repère : ne l'interprète que si elle est moyenne ou basse ; ne jamais poser de diagnostic ; utilise les niveaux et centiles fournis (repère américain approximatif, à présenter comme tel) plutôt que les scores bruts ; si le profil est peu tranché, dis-le au lieu de broder. Si les autres regards sont fournis (idéal, image imaginée, comportements, contexte, scénarios, recontrôle), croise-les avec les scores : signale ce qui converge (« ce qui est sûr ») et ce qui diverge (« angles morts possibles »), en rappelant que ces questions sont exploratoires.\n\n" + JSON.stringify(out, null, 1);
 }
