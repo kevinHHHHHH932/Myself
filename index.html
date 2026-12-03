@@ -54,6 +54,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .nav button { background: none; border: 0; border-radius: 16px; color: #E5E7EB; min-height: 60px; font-family: Anton, Impact, sans-serif; font-size: 11px; letter-spacing: .03em; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
 .nav button.on { background: var(--acc); color: #111; }
 .nav svg { width: 22px; height: 22px; }
+/* variantes de questions */
+.sess .q h2.sm { font-size: clamp(19px, 5.6vw, 26px); }
+.ab { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.ab div { border: 3px solid var(--ink); border-radius: 12px; padding: 8px 12px; background: var(--card); font-weight: 700; font-size: clamp(15px, 4.4vw, 18px); line-height: 1.25; display: flex; gap: 10px; align-items: center; }
+.ab b { flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--acc); color: #111; display: flex; align-items: center; justify-content: center; font-family: Anton, Impact, sans-serif; }
+.sess .opt.wrap { height: auto; min-height: 44px; padding: 8px 14px; font-size: 15px; line-height: 1.25; }
 /* session : tient pile dans l'écran visible (barre Safari comprise) */
 body.insess { padding: 0; }
 .sess { display: flex; flex-direction: column; height: 100vh; height: 100dvh; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); overflow: hidden; }
@@ -102,6 +108,7 @@ summary { font-weight: 700; font-size: 14px; color: var(--muted); cursor: pointe
 label.f { display: block; font-weight: 800; font-size: 14px; margin-bottom: 6px; }
 input.in { width: 100%; min-height: 48px; border: 3px solid var(--ink); border-radius: 12px; padding: 0 12px; font-size: 17px; background: var(--card); color: var(--ink); }
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 96px); background: #111; color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; z-index: 30; max-width: 90%; text-align: center; }
+body.insess .toast { bottom: auto; top: calc(env(safe-area-inset-top) + 74px); }
 .foot { text-align: center; font-size: 12px; color: var(--muted); padding: 20px 16px 0; }
 </style>
 </head>
@@ -109,7 +116,7 @@ input.in { width: 100%; min-height: 48px; border: 3px solid var(--ink); border-r
 <div class="wrap" id="app"></div>
 <nav class="nav" id="nav" aria-label="Sections"></nav>
 <script>
-var APPVER = '2026.12.03-8';
+var APPVER = '2026.12.03-10';
 /* ================= DONNÉES ================= */
 var TRAITS = {
   N: { name: 'Sensibilité émotionnelle', low: 'Calme', high: 'Réactif(ve)', hi: "Tu ressens les choses avec intensité : les tensions, les imprévus et les inquiétudes te touchent vite, et tu les vis pleinement.", mid: "Tes émotions réagissent aux événements sans te submerger la plupart du temps.", lo: "Tu gardes ton calme dans la plupart des situations : peu de choses te déstabilisent durablement." },
@@ -215,9 +222,66 @@ var ORDER = (function () {
 var SESS = [ORDER.slice(0, 44), ORDER.slice(44, 88), ORDER.slice(88)];
 SESS[1].splice(22, 0, 'Q-1');
 
+/* ================= LOT 2 : AUTRES FAÇONS DE TE QUESTIONNER (questions validées, Banque de questions) ================= */
+var BP = { /* [gauche, droite] ; droite = score élevé de la facette */
+  'S-N1': ["Qui reste serein(e) face à l'avenir", "Qui anticipe tout ce qui pourrait mal tourner"], 'S-N2': ["Qui met longtemps à s'énerver", "Qui exprime vite son mécontentement"], 'S-N3': ["Indulgent(e) envers soi-même", "Exigeant(e) envers soi-même, vite déçu(e) de soi"], 'S-N4': ["À l'aise avec tout le monde", "Réservé(e) avec les inconnus"], 'S-N5': ["Qui maîtrise ses envies", "Qui ne se prive pas de ses plaisirs"], 'S-N6': ["Détaché(e), que peu de choses atteignent", "Qui vit intensément les enjeux"],
+  'S-E1': ["Qui prend son temps pour créer des liens", "Qui crée des liens très vite"], 'S-E2': ["Qui aime le petit comité", "Qui aime les grands groupes"], 'S-E3': ["Qui laisse volontiers les autres mener", "Qui prend les commandes"], 'S-E4': ["Qui vit à un rythme posé", "Qui est toujours en mouvement"], 'S-E5': ["Qui aime le calme", "Qui aime les sensations fortes"], 'S-E6': ["Sobre dans l'expression de sa joie", "Enthousiaste et expansif(ve)"],
+  'S-O1': ["Ancré(e) dans le concret", "Qui a une grande vie imaginaire"], 'S-O2': ["Pragmatique, peu attiré(e) par l'art", "Très sensible à l'art et à la beauté"], 'S-O3': ["Qui s'attarde peu sur ses émotions", "Très à l'écoute de ses émotions"], 'S-O4': ["Attaché(e) à ses habitudes", "Avide de nouveauté"], 'S-O5': ["Tourné(e) vers le pratique", "Passionné(e) par les idées"],
+  'S-A1': ["Prudent(e) avant d'accorder sa confiance", "Confiant(e) d'emblée envers les autres"], 'S-A2': ["Qui sait défendre ses intérêts", "Qui fait passer l'équité avant ses intérêts"], 'S-A3': ["Qui protège son temps", "Toujours disponible pour aider"], 'S-A4': ["Qui dit franchement son désaccord", "Qui cherche toujours l'apaisement"], 'S-A5': ["Qui assume pleinement sa valeur", "Discret(ète) sur ses réussites"], 'S-A6': ["Qui garde la tête froide face aux malheurs des autres", "Très touché(e) par la détresse des autres"],
+  'S-C1': ["Qui avance en tâtonnant", "Qui sait toujours comment s'y prendre"], 'S-C2': ["À l'aise dans un certain désordre", "Très ordonné(e)"], 'S-C3': ["Qui s'autorise à revoir ses engagements", "Qui tient ses engagements coûte que coûte"], 'S-C4': ["Qui sait se contenter de ce qui suffit", "Très ambitieux(se)"], 'S-C5': ["Qui avance au gré de l'envie", "Très discipliné(e)"], 'S-C6': ["Qui décide vite, à l'instinct", "Qui réfléchit et pèse tout"],
+  'S-H1': ["Habile pour convaincre", "Qui dit les choses telles qu'elles sont"], 'S-H2': ["Qui sait contourner une règle quand elle est absurde", "Qui applique les règles même quand personne ne vérifie"], 'S-H3': ["Attiré(e) par le prestige et la réussite matérielle", "Indifférent(e) au luxe et au statut"], 'S-H4': ["Qui se sait plus capable que la moyenne", "Qui se voit comme tout le monde"],
+  'P-N': ["Calme et serein(e)", "Sensible et réactif(ve)"], 'P-E': ["Réservé(e) et posé(e)", "Sociable et énergique"], 'P-O': ["Concret(ète), attaché(e) à ce qui a fait ses preuves", "Curieux(se) et imaginatif(ve)"], 'P-A': ["Direct(e), qui ne se laisse pas faire", "Arrangeant(e), qui cherche l'accord"], 'P-C': ["Souple, qui improvise volontiers", "Organisé(e) et méthodique"], 'P-H': ["Qui aime être reconnu(e) et se mettre en avant", "Discret(ète) et désintéressé(e)"]
+};
+/* regard imaginé : les 30 questions du proche, posées à la personne (« ce que diraient ceux qui te connaissent ») */
+var META = ['N1-4', 'N2-1', 'N3-3', 'N4-1', 'N6-4', 'E1-1', 'E2-3', 'E3-1', 'E5-2', 'E6-4', 'O1-1', 'O2-2', 'O3-2', 'O4-1', 'O5-2', 'A1-1', 'A2-1', 'A3-1', 'A4-2', 'A6-2', 'C1-4', 'C2-4', 'C3-1', 'C5-4', 'C6-4', 'H1-1', 'H1-2', 'H2-1', 'H3-2', 'H4-3'];
+var CB = { /* comportements des 30 derniers jours : [texte, sens] */
+  'C-N-1': ["as-tu remis une décision à plus tard par peur de te tromper ?", 1], 'C-N-2': ["t'es-tu énervé(e) pour une chose qui, après coup, te semblait sans importance ?", 1], 'C-N-3': ["t'es-tu senti(e) dépassé(e) au point de ne plus savoir par où commencer ?", 1],
+  'C-E-1': ["as-tu proposé toi-même une sortie, un repas ou une activité à d'autres ?", 1], 'C-E-2': ["as-tu pris la parole en premier dans un groupe ?", 1], 'C-E-3': ["as-tu engagé la conversation avec quelqu'un que tu ne connaissais pas ?", 1],
+  'C-O-1': ["as-tu essayé une activité, un lieu ou une recette que tu ne connaissais pas ?", 1], 'C-O-2': ["as-tu lu, regardé ou écouté quelque chose pour apprendre, par pur plaisir ?", 1], 'C-O-3': ["as-tu changé ta façon habituelle de faire quelque chose, juste pour essayer ?", 1],
+  'C-A-1': ["as-tu rendu un service sans qu'on te le demande ?", 1], 'C-A-2': ["as-tu dit quelque chose de blessant pendant une dispute ?", -1], 'C-A-3': ["as-tu pris des nouvelles de quelqu'un qui traversait une période difficile ?", 1],
+  'C-C-1': ["as-tu remis au lendemain une tâche alors que tu avais le temps de la faire ?", -1], 'C-C-2': ["as-tu suivi jusqu'au bout une liste ou un planning que tu t'étais fixé ?", 1], 'C-C-3': ["es-tu arrivé(e) en retard à un rendez-vous ?", -1],
+  'C-H-1': ["quand une erreur était en ta faveur (monnaie, addition, facture), l'as-tu signalée ?", 1], 'C-H-2': ["as-tu acheté quelque chose surtout pour l'image que ça donne ?", -1], 'C-H-3': ["as-tu exagéré tes mérites pour impressionner quelqu'un ?", -1]
+};
+var XB = { 'X-E3-T': "Au travail, je prends les choses en main.", 'X-N2-F': "En famille, je m'agace facilement.", 'X-E3-A': "Entre amis, je prends les choses en main.", 'X-N2-T': "Au travail, je m'agace facilement.", 'X-E3-F': "En famille, je prends les choses en main.", 'X-N2-A': "Entre amis, je m'agace facilement." };
+var TB = {
+  'T-1': ["Il est 22 h. Tu découvres qu'un dossier important doit être rendu demain matin, et il n'est pas prêt.", ["Je m'y mets tout de suite, quitte à y passer la nuit", "Je fais au mieux en une heure et je préviens que ce sera incomplet", "Je dors et je me lève tôt pour le finir", "Je demande de l'aide ou un délai"]],
+  'T-2': ["Tu arrives à une soirée où tu ne connais que la personne qui invite, et elle est occupée.", ["J'aborde directement un groupe", "Je me rends utile pour m'intégrer", "J'attends qu'on vienne vers moi", "Je reste un moment puis je pars tôt"]],
+  'T-3': ["Ton organisation de travail habituelle change complètement du jour au lendemain.", ["J'y vois l'occasion d'essayer autre chose", "Je m'adapte sans trop y penser", "Je garde autant que possible ce qui marchait", "Je dis ce qui me gêne dans le changement"]],
+  'T-4': ["Quelqu'un de ton équipe s'attribue en réunion une idée qui vient de toi.", ["Je le reprends calmement sur le moment", "Je lui en parle seul à seul ensuite", "Je laisse couler, ce n'est pas important pour moi", "Je mets les choses au clair par écrit avec l'équipe"]],
+  'T-5': ["Tu as un samedi entièrement libre, sans aucune obligation.", ["Je planifie la journée pour en profiter au maximum", "J'avance sur ce qui traîne depuis longtemps", "Je me laisse porter selon l'envie", "Je me repose sans rien prévoir"]],
+  'T-6': ["On te propose un poste plus prestigieux et mieux payé, mais qui te laissera nettement moins de temps libre.", ["J'accepte, c'est une reconnaissance", "J'accepte pour l'argent, c'est le moment d'en profiter", "Je refuse, mon temps compte plus", "Je négocie moins d'heures avant de répondre"]]
+};
+var RETEST = ['N1-4', 'N2-1', 'E1-1', 'E3-1', 'O1-1', 'O4-1', 'A1-1', 'A3-1', 'C2-4', 'C5-4', 'H3-2', 'H4-3'];
+function rr(groups) { var out = [], n = Math.max.apply(null, groups.map(function (g0) { return g0.length; })); for (var i = 0; i < n; i++) groups.forEach(function (g0) { if (g0[i]) out.push(g0[i]); }); return out; }
+var TR = ['N', 'E', 'O', 'A', 'C', 'H'];
+SESS.push(rr(TR.map(function (t) { return Object.keys(BP).filter(function (k) { return k.indexOf('S-' + t) === 0; }); })));
+SESS.push(rr(TR.map(function (t) { return META.filter(function (c) { return c[0] === t; }).map(function (c) { return 'M-' + c; }); })).concat(TR.map(function (t) { return 'P-' + t; })));
+SESS.push(rr(TR.map(function (t) { return Object.keys(CB).filter(function (k) { return k.indexOf('C-' + t) === 0; }); })).concat(Object.keys(XB), Object.keys(TB)));
+SESS.push(RETEST.map(function (c) { return 'RT-' + c; }));
+var SMETA = [
+  { t: 'Personnalité · 1 / 3', d: 'Ce que tu es' }, { t: 'Personnalité · 2 / 3', d: 'Ce que tu es' }, { t: 'Personnalité · 3 / 3', d: 'Ce que tu es' },
+  { t: 'Ton idéal', d: 'Ce que tu aimerais être' }, { t: 'Ton image', d: 'Ce que les autres diraient de toi' }, { t: 'Tes actes', d: 'Ce que tu fais vraiment' },
+  { t: 'Recontrôle', d: '12 questions reposées 7 jours plus tard' }
+];
+var LAB_M = ['Ils ne le diraient pas du tout', 'Ils le diraient peu', 'Entre les deux', 'Ils le diraient assez', 'Ils le diraient tout à fait'];
+var LAB_F = [[1, '0 fois'], [2, '1 à 2 fois'], [3, '3 à 5 fois'], [4, '6 fois ou plus'], [-1, "Je n'en ai pas eu l'occasion"]];
+var LAB_FH = [[3, 'Toujours'], [2, 'Parfois'], [1, 'Jamais'], [-1, "Je n'en ai pas eu l'occasion"]];
+/* définition d'écran pour n'importe quelle question */
+function qdef(code) {
+  var p = code.split('-')[0], L5 = function (labs) { return labs.map(function (l, k) { return [k + 1, l]; }); };
+  if (code === 'Q-1') return { k: 'À quel point cette phrase te ressemble ?', text: VIG.text, opts: L5(LABELS) };
+  if (p === 'RT') return { k: 'À quel point cette phrase te ressemble ?', text: ITEM[code.slice(3)].text, opts: L5(LABELS) };
+  if (p === 'M') return { k: 'Ceux qui te connaissent bien diraient-ils ça de toi ?', text: ITEM[code.slice(2)].text, opts: L5(LAB_M) };
+  if (p === 'S' || p === 'P') { var b = BP[code]; return { k: p === 'S' ? 'Telle que tu aimerais être, plutôt…' : 'Ceux qui te connaissent bien te décriraient plutôt…', ab: [b[0], b[1]], opts: [[1, 'Tout à fait A'], [2, 'Plutôt A'], [3, 'Entre les deux'], [4, 'Plutôt B'], [5, 'Tout à fait B']] }; }
+  if (p === 'C') return { k: 'Au cours des 30 derniers jours, combien de fois…', text: CB[code][0], opts: code === 'C-H-1' ? LAB_FH : LAB_F, small: 1 };
+  if (p === 'X') return { k: 'À quel point cette phrase te ressemble ?', text: XB[code], opts: L5(LABELS).concat([[-1, 'Ne s’applique pas à moi']]), small: 1 };
+  if (p === 'T') return { k: 'Choisis la réaction qui te ressemble le plus (pas la meilleure).', text: TB[code][0], opts: TB[code][1].map(function (l, k) { return [k + 1, l]; }), small: 1, wrap: 1 };
+  return { k: 'À quel point cette phrase te ressemble ?', text: ITEM[code].text, opts: L5(LABELS) };
+}
+
 /* ================= ÉTAT ================= */
 var LKEY = 'myself-v1';
-var ST = { v: 1, ans: {}, times: {}, tab: 'home', run: null, theme: 'atelier', big: false, name: '', g: 'm' };
+var ST = { v: 1, ans: {}, times: {}, tab: 'home', run: null, theme: 'atelier', big: false, name: '', g: 'm', mode: null, doneAt: null };
 try { var raw = localStorage.getItem(LKEY); if (raw) { var o = JSON.parse(raw); for (var k in o) ST[k] = o[k]; } } catch (e) {}
 function save() { try { localStorage.setItem(LKEY, JSON.stringify(ST)); } catch (e) {} }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -264,30 +328,42 @@ function nav() {
   n.style.display = ST.run ? 'none' : 'grid';
   n.innerHTML = tabs.map(function (t) { return '<button type="button" data-tab="' + t[0] + '" class="' + (ST.tab === t[0] ? 'on' : '') + '"' + (ST.tab === t[0] ? ' aria-current="page"' : '') + '>' + ICON[t[0]] + t[1] + '</button>'; }).join('');
 }
-function nextSess() { for (var i = 0; i < 3; i++) if (!sessDone(i)) return i; return -1; }
+function retestOpen() { return ST.doneAt && Date.now() - ST.doneAt >= 7 * 864e5; }
+function nextSess() { for (var i = 0; i < 6; i++) if (!sessDone(i)) return i; if (retestOpen() && !sessDone(6)) return 6; return -1; }
 function home() {
-  var done = [0, 1, 2].filter(sessDone).length, nx = nextSess(), hello = ST.name ? 'Salut ' + esc(ST.name) : 'Salut';
-  var h = '<div class="hero"><small>MYSELF</small><h1 class="d">' + hello + '<span>.</span></h1><p>Découvre qui tu es vraiment. Pas qui tu voudrais être.</p></div>';
-  h += '<div class="sec"><div class="box"><div class="row" style="justify-content:space-between"><b class="d" style="font-size:20px">TON PARCOURS</b><span class="muted" style="font-weight:700">' + done + ' / 3 sessions</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(done / 3 * 100) + '%"></i></div>';
-  if (nx >= 0) { var c = sessCount(nx); h += '<p class="muted" style="margin:12px 0 4px;font-size:14px;font-weight:700">Prochaine session</p><div class="d" style="font-size:26px">PERSONNALITÉ · ' + (nx + 1) + ' / 3</div><p class="muted" style="margin:4px 0 12px;font-size:14px">' + SESS[nx].length + ' questions · environ 7 min' + (c ? ' · déjà ' + c + ' réponses' : '') + '</p><button class="btn" data-go="' + nx + '">' + (c ? 'CONTINUER' : 'COMMENCER') + '</button>'; }
-  else h += '<p style="margin:12px 0" class="txt">Module personnalité terminé. Ton portrait est prêt.</p><button class="btn" data-tab="rep">VOIR MON PORTRAIT</button>';
+  var all = [0, 1, 2, 3, 4, 5], done = all.filter(sessDone).length, nx = nextSess(), hello = ST.name ? 'Salut ' + esc(ST.name) : 'Salut';
+  var h = '<div class="hero"><small>MYSELF</small><h1 class="d">' + hello + '<span>.</span></h1><p>Découvre qui tu es vraiment. Pas qui tu voudrais être.</p></div><div class="sec">';
+  if (!ST.mode) {
+    h += '<div class="box"><b class="d" style="font-size:22px">COMMENT VEUX-TU FAIRE TON PARCOURS ?</b><p class="txt muted" style="margin-top:6px;font-size:15px">Tu pourras changer d’avis à tout moment dans Réglages.</p>';
+    h += '<button class="lnk" style="margin-top:12px" data-mode="seul"><span class="num ok">1</span><span><span class="w d">Seul(e)</span><small>Tu es la seule personne à répondre. Le rapport estime tes angles morts.</small></span></button>'.replace('Seul(e)', g('Seul(e)'));
+    h += '<button class="lnk" data-mode="proches"><span class="num ok">2</span><span><span class="w d">Avec mes proches</span><small>En plus, 3 proches ou plus répondent sur toi (anonyme). Le rapport confirme tes angles morts.</small></span></button></div>';
+  }
+  h += '<div class="box"><div class="row" style="justify-content:space-between"><b class="d" style="font-size:20px">TON PARCOURS</b><span class="muted" style="font-weight:700">' + done + ' / 6 sessions</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(done / 6 * 100) + '%"></i></div>';
+  if (nx >= 0) { var c = sessCount(nx); h += '<p class="muted" style="margin:12px 0 4px;font-size:14px;font-weight:700">Prochaine session</p><div class="d" style="font-size:26px">' + SMETA[nx].t.toUpperCase() + '</div><p class="muted" style="margin:4px 0 12px;font-size:14px">' + SMETA[nx].d + ' · ' + SESS[nx].length + ' questions · environ ' + Math.max(2, Math.round(SESS[nx].length / 6)) + ' min' + (c ? ' · déjà ' + c + ' réponses' : '') + '</p><button class="btn" data-go="' + nx + '">' + (c ? 'CONTINUER' : 'COMMENCER') + '</button>'; }
+  else h += '<p style="margin:12px 0" class="txt">Toutes les sessions disponibles sont faites.' + (ST.doneAt && !sessDone(6) ? ' Le recontrôle s’ouvrira 7 jours après ta session 3.' : '') + '</p>';
+  if ([0, 1, 2].every(sessDone)) h += '<button class="btn ghost" style="margin-top:10px" data-tab="rep">VOIR MON PORTRAIT</button>';
   h += '</div>';
   h += '<div class="box"><b class="d" style="font-size:20px">COMMENT ÇA MARCHE</b><p class="txt muted" style="margin-top:6px;font-size:15px">Une question à la fois. Réponds spontanément, comme tu es en général. Tu peux t’arrêter quand tu veux : tout est sauvegardé sur ton téléphone, rien ne part ailleurs.</p></div></div>';
   return h;
 }
+function sessBtn(i) { var d = sessDone(i), c = sessCount(i), now = !d && c > 0, lock = i === 6 && !retestOpen(); return '<' + (lock ? 'div' : 'button') + ' class="lnk"' + (lock ? ' style="opacity:.6"' : ' data-go="' + i + '"') + '><span class="num ' + (d ? 'ok' : now ? 'now' : '') + '">' + (d ? '✓' : i + 1) + '</span><span><span class="w d">' + SMETA[i].t + '</span><small>' + SMETA[i].d + ' · ' + SESS[i].length + ' questions' + (c && !d ? ' · ' + c + ' répondues' : '') + '</small></span><span class="tag">' + (d ? 'FAIT' : now ? 'EN COURS' : lock ? 'J+7' : Math.max(2, Math.round(SESS[i].length / 6)) + ' MIN') + '</span></' + (lock ? 'div' : 'button') + '>'; }
 function parcours() {
-  var h = '<div class="hero"><small>PARCOURS</small><h1 class="d">TES MODULES</h1><p>Le module personnalité est disponible. Les autres arrivent étape par étape.</p></div><div class="sec">';
-  h += '<b class="d t" style="display:block">PERSONNALITÉ</b>';
-  for (var i = 0; i < 3; i++) { var d = sessDone(i), c = sessCount(i), now = !d && c > 0; h += '<button class="lnk" data-go="' + i + '"><span class="num ' + (d ? 'ok' : now ? 'now' : '') + '">' + (d ? '✓' : i + 1) + '</span><span><span class="w d">Session ' + (i + 1) + '</span><small>' + SESS[i].length + ' questions' + (c && !d ? ' · ' + c + ' répondues' : '') + '</small></span><span class="tag">' + (d ? 'FAIT' : now ? 'EN COURS' : '7 MIN') + '</span></button>'; }
+  var h = '<div class="hero"><small>PARCOURS</small><h1 class="d">TES MODULES</h1><p>Mode : ' + (ST.mode === 'proches' ? 'avec tes proches' : ST.mode === 'seul' ? g('seul(e)') : 'pas encore choisi') + ' (modifiable dans Réglages).</p></div><div class="sec">';
+  h += '<b class="d t" style="display:block">PERSONNALITÉ</b>' + [0, 1, 2].map(sessBtn).join('');
+  h += '<b class="d t" style="display:block;margin-top:22px">TES AUTRES FACETTES</b><p class="muted" style="font-size:14px;margin:-4px 0 10px">Les mêmes traits, vus autrement : c’est le croisement de ces regards qui révèle tes angles morts.</p>' + [3, 4, 5, 6].map(sessBtn).join('');
   h += '<b class="d t" style="display:block;margin-top:22px">À VENIR</b>';
-  MODULES.slice(1).forEach(function (m) { h += '<div class="lnk" style="opacity:.75"><span class="num">·</span><span><span class="w d">' + esc(m.name) + '</span><small>' + esc(m.sub) + '</small></span><span class="tag">BIENTÔT</span></div>'; });
+  var soon = [['Tes choix forcés', 'Entre deux qualités, laquelle est vraiment toi ?'], ['Ta franchise', 'Mesure de la tendance à embellir ses réponses']];
+  if (ST.mode === 'proches') soon.push(['Le regard de tes proches', '30 questions pour 3 proches ou plus, anonyme']);
+  soon = soon.concat([['Ce qui compte pour toi', 'Valeurs, besoins, dilemmes'], ["Ce qui t'attire", 'Activités, métiers, travail idéal'], ['Tes émotions et tes relations', 'Ressentir, exprimer, aimer, décider'], ['Module complémentaire', 'Forces, estime de soi, sens de la vie']]);
+  soon.forEach(function (m) { h += '<div class="lnk" style="opacity:.75"><span class="num">·</span><span><span class="w d">' + esc(m[0]) + '</span><small>' + esc(m[1]) + '</small></span><span class="tag">BIENTÔT</span></div>'; });
   return h + '</div>';
 }
 function session() {
-  var r = ST.run, list = SESS[r.s], code = list[r.i], it = code === 'Q-1' ? VIG : ITEM[code], a = ST.ans[code];
-  var h = '<div class="sess"><div class="qtop"><div class="row"><button class="x" data-stop="1">✕ PAUSE</button><span>SESSION ' + (r.s + 1) + ' · ' + (r.i + 1) + ' / ' + list.length + '</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(r.i / list.length * 100) + '%"></i></div></div>';
-  h += '<div class="q"><div class="k">À quel point cette phrase te ressemble ?</div><h2 class="d">' + esc(g(it.text)) + '</h2></div><div class="opts" role="radiogroup">';
-  LABELS.forEach(function (l, k) { h += '<button class="opt' + (a === k + 1 ? ' sel' : '') + '" role="radio" aria-checked="' + (a === k + 1) + '" data-ans="' + (k + 1) + '">' + (k + 1) + ' · ' + l + '</button>'; });
+  var r = ST.run, list = SESS[r.s], code = list[r.i], q = qdef(code), a = ST.ans[code];
+  var h = '<div class="sess"><div class="qtop"><div class="row"><button class="x" data-stop="1">✕ PAUSE</button><span>' + SMETA[r.s].t.toUpperCase() + ' · ' + (r.i + 1) + ' / ' + list.length + '</span></div><div class="bar" style="margin-top:10px"><i style="width:' + Math.round(r.i / list.length * 100) + '%"></i></div></div>';
+  var kk = ST.g === 'f' ? q.k : q.k.replace('Telle que', 'Tel que');
+  h += '<div class="q"><div class="k">' + esc(kk) + '</div>' + (q.ab ? '<div class="ab"><div><b>A</b>' + esc(g(q.ab[0])) + '</div><div><b>B</b>' + esc(g(q.ab[1])) + '</div></div>' : '<h2 class="d' + (q.small ? ' sm' : '') + '">' + esc(g(q.text)) + '</h2>') + '</div><div class="opts" role="radiogroup">';
+  q.opts.forEach(function (o, k) { h += '<button class="opt' + (q.wrap ? ' wrap' : '') + (a === o[0] ? ' sel' : '') + '" role="radio" aria-checked="' + (a === o[0]) + '" data-ans="' + o[0] + '">' + (o[0] > 0 && !q.wrap ? o[0] + ' · ' : '') + esc(g(o[1])) + '</button>'; });
   h += '</div><div class="qfoot"><button data-prev="1">‹ Précédente</button><button data-skip="1">Passer cette question</button></div></div>';
   return h;
 }
@@ -406,6 +482,7 @@ function settings() {
   var h = '<div class="hero"><small>RÉGLAGES</small><h1 class="d">TON <span>APPLI</span></h1></div><div class="sec">';
   h += '<div class="box"><b class="d" style="font-size:20px">APPARENCE</b><div class="sw" style="margin-top:10px">' + THEMES.map(function (t) { return '<button data-theme="' + t[0] + '" class="' + (ST.theme === t[0] ? 'on' : '') + '" aria-pressed="' + (ST.theme === t[0]) + '"><span class="pal">' + t[2].map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span><b>' + t[1] + '</b></button>'; }).join('') + '</div>';
   h += '<label class="f" style="margin-top:14px">Taille du texte</label><div class="seg"><button data-big="0" class="' + (!ST.big ? 'on' : '') + '">Normale</button><button data-big="1" class="' + (ST.big ? 'on' : '') + '">Grande</button></div></div>';
+  h += '<div class="box"><b class="d" style="font-size:20px">MODE</b><p class="txt muted" style="font-size:14px;margin-top:6px">Avec tes proches, le module « Regard de tes proches » s\u2019ajoute à ton parcours. Seul, tu réponds à tout et le rapport estime tes angles morts.</p><div class="seg" style="margin-top:10px"><button data-mode="seul" class="' + (ST.mode !== 'proches' ? 'on' : '') + '">' + g('Seul(e)') + '</button><button data-mode="proches" class="' + (ST.mode === 'proches' ? 'on' : '') + '">Avec mes proches</button></div></div>';
   h += '<div class="box"><b class="d" style="font-size:20px">TOI</b><label class="f" for="nm" style="margin-top:10px">Ton prénom (facultatif)</label><input class="in" id="nm" value="' + esc(ST.name) + '" maxlength="30" autocomplete="given-name">';
   h += '<label class="f" style="margin-top:12px">Accorder les textes au</label><div class="seg"><button data-g="m" class="' + (ST.g === 'm' ? 'on' : '') + '">Masculin</button><button data-g="f" class="' + (ST.g === 'f' ? 'on' : '') + '">Féminin</button></div></div>';
   h += '<div class="box"><b class="d" style="font-size:20px">TES DONNÉES</b><p class="txt muted" style="font-size:14px;margin-top:6px">Tout reste sur ce téléphone. Aucune donnée n’est envoyée.</p><button class="btn small ghost" style="margin-top:10px" data-export="1">COPIER UNE SAUVEGARDE</button><button class="btn small ghost" style="margin-top:10px" data-import="1">RESTAURER UNE SAUVEGARDE</button><button class="btn small ghost" style="margin-top:10px;color:#B91C1C" data-wipe="1">TOUT EFFACER</button></div>';
@@ -419,12 +496,21 @@ function route() {
 }
 /* ================= ACTIONS ================= */
 var shownAt = Date.now(), busy = false;
-function advance() { busy = false; var r = ST.run; if (r.i < SESS[r.s].length - 1) { r.i++; } else { ST.run = null; var all = nextSess() < 0; ST.tab = all ? 'rep' : 'home'; toast(all ? '✓ Ton portrait est prêt' : '✓ Session ' + (r.s + 1) + ' terminée'); } save(); route(); window.scrollTo(0, 0); shownAt = Date.now(); }
+function advance() { busy = false; var r = ST.run; if (r.i < SESS[r.s].length - 1) { r.i++; } else { ST.run = null; var perso = [0, 1, 2].every(sessDone); if (perso && !ST.doneAt) ST.doneAt = Date.now(); var first = perso && r.s < 3; ST.tab = first ? 'rep' : 'home'; toast(first ? '✓ Ton portrait est prêt' : '✓ ' + SMETA[r.s].t + ' : terminé'); } save(); route(); window.scrollTo(0, 0); shownAt = Date.now(); }
 function claudeText() {
   var A0 = analyse(); var out = { app: 'Myself', version: APPVER, prenom: ST.name || null, accord: ST.g, traits: {}, facettes: {}, synthese_app: A0.lines, ecart_type_facettes: Math.round(A0.sd * 100) / 100, qualite: quality() };
   Object.keys(TRAITS).forEach(function (t) { var x = traitScore(t), st = x === null ? null : stat(t, x); out.traits[TRAITS[t].name] = x === null ? null : { score_1_5: Math.round(x * 100) / 100, centile_repere_US: st.p === null ? null : Math.round(st.p), niveau: label(t, x) }; });
   Object.keys(FACETS).forEach(function (f) { var y = facetScore(f), st = y === null ? null : stat(f, y); out.facettes[f + ' ' + FACETS[f][0]] = y === null ? null : { score_1_5: Math.round(y * 100) / 100, centile_repere_US: st.p === null ? null : Math.round(st.p), niveau: label(f, y) }; });
-  return "Voici mes résultats à Myself, une appli de connaissance de soi (items IPIP-NEO-120 et IPIP-HEXACO, échelle de 1 à 5 ; centiles calculés par rapport à 320 128 répondants américains, Kajonius & Johnson 2019, repère approximatif, pas de normes françaises ; Honnêteté-Humilité sans repère). Rédige mon portrait en français, en me tutoyant, en 600 mots maximum : 1) une phrase « ta clé » ; 2) mes traits dominants et leurs nuances via les facettes ; 3) mes ressources et les situations qui me coûtent de l'énergie ; 4) ce que tu ne peux pas conclure. Règles strictes : aucune phrase qui pourrait s'appliquer à n'importe qui (effet Barnum) ; chaque affirmation doit s'appuyer sur un score précis que tu cites entre parenthèses ; exploite surtout les contrastes entre facettes d'un même trait et les combinaisons de traits ; Équité (H2) est presque toujours notée haut et n'a pas de repère : ne l'interprète que si elle est moyenne ou basse ; ne jamais poser de diagnostic ; utilise les niveaux et centiles fournis (repère américain approximatif, à présenter comme tel) plutôt que les scores bruts ; si le profil est peu tranché, dis-le au lieu de broder.\n\n" + JSON.stringify(out, null, 1);
+  var ans = function (c) { var v = ST.ans[c]; return v === undefined || v === 0 ? null : v; };
+  out.ideal_vs_reel = {}; Object.keys(BP).filter(function (k) { return k[0] === 'S'; }).forEach(function (k) { var f = k.slice(2), y = facetScore(f); if (ans(k)) out.ideal_vs_reel[FACETS[f][0]] = { ideal_1_5_vers: g(BP[k][1]), ideal: ans(k), reel: y === null ? null : Math.round(y * 100) / 100 }; });
+  out.image_imaginee = {}; META.forEach(function (c) { if (ans('M-' + c)) out.image_imaginee[ITEM[c].text] = { ce_que_diraient_les_autres: ans('M-' + c), ma_reponse: ans(c) || null }; });
+  out.vu_par_les_autres_selon_moi = {}; TR.forEach(function (t) { if (ans('P-' + t)) out.vu_par_les_autres_selon_moi[TRAITS[t].name] = { de_1: g(BP['P-' + t][0]), a_5: g(BP['P-' + t][1]), reponse: ans('P-' + t) }; });
+  out.comportements_30_jours = {}; Object.keys(CB).forEach(function (k) { var v = ans(k); if (v) out.comportements_30_jours[g(CB[k][0])] = v === -1 ? 'pas eu l’occasion' : (k === 'C-H-1' ? LAB_FH : LAB_F).filter(function (o) { return o[0] === v; })[0][1]; });
+  out.selon_contexte = {}; Object.keys(XB).forEach(function (k) { var v = ans(k); if (v) out.selon_contexte[XB[k]] = v === -1 ? 'ne s’applique pas' : v; });
+  out.scenarios = {}; Object.keys(TB).forEach(function (k) { var v = ans(k); if (v) out.scenarios[TB[k][0]] = TB[k][1][v - 1]; });
+  out.recontrole = {}; RETEST.forEach(function (c) { if (ans('RT-' + c)) out.recontrole[ITEM[c].text] = { premiere_fois: ans(c), sept_jours_apres: ans('RT-' + c) }; });
+  out.mode = ST.mode || 'non choisi';
+  return "Voici mes résultats à Myself, une appli de connaissance de soi (items IPIP-NEO-120 et IPIP-HEXACO, échelle de 1 à 5 ; centiles calculés par rapport à 320 128 répondants américains, Kajonius & Johnson 2019, repère approximatif, pas de normes françaises ; Honnêteté-Humilité sans repère). Rédige mon portrait en français, en me tutoyant, en 600 mots maximum : 1) une phrase « ta clé » ; 2) mes traits dominants et leurs nuances via les facettes ; 3) mes ressources et les situations qui me coûtent de l'énergie ; 4) ce que tu ne peux pas conclure. Règles strictes : aucune phrase qui pourrait s'appliquer à n'importe qui (effet Barnum) ; chaque affirmation doit s'appuyer sur un score précis que tu cites entre parenthèses ; exploite surtout les contrastes entre facettes d'un même trait et les combinaisons de traits ; Équité (H2) est presque toujours notée haut et n'a pas de repère : ne l'interprète que si elle est moyenne ou basse ; ne jamais poser de diagnostic ; utilise les niveaux et centiles fournis (repère américain approximatif, à présenter comme tel) plutôt que les scores bruts ; si le profil est peu tranché, dis-le au lieu de broder. Si les autres regards sont fournis (idéal, image imaginée, comportements, contexte, scénarios, recontrôle), croise-les avec les scores : signale ce qui converge (« ce qui est sûr ») et ce qui diverge (« angles morts possibles »), en rappelant que ces questions sont exploratoires.\n\n" + JSON.stringify(out, null, 1);
 }
 function copy(t, ok) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { toast(ok); }, function () { window.prompt('Copie ce texte :', t); }); else window.prompt('Copie ce texte :', t); }
 document.addEventListener('click', function (ev) {
@@ -432,16 +518,17 @@ document.addEventListener('click', function (ev) {
   if (d.tab) { ST.tab = d.tab; save(); route(); window.scrollTo(0, 0); return; }
   if (d.go !== undefined) { var s = +d.go, list = SESS[s], i = 0; while (i < list.length - 1 && ST.ans[list[i]] !== undefined) i++; ST.run = { s: s, i: sessDone(s) ? 0 : i }; save(); route(); window.scrollTo(0, 0); shownAt = Date.now(); return; }
   if (d.stop) { ST.run = null; ST.tab = 'home'; save(); route(); toast('Pause : tout est sauvegardé'); return; }
-  if (d.ans) { if (busy) return; busy = true; var code = SESS[ST.run.s][ST.run.i]; ST.ans[code] = +d.ans; ST.times[code] = Date.now() - shownAt; b.classList.add('sel'); setTimeout(advance, 180); return; }
+  if (d.ans) { if (busy) return; busy = true; var code = SESS[ST.run.s][ST.run.i]; ST.ans[code] = +d.ans; if (code.indexOf('RT-') === 0) ST.retestAt = Date.now(); ST.times[code] = Date.now() - shownAt; b.classList.add('sel'); setTimeout(advance, 180); return; }
   if (d.skip) { if (busy) return; var c2 = SESS[ST.run.s][ST.run.i]; ST.ans[c2] = 0; advance(); return; }
   if (d.prev) { if (busy) return; if (ST.run.i > 0) { ST.run.i--; save(); route(); shownAt = Date.now(); } return; }
   if (d.theme) { ST.theme = d.theme; save(); route(); return; }
   if (d.big !== undefined) { ST.big = d.big === '1'; save(); route(); return; }
   if (d.g) { ST.g = d.g; save(); route(); return; }
+  if (d.mode) { ST.mode = d.mode; save(); route(); toast(d.mode === 'proches' ? 'Mode : avec tes proches' : 'Mode : seul'); return; }
   if (d.claude) { copy(claudeText(), '✓ Copié : colle-le dans Claude'); return; }
   if (d['export']) { copy(JSON.stringify(ST), '✓ Sauvegarde copiée : garde-la dans une note'); return; }
   if (d['import']) { var t = window.prompt('Colle ta sauvegarde Myself :'); if (!t) return; try { var o = JSON.parse(t); if (!o || !o.ans) throw 0; var base = { v: 1, ans: {}, times: {}, tab: 'home', run: null, theme: 'atelier', big: false, name: '', g: 'm' }; for (var k2 in o) base[k2] = o[k2]; ST = base; ST.run = null; save(); route(); toast('✓ Sauvegarde restaurée'); } catch (e) { toast('Sauvegarde non reconnue'); } return; }
-  if (d.wipe) { if (window.confirm('Effacer toutes tes réponses et réglages ? Action définitive.')) { localStorage.removeItem(LKEY); ST = { v: 1, ans: {}, times: {}, tab: 'home', run: null, theme: 'atelier', big: false, name: '', g: 'm' }; route(); toast('Tout est effacé'); } return; }
+  if (d.wipe) { if (window.confirm('Effacer toutes tes réponses et réglages ? Action définitive.')) { localStorage.removeItem(LKEY); ST = { v: 1, ans: {}, times: {}, tab: 'home', run: null, theme: 'atelier', big: false, name: '', g: 'm', mode: null, doneAt: null }; route(); toast('Tout est effacé'); } return; }
 });
 document.addEventListener('input', function (ev) { if (ev.target.id === 'nm') { ST.name = ev.target.value.trim(); save(); } });
 /* ================= MISE À JOUR AUTOMATIQUE ================= */
